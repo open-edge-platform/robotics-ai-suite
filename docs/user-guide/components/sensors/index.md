@@ -29,7 +29,7 @@ Configure and use without requiring specialized software to provide vision for p
 Bring up 3D point clouds for mapping and obstacle avoidance.
 :::
 
-:::{grid-item-card} **Intel-Altera Sensor Bridge**
+:::{grid-item-card} **Sensor Bridge**
 :link: sensor-bridge
 :link-type: doc
 :link-alt: clickable cards
