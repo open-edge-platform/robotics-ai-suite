@@ -35,7 +35,7 @@ The architecture supports efficient low-copy/zero-copy data movement using stand
 
 Sensor Bridge provides a common end-to-end data and control path from heterogeneous sensors to Physical AI applications running on Intel compute.
 
-:::{figure} images/sensor_bridge_architecture.png
+:::{figure} images/sensor_bridge_architecture.svg
 :alt: Sensor Bridge end-to-end architecture
 
 Sensor Bridge architecture connecting heterogeneous sensors to Intel compute over standard Ethernet.

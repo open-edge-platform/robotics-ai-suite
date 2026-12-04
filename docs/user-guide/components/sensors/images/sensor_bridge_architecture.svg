@@ -1,0 +1,269 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 850" width="100%" height="100%" style="background-color: #fcfdfe; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <!-- Shadow Filter -->
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.08" />
+    </filter>
+    <filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#000" flood-opacity="0.05" />
+    </filter>
+    <!-- Arrow markers -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0068b3" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#00a88f" />
+    </marker>
+  </defs>
+
+  <!-- ================= TOP HEADER BANNER ================= -->
+  <rect x="20" y="20" width="1560" height="40" rx="8" fill="#eef3f8" />
+  <text x="800" y="45" font-size="15" font-weight="700" fill="#002f6c" text-anchor="middle">
+    SENSOR BRIDGE – END-TO-END SOLUTION: <tspan font-weight="400" fill="#333">Sensors → Altera FPGA (HW + IP) → 10GbE → Intel host + Sensor SDK</tspan>
+  </text>
+
+  <!-- ================= CATEGORY HEADERS ================= -->
+  <!-- SENSORS Header -->
+  <rect x="20" y="75" width="120" height="30" rx="15" fill="#00a88f" />
+  <text x="80" y="95" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">SENSORS</text>
+
+  <!-- FPGA Header -->
+  <rect x="250" y="75" width="230" height="30" rx="15" fill="#0068b3" />
+  <text x="365" y="95" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">ALTERA FPGA (HW + IP)</text>
+
+  <!-- 10GbE Pill -->
+  <rect x="910" y="75" width="80" height="30" rx="15" fill="#00aeef" />
+  <text x="950" y="94" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">10GbE</text>
+
+  <!-- HOST Header -->
+  <rect x="1050" y="75" width="310" height="30" rx="15" fill="#0c2340" />
+  <text x="1205" y="95" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">INTEL PANTHER LAKE HOST + SDK</text>
+
+  <!-- ================= COLUMN 1: SENSORS ================= -->
+  <rect x="20" y="120" width="180" height="310" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5" filter="url(#soft-shadow)" />
+  
+  <!-- Camera Sensor Group -->
+  <circle cx="45" cy="160" r="10" fill="#00aeef" />
+  <text x="45" y="164" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="65" y="155" font-size="12" font-weight="700" fill="#24292f">2x raw RGB cameras</text>
+  <text x="65" y="171" font-size="11" fill="#57606a">MIPI CSI-2 • IMX678C</text>
+
+  <!-- Radar Sensor Group -->
+  <circle cx="45" cy="225" r="10" fill="#005b94" />
+  <text x="45" y="229" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="65" y="220" font-size="12" font-weight="700" fill="#24292f">1x radar</text>
+  <text x="65" y="236" font-size="11" fill="#57606a">Ethernet • model TBD</text>
+
+  <!-- LiDAR Sensor Group -->
+  <circle cx="45" cy="290" r="10" fill="#00a88f" />
+  <text x="45" y="294" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="65" y="285" font-size="12" font-weight="700" fill="#24292f">1x 3D LiDAR</text>
+  <text x="65" y="301" font-size="11" fill="#57606a">Ethernet • model TBD</text>
+
+  <!-- Other Sensors Group -->
+  <circle cx="45" cy="355" r="10" fill="#8a63d2" />
+  <text x="45" y="359" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="65" y="350" font-size="12" font-weight="700" fill="#24292f">dToF + IMU + audio</text>
+  <text x="65" y="366" font-size="11" fill="#57606a">I²C/SPI • SPI • I²S/PDM*</text>
+
+  <!-- ================= COLUMN 2: ALTERA FPGA ================= -->
+  <rect x="230" y="120" width="580" height="310" rx="12" fill="#f5f9f0" stroke="#a7c980" stroke-width="2" filter="url(#soft-shadow)" />
+  <text x="250" y="148" font-size="17" font-weight="800" fill="#1b4d22">Agilex™ 5 FPGA / SoC E-Series</text>
+  <text x="250" y="168" font-size="12" fill="#556b2f">FPGA IP + reference bitstream</text>
+
+  <!-- Inside FPGA: Sensor Interfaces -->
+  <rect x="250" y="195" width="115" height="190" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
+  <text x="307" y="230" font-size="14" font-weight="700" fill="#24292f" text-anchor="middle">Sensor</text>
+  <text x="307" y="250" font-size="14" font-weight="700" fill="#24292f" text-anchor="middle">interfaces</text>
+  <text x="307" y="310" font-size="11" fill="#57606a" text-anchor="middle">MIPI • Ethernet</text>
+  <text x="307" y="330" font-size="11" fill="#57606a" text-anchor="middle">SPI • I²C • Audio</text>
+
+  <!-- Inside FPGA: ISP + processing -->
+  <rect x="385" y="195" width="115" height="190" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
+  <text x="442" y="230" font-size="14" font-weight="700" fill="#24292f" text-anchor="middle">ISP +</text>
+  <text x="442" y="250" font-size="14" font-weight="700" fill="#24292f" text-anchor="middle">processing</text>
+  <text x="442" y="310" font-size="11" fill="#57606a" text-anchor="middle">Debayer • colour</text>
+  <text x="442" y="330" font-size="11" fill="#57606a" text-anchor="middle">NV12 • bypass</text>
+
+  <!-- Inside FPGA: Sync + timestamp -->
+  <rect x="520" y="195" width="115" height="190" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
+  <text x="577" y="230" font-size="14" font-weight="700" fill="#24292f" text-anchor="middle">Sync +</text>
+  <text x="577" y="250" font-size="14" font-weight="700" fill="#24292f" text-anchor="middle">timestamp</text>
+  <text x="577" y="310" font-size="11" fill="#57606a" text-anchor="middle">HW timestamp</text>
+  <text x="577" y="330" font-size="11" fill="#57606a" text-anchor="middle">PTP/TGPIO</text>
+
+  <!-- Inside FPGA: RoCEv2 packetiser -->
+  <rect x="655" y="195" width="135" height="190" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
+  <text x="722" y="230" font-size="14" font-weight="700" fill="#24292f" text-anchor="middle">RoCEv2</text>
+  <text x="722" y="250" font-size="14" font-weight="700" fill="#24292f" text-anchor="middle">packetiser</text>
+  <text x="722" y="320" font-size="11" fill="#57606a" text-anchor="middle">10G MAC/PHY</text>
+
+  <!-- FPGA inner connectors -->
+  <path d="M 365 290 L 385 290" fill="none" stroke="#0068b3" stroke-width="1.5" />
+  <path d="M 500 290 L 520 290" fill="none" stroke="#0068b3" stroke-width="1.5" />
+  <path d="M 635 290 L 655 290" fill="none" stroke="#0068b3" stroke-width="1.5" />
+
+  <!-- ================= INCOMING SENSOR CONNECTIONS ================= -->
+  <path d="M 200 160 L 250 160" fill="none" stroke="#00a88f" stroke-width="1.5" marker-end="url(#arrow-green)" />
+  <path d="M 200 225 L 250 225" fill="none" stroke="#00a88f" stroke-width="1.5" marker-end="url(#arrow-green)" />
+  <path d="M 200 290 L 250 290" fill="none" stroke="#00a88f" stroke-width="1.5" marker-end="url(#arrow-green)" />
+  <path d="M 200 355 L 250 355" fill="none" stroke="#00a88f" stroke-width="1.5" marker-end="url(#arrow-green)" />
+
+  <!-- ================= COLUMN 3: INTEL PANTHER LAKE ================= -->
+  <rect x="1050" y="120" width="530" height="310" rx="12" fill="#ffffff" stroke="#0c2340" stroke-width="1.5" filter="url(#soft-shadow)" />
+  
+  <text x="1070" y="152" font-size="20" font-weight="800" fill="#0c2340">Panther Lake platform</text>
+  
+  <!-- Discrete NIC Pill -->
+  <rect x="1330" y="132" width="230" height="36" rx="6" fill="#0068b3" />
+  <text x="1445" y="149" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">Discrete Intel® 610 dual-port</text>
+  <text x="1445" y="162" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">10GbE NIC</text>
+
+  <!-- Application Pipeline Box -->
+  <rect x="1070" y="185" width="490" height="60" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+  <rect x="1085" y="198" width="110" height="34" rx="17" fill="#0068b3" />
+  <text x="1140" y="219" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">APPLICATION</text>
+  <text x="1215" y="210" font-size="13" font-weight="bold" fill="#24292f">Application pipeline</text>
+  <text x="1390" y="210" font-size="11" fill="#57606a">OpenVINO • ROS 2 •</text>
+  <text x="1390" y="226" font-size="11" fill="#57606a">CPU / GPU / NPU inference</text>
+
+  <!-- Sensor SDK Box -->
+  <rect x="1070" y="260" width="490" height="155" rx="8" fill="#fdf3eb" stroke="#f4b28a" stroke-width="1.5" />
+  <text x="1315" y="282" font-size="16" font-weight="bold" fill="#c25e2e" text-anchor="middle">Sensor SDK</text>
+
+  <!-- Sensor SDK: Control Stack -->
+  <rect x="1085" y="295" width="95" height="34" rx="17" fill="#0068b3" />
+  <text x="1132" y="316" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">CONTROL</text>
+  <text x="1200" y="316" font-size="13" font-weight="bold" fill="#24292f">control stack</text>
+  <text x="1360" y="311" font-size="11" fill="#57606a">SBPL library • discovery •</text>
+  <text x="1360" y="326" font-size="11" fill="#57606a">configure • start / stop</text>
+
+  <!-- Sensor SDK: Data Path -->
+  <rect x="1085" y="355" width="95" height="34" rx="17" fill="#0068b3" />
+  <text x="1132" y="376" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">DATA</text>
+  <text x="1200" y="370" font-size="13" font-weight="bold" fill="#24292f">Receive operator</text>
+  <text x="1200" y="386" font-size="13" font-weight="bold" fill="#24292f">low-copy data path</text>
+  <text x="1360" y="373" font-size="11" fill="#57606a">NIC receive • depacketise •</text>
+  <text x="1360" y="388" font-size="11" fill="#57606a">AF_XDP • zero-copy buffers</text>
+
+  <!-- ================= MIDDLE CONNECTORS (DATA / CONTROL PLANES) ================= -->
+  <!-- Data Plane Line -->
+  <path d="M 810 210 L 1050 210" fill="none" stroke="#0068b3" stroke-width="2.5" marker-end="url(#arrow)" />
+  <text x="930" y="195" font-size="12" font-weight="bold" fill="#0068b3" text-anchor="middle">DATA PLANE</text>
+  <text x="930" y="250" font-size="11" fill="#57606a" text-anchor="middle">RoCEv2 framing over</text>
+  <text x="930" y="265" font-size="11" fill="#57606a" text-anchor="middle">standard Ethernet</text>
+
+  <!-- Control Plane Line -->
+  <path d="M 1050 340 L 810 340" fill="none" stroke="#00a88f" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-green)" />
+  <text x="930" y="315" font-size="11" fill="#57606a" text-anchor="middle">UDP register / sensor</text>
+  <text x="930" y="330" font-size="11" fill="#57606a" text-anchor="middle">control</text>
+  <text x="930" y="365" font-size="12" font-weight="bold" fill="#00a88f" text-anchor="middle">CONTROL PLANE</text>
+
+  <!-- ===================================================================== -->
+  <!-- ================== SENSOR BRIDGE MVP SECTION ======================== -->
+  <!-- ===================================================================== -->
+  <text x="20" y="475" font-size="22" font-weight="800" fill="#0c2340">Sensor Bridge MVP: bill of materials and deliverables</text>
+
+  <!-- COLUMN 1: HARDWARE -->
+  <rect x="20" y="500" width="370" height="320" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2" filter="url(#shadow)" />
+  <rect x="20" y="500" width="370" height="40" rx="12" fill="#0068b3" />
+  <rect x="20" y="520" width="370" height="20" fill="#0068b3" />
+  <text x="40" y="526" font-size="14" font-weight="bold" fill="#ffffff">HARDWARE</text>
+  
+  <g transform="translate(40, 565)">
+    <circle cx="0" cy="5" r="5" fill="#0068b3" />
+    <text x="15" y="10" font-size="12" fill="#24292f">PTL host (Panther Island/Innodisk) / Signal Bay</text>
+    
+    <circle cx="0" cy="35" r="5" fill="#0068b3" />
+    <text x="15" y="40" font-size="12" fill="#24292f">Intel® 610 dual-port 10GbE NIC</text>
+    
+    <circle cx="0" cy="65" r="5" fill="#0068b3" />
+    <text x="15" y="70" font-size="12" fill="#24292f">Agilex® 5E modular dev kit</text>
+    
+    <circle cx="0" cy="95" r="5" fill="#0068b3" />
+    <text x="15" y="100" font-size="12" fill="#24292f">2x IMX678C raw camera modules</text>
+    
+    <circle cx="0" cy="125" r="5" fill="#0068b3" />
+    <text x="15" y="130" font-size="12" fill="#24292f">Radar*, 3D LiDAR*, dToF, BMI088 IMU, 2x</text>
+    <text x="15" y="148" font-size="12" fill="#24292f">microphones*</text>
+  </g>
+
+  <!-- COLUMN 2: SOFTWARE -->
+  <rect x="410" y="500" width="370" height="320" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2" filter="url(#shadow)" />
+  <rect x="410" y="500" width="370" height="40" rx="12" fill="#00a88f" />
+  <rect x="410" y="520" width="370" height="20" fill="#00a88f" />
+  <text x="430" y="526" font-size="14" font-weight="bold" fill="#ffffff">SOFTWARE</text>
+  
+  <g transform="translate(430, 565)">
+    <circle cx="0" cy="5" r="5" fill="#00a88f" />
+    <text x="15" y="10" font-size="12" fill="#24292f">Ubuntu / Linux networking stack</text>
+    
+    <circle cx="0" cy="35" r="5" fill="#00a88f" />
+    <text x="15" y="40" font-size="12" fill="#24292f">Altera bitstream + bring-up collateral</text>
+    
+    <circle cx="0" cy="65" r="5" fill="#00a88f" />
+    <text x="15" y="70" font-size="12" fill="#24292f">Sensor Bridge control library / SBPL</text>
+    
+    <circle cx="0" cy="95" r="5" fill="#00a88f" />
+    <text x="15" y="100" font-size="12" fill="#24292f">Sensor SDK receive + control operators</text>
+    
+    <circle cx="0" cy="125" r="5" fill="#00a88f" />
+    <text x="15" y="130" font-size="12" fill="#24292f">OpenVINO / ROS 2 reference pipeline</text>
+    
+    <circle cx="0" cy="155" r="5" fill="#00a88f" />
+    <text x="15" y="160" font-size="12" fill="#24292f">OEP Robotics AI Suite packaging</text>
+  </g>
+
+  <!-- COLUMN 3: FEATURES -->
+  <rect x="800" y="500" width="370" height="320" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2" filter="url(#shadow)" />
+  <rect x="800" y="500" width="370" height="40" rx="12" fill="#7a529f" />
+  <rect x="800" y="520" width="370" height="20" fill="#7a529f" />
+  <text x="820" y="526" font-size="14" font-weight="bold" fill="#ffffff">FEATURES</text>
+  
+  <g transform="translate(820, 565)">
+    <circle cx="0" cy="5" r="5" fill="#7a529f" />
+    <text x="15" y="10" font-size="12" fill="#24292f">Multi-sensor aggregation</text>
+    
+    <circle cx="0" cy="35" r="5" fill="#7a529f" />
+    <text x="15" y="40" font-size="12" fill="#24292f">FPGA ISP, NV12 output and bypass</text>
+    
+    <circle cx="0" cy="65" r="5" fill="#7a529f" />
+    <text x="15" y="70" font-size="12" fill="#24292f">Hardware timestamping and synchronisation</text>
+    
+    <circle cx="0" cy="95" r="5" fill="#7a529f" />
+    <text x="15" y="100" font-size="12" fill="#24292f">RoCEv2 packetisation over 10GbE</text>
+    
+    <circle cx="0" cy="125" r="5" fill="#7a529f" />
+    <text x="15" y="130" font-size="12" fill="#24292f">Host-to-FPGA sensor control</text>
+    
+    <circle cx="0" cy="155" r="5" fill="#7a529f" />
+    <text x="15" y="160" font-size="12" fill="#24292f">Low-copy path to CPU/GPU/NPU</text>
+  </g>
+
+  <!-- COLUMN 4: SUPPORTED I/O -->
+  <rect x="1190" y="500" width="390" height="320" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2" filter="url(#shadow)" />
+  <rect x="1190" y="500" width="390" height="40" rx="12" fill="#e47c5d" />
+  <rect x="1190" y="520" width="390" height="20" fill="#e47c5d" />
+  <text x="1210" y="526" font-size="14" font-weight="bold" fill="#ffffff">SUPPORTED I/O</text>
+  
+  <g transform="translate(1210, 565)">
+    <circle cx="0" cy="5" r="5" fill="#e47c5d" />
+    <text x="15" y="10" font-size="12" fill="#24292f">2× MIPI CSI-2 camera ingress</text>
+    
+    <circle cx="0" cy="35" r="5" fill="#e47c5d" />
+    <text x="15" y="40" font-size="12" fill="#24292f">2× 10GbE host link</text>
+    
+    <circle cx="0" cy="65" r="5" fill="#e47c5d" />
+    <text x="15" y="70" font-size="12" fill="#24292f">Ethernet radar and LiDAR ingress*</text>
+    
+    <circle cx="0" cy="95" r="5" fill="#e47c5d" />
+    <text x="15" y="100" font-size="12" fill="#24292f">I²C / SPI for dToF and IMU</text>
+    
+    <circle cx="0" cy="125" r="5" fill="#e47c5d" />
+    <text x="15" y="130" font-size="12" fill="#24292f">I²S supported; PDM to verify*</text>
+    
+    <circle cx="0" cy="155" r="5" fill="#e47c5d" />
+    <text x="15" y="160" font-size="12" fill="#24292f">GPIO / TGPIO for trigger and timing</text>
+  </g>
+
+</svg>
