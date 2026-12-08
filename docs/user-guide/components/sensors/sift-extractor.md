@@ -41,14 +41,25 @@ Complete the [Getting Started](../../platform_foundation/getting_started.md) gui
 
 ### Install Deb Packages
 
+When the packages are available from the APT repositories configured in
+[Getting Started](../../platform_foundation/getting_started.md):
+
 ```bash
 sudo apt update
 sudo apt install libsift-lze libsift-lze-dev
 ```
 
-Build from source in Edge AI Libraries:
+### Build from source
+
+If the Deb packages are not yet in APT, build them from the robotics packaging
+wrapper in [Edge AI Libraries](https://github.com/open-edge-platform/edge-ai-libraries).
+That wrapper lives under `libraries/robotics-ai-libraries/sift-extractor` and
+packages the sibling core at `libraries/sift-extractor` into the Deb packages
+listed above (`libsift-lze`, `libsift-lze-dev`, and optionally
+`sift-extractor-lze-test`).
 
 ```bash
+git clone https://github.com/open-edge-platform/edge-ai-libraries.git
 cd edge-ai-libraries/libraries/robotics-ai-libraries/sift-extractor
 # Corporate networks: export http_proxy / https_proxy; do not put .intel.com
 # in no_proxy or apt.repos.intel.com will bypass the proxy.
