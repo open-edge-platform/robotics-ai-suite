@@ -1,39 +1,41 @@
 ```{eval-rst}
 .. meta::
-   :description: Sensor Bridge connects heterogeneous sensors to Intel compute using an Altera Agilex 5E FPGA, 10 GbE Ethernet, IEEE 1588 PTP, and Intel SensorSDK.
-   :keywords: Sensor Bridge, Altera Agilex 5E FPGA, SensorSDK, Physical AI, IEEE 1588 PTP, 10 GbE, ROS 2, sensor fusion
+   :description: Sensor Bridge connects heterogeneous sensors to Intel compute using an Altera Agilex 5E FPGA, 10 GbE Ethernet, IEEE 1588 PTP, and Intel Sensor SDK.
+   :keywords: Sensor Bridge, Altera Agilex 5E FPGA, Sensor SDK, Physical AI, IEEE 1588 PTP, 10 GbE, ROS 2, OpenVINO, sensor fusion
 ```
 
 # Sensor Bridge
 
-**Connect heterogeneous sensors to Intel compute with a reusable Physical AI architecture**
+**Sensor-over-Ethernet for Physical AI. Offload sensor aggregation and pre-processing to the FPGA, and free your Intel compute for critical control and AI.**
 
-Sensor Bridge decouples sensor choice and placement from the host compute architecture. It gives robotics, humanoid, industrial, and other real-time systems a common way to connect cameras, 2D/3D LiDAR, IMUs, and other sensors to Intel compute, while preserving the synchronization, low-latency data movement, and configurability required for perception and sensor fusion.
+Sensor Bridge gives robotics, humanoid, industrial and other real-time systems a common way to connect cameras, 2D/3D LiDAR, radar, IMUs and other sensors to Intel compute. An Altera Agilex™ 5E FPGA handles sensor-facing I/O, aggregation, pre-processing and timestamping close to capture. A standard high-speed Ethernet link carries the data to the host, where the Intel Sensor SDK provides one consistent software interface for sensor control and sensor data. Because the host no longer spends cycles on sensor handling, the main compute stays free for critical control and AI. You can evolve sensor configurations and FPGA implementations without redesigning the compute platform or fragmenting your host software stack.
 
-Built on an Altera Agilex 5E FPGA, standard high-speed Ethernet, and Intel SensorSDK, the Sensor Bridge keeps sensor-specific I/O and processing close to capture while providing a consistent host-side software abstraction. Customers can evolve sensor configurations and FPGA implementations without redesigning the compute platform or fragmenting the host software stack.
+**Get started:** [Connect with an Intel Expert](https://builders.intel.com/ecosystem-engagement/solution-hub/contact-us)
 
 ## Key Benefits
 
-- **Decouple sensors from compute:** Handle sensor-facing I/O on the FPGA while keeping the host architecture and application stack stable as sensor configurations evolve.
-- **Scale across heterogeneous sensors:** Support cameras, LiDAR, IMUs, and additional sensor classes through extensible FPGA and SensorSDK interfaces.
-- **Synchronize multi-sensor workloads:** Combine FPGA hardware capture timestamps with IEEE 1588 PTP time alignment for perception and sensor-fusion pipelines.
-- **Move data efficiently:** Use standard high-speed Ethernet and optimized Linux data paths to reduce unnecessary copies without requiring RDMA NIC capabilities.
-- **Reuse software across implementations:** Keep host interfaces FPGA-agnostic so SensorSDK and application investments can scale across bridge designs.
-- **Accelerate customer enablement:** Use reference drivers, control paths, ROS 2 integration, examples, and aligned release artifacts instead of building every integration from scratch.
+- **Offload the main compute:** Sensor aggregation and pre-processing, including ISP for cameras, run on the FPGA. CPU, GPU and NPU cycles go to real-time control and AI inference.
+- **Decouple sensors from compute:** Sensor-specific I/O stays on the FPGA. The host architecture and application stack stay stable as sensor configurations change.
+- **Scale across heterogeneous sensors:** Support cameras, LiDAR, radar, IMUs and more through extensible FPGA and Sensor SDK interfaces.
+- **Synchronize multi-sensor workloads:** FPGA hardware capture timestamps and IEEE 1588 PTP time alignment keep streams in step for perception and sensor fusion.
+- **Standard Ethernet, no special NIC:** Standard high-speed Ethernet and optimized host data paths move data efficiently without RDMA NIC capabilities.
+- **One SDK for control and data:** The Intel Sensor SDK configures the bridge and delivers sensor streams with their identity and capture timestamps. Host interfaces stay consistent across bridge designs, so your software investment carries forward.
+- **Accelerate enablement:** Reference drivers, ROS 2 integration, examples and aligned Intel-Altera releases shorten bring-up.
 
 ## How It Works
 
-Sensors connect to the Altera Agilex 5E FPGA through their native interfaces. The FPGA adapts and aggregates heterogeneous streams, performs configurable processing, and timestamps data close to capture. Reference connectivity includes MIPI and GMSL cameras, UART-connected 2D LiDAR, and Ethernet-connected 3D LiDAR and IMU, with FPGA-based image-signal processing available for camera streams.
+1. **Connect:** Sensors attach to the Altera Agilex 5E FPGA through their native interfaces, such as MIPI for cameras and Ethernet for 3D LiDAR and IMU.
+2. **Aggregate and pre-process:** The FPGA combines heterogeneous streams, applies configurable processing such as ISP, and timestamps data at capture.
+3. **Transport:** Synchronized data moves to the Intel host over standard 10 GbE.
+4. **Control and consume with the Sensor SDK:** The SDK handles two things:
+   - **Control:** It configures and manages the bridge.
+   - **Data:** It receives the streams and keeps each sensor's identity and capture timestamps.
 
-Sensor data moves between the bridge and Intel compute over standard 10 GbE. IEEE 1588 PTP establishes a common time base between FPGA and host, while FPGA hardware timestamping preserves capture timing across streams.
-
-Intel SensorSDK configures the bridge, receives network traffic through Intel Ethernet, reconstructs frames, and preserves sensor identity and capture timestamps. Applications can consume synchronized streams directly, publish them into ROS 2 through the Generic ROS Bridge, or feed them into Intel-accelerated processing using technologies such as oneVPL, OpenVINO, and integrated GPU compute.
-
-The architecture supports efficient low-copy/zero-copy data movement using standard Ethernet and Linux networking mechanisms, helping move sensor data toward CPU/GPU processing without requiring RDMA NIC capabilities.
+Applications can use the streams directly, publish them to ROS 2, or run inference on CPU, GPU or NPU with OpenVINO.
 
 ## Architecture
 
-Sensor Bridge provides a common end-to-end data and control path from heterogeneous sensors to Physical AI applications running on Intel compute.
+Sensor Bridge provides one end-to-end control and data path from heterogeneous sensors to Physical AI applications on Intel compute.
 
 :::{figure} images/sensor_bridge_architecture.svg
 :alt: Sensor Bridge end-to-end architecture
@@ -41,4 +43,12 @@ Sensor Bridge provides a common end-to-end data and control path from heterogene
 Sensor Bridge architecture connecting heterogeneous sensors to Intel compute over standard Ethernet.
 :::
 
-Altera FPGA technology provides flexible sensor-side aggregation, timing, and processing. Intel provides the compute, Ethernet, host software abstraction, AI acceleration, and application integration. Together, these layers create an extensible Physical AI sensor infrastructure that can evolve with new sensors, FPGA implementations, and workloads while preserving a consistent developer experience.
+Altera FPGA technology provides flexible sensor-side aggregation, timing and processing. Intel provides the compute, Ethernet, host software, AI acceleration and application integration. Together they form an extensible Physical AI sensor infrastructure that evolves with new sensors, FPGA implementations and workloads, with a consistent developer experience.
+
+## Validated Hardware
+
+Sensor Bridge has been validated on the following hardware configuration, chosen to meet the 10 GbE network bandwidth requirements for high-throughput, multi-sensor streaming between the FPGA bridge and the Intel host:
+
+- **Host Compute Platform:** [Innodisk × Intel® Core™ Ultra Series 3 Reference Kit for Edge AI](https://www.innodisk.com/en/blog/intel-core-ultra-series3-reference-kit) — an integrated, ready-to-deploy edge AI computing platform providing CPU, GPU, and NPU compute for real-time control and AI inference.
+- **FPGA Bridge:** [Terasic Comet A65 SOM (Altera Agilex™ 5 E-Series)](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=123&No=1339&PartNo=2#heading) — built on the A5ED065BB32AE4SR0 (Agilex™ 5 E-Series Device Group B) FPGA with high-speed transceivers and rich sensor I/O (102 HVIO, 143 HSIO, 48 HPSIO, 24 transceivers) in a compact 75 mm × 75 mm module.
+- **10 GbE Network Adapter:** [Intel® Ethernet Network Adapter E610-XT2](https://www.intel.com/content/www/us/en/products/sku/237052/intel-ethernet-network-adapter-e610xt2/specifications.html) — dual-port 10 GbE Ethernet NIC providing the high-bandwidth standard Ethernet link required to ingest aggregated sensor streams on the host.

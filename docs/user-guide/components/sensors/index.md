@@ -34,7 +34,7 @@ Bring up 3D point clouds for mapping and obstacle avoidance.
 :link-type: doc
 :link-alt: clickable cards
 
-Connect heterogeneous sensors to Intel compute with an Altera Agilex 5E FPGA, 10 GbE Ethernet, and Intel SensorSDK.
+Connect heterogeneous sensors to Intel compute with an FPGA, such as the Altera Agilex 5E FPGA, 10 GbE Ethernet, and Intel Sensor SDK.
 :::
 ::::
 
@@ -96,6 +96,6 @@ Verified Supported Edge Cameras <https://builders.intel.com/solutionslibrary/ver
 GMSL Camera Guide <cameras/gmsl/index>
 USB Camera Guide <cameras/usb/index>
 LiDAR <lidar>
-Intel-Altera Sensor Bridge <sensor-bridge>
+Sensor Bridge <sensor-bridge>
 Perception & Point Cloud <reference_applications/index>
 :::
