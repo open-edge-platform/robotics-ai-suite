@@ -1,0 +1,25 @@
+# Ruff configuration for libpcl-oneapi
+target-version = "py310"
+line-length = 100
+
+exclude = [
+    "build",
+    "cmake/merge_cmake_install.py",
+    "geometry/include/pcl/geometry/mesh_circulators.py",
+    "test/convert_image_to_point_cloud.py",
+    "doc/tutorials/content/conf.py",
+    "doc/advanced/content/conf.py",
+]
+
+[lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+]
+ignore = [
+    "E501", # line too long (handled by formatter)
+]

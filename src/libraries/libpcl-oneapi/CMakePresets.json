@@ -1,0 +1,215 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 22,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "oneapi-2026.1",
+      "displayName": "Intel oneAPI 2026.1 extension",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/oneapi-extension-2026.1",
+      "installDir": "${sourceDir}/build/oneapi-install",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CMAKE_C_FLAGS_RELWITHDEBINFO": "-O2 -gline-tables-only -DNDEBUG",
+        "CMAKE_CXX_FLAGS_RELWITHDEBINFO": "-O2 -gline-tables-only -DNDEBUG",
+        "CMAKE_JOB_POOLS": "link=2",
+        "CMAKE_JOB_POOL_LINK": "link",
+        "CMAKE_C_COMPILER": "/opt/intel/oneapi/compiler/latest/bin/icx",
+        "CMAKE_CXX_COMPILER": "/opt/intel/oneapi/compiler/latest/bin/icpx",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_PREFIX_PATH": "$env{PCL_PREFIX};$env{FLANN_ONEAPI_PREFIX}",
+        "PCL_ONEAPI_EXTENSION_ONLY": "ON",
+        "BUILD_oneapi_common": "ON",
+        "BUILD_oneapi_utils": "ON",
+        "BUILD_oneapi_kdtree": "ON",
+        "BUILD_oneapi_search": "ON",
+        "BUILD_oneapi_octree": "ON",
+        "BUILD_oneapi_features": "ON",
+        "BUILD_oneapi_filters": "ON",
+        "BUILD_oneapi_registration": "ON",
+        "BUILD_oneapi_sample_consensus": "ON",
+        "BUILD_oneapi_segmentation": "ON",
+        "BUILD_oneapi_surface": "ON",
+        "BUILD_oneapi_surface_omp": "ON",
+        "WITH_DOCS": "OFF"
+      }
+    },
+    {
+      "name": "oneapi-full-2026.1",
+      "displayName": "Intel oneAPI 2026.1 full PCL build",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/oneapi-full-2026.1",
+      "installDir": "${sourceDir}/build/install",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CMAKE_C_FLAGS_RELWITHDEBINFO": "-O2 -gline-tables-only -DNDEBUG",
+        "CMAKE_CXX_FLAGS_RELWITHDEBINFO": "-O2 -gline-tables-only -DNDEBUG",
+        "CMAKE_JOB_POOLS": "link=2",
+        "CMAKE_JOB_POOL_LINK": "link",
+        "CMAKE_C_COMPILER": "/opt/intel/oneapi/compiler/latest/bin/icx",
+        "CMAKE_CXX_COMPILER": "/opt/intel/oneapi/compiler/latest/bin/icpx",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_PREFIX_PATH": "$env{FLANN_ONEAPI_PREFIX}",
+        "BUILD_ONEAPI": "ON",
+        "BUILD_oneapi_common": "ON",
+        "BUILD_oneapi_kdtree": "ON",
+        "BUILD_oneapi_search": "ON",
+        "BUILD_oneapi_features": "ON",
+        "BUILD_oneapi_filters": "ON",
+        "BUILD_oneapi_octree": "ON",
+        "BUILD_oneapi_registration": "ON",
+        "BUILD_oneapi_sample_consensus": "ON",
+        "BUILD_oneapi_segmentation": "ON",
+        "BUILD_oneapi_surface": "ON",
+        "BUILD_oneapi_surface_omp": "ON",
+        "BUILD_TESTS": "OFF",
+        "BUILD_apps": "OFF",
+        "BUILD_tools": "OFF",
+        "BUILD_examples": "OFF",
+        "BUILD_visualization": "OFF",
+        "BUILD_global_tests": "OFF",
+        "WITH_DOCS": "OFF",
+        "WITH_OPENGL": "OFF",
+        "WITH_VTK": "OFF",
+        "WITH_DPCPP": "ON",
+        "PCL_ONLY_CORE_POINT_TYPES": "ON",
+        "CMAKE_BYPASS_CXX_FLAGS_CHECK": "ON"
+      }
+    },
+    {
+      "name": "oneapi-full-fast-link",
+      "displayName": "Intel oneAPI 2026.1 full PCL fast-link build",
+      "inherits": "oneapi-full-2026.1",
+      "binaryDir": "${sourceDir}/build/oneapi-full-fast-link",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PCL_ONEAPI_DEVICE_CODE_SPLIT": "per_source"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "oneapi-2026.1",
+      "configurePreset": "oneapi-2026.1"
+    },
+    {
+      "name": "oneapi-full-2026.1",
+      "configurePreset": "oneapi-full-2026.1"
+    },
+    {
+      "name": "oneapi-full-fast-link",
+      "configurePreset": "oneapi-full-fast-link"
+    },
+    {
+      "name": "oneapi-full-kdtree",
+      "configurePreset": "oneapi-full-2026.1",
+      "targets": [
+        "test_oneapi_common_memory",
+        "test_oneapi_kdtree"
+      ]
+    },
+    {
+      "name": "oneapi-full-pr",
+      "configurePreset": "oneapi-full-2026.1",
+      "targets": [
+        "test_oneapi_common_memory",
+        "test_oneapi_kdtree",
+        "test_oneapi_octree_radius_search_function"
+      ]
+    },
+    {
+      "name": "oneapi-full-tests",
+      "configurePreset": "oneapi-full-2026.1",
+      "targets": [
+        "test_oneapi_common_memory",
+        "test_oneapi_features_normals_function",
+        "test_oneapi_features_normals_edge_cases",
+        "test_oneapi_passthrough",
+        "test_oneapi_passthrough_edge_cases",
+        "test_oneapi_voxel_grid",
+        "test_oneapi_voxel_grid_edge_cases",
+        "test_oneapi_extract_indices_edge_cases",
+        "test_oneapi_filter_pipeline",
+        "test_oneapi_statistical_outlier_removal",
+        "test_oneapi_statistical_outlier_removal_edge_cases",
+        "test_oneapi_kdtree",
+        "test_oneapi_octree_radius_search_function",
+        "test_oneapi_octree_approx_nearest_function",
+        "test_oneapi_octree_knn_search_function",
+        "test_oneapi_registration",
+        "test_oneapi_scia",
+        "test_oneapi_correspondence_estimation",
+        "test_oneapi_sample_consensus_plane_models",
+        "test_oneapi_kdtree_search",
+        "test_oneapi_segmentation",
+        "test_oneapi_mls",
+        "test_oneapi_greedy_projection_triangulation"
+      ]
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "oneapi-full-kdtree",
+      "configurePreset": "oneapi-full-2026.1",
+      "output": {
+        "outputOnFailure": true
+      },
+      "environment": {
+        "ONEAPI_DEVICE_SELECTOR": "opencl:cpu",
+        "LD_LIBRARY_PATH": "${sourceDir}/build/oneapi-full-2026.1/lib64:${sourceDir}/build/oneapi-full-2026.1/lib:$env{FLANN_ONEAPI_PREFIX}/lib64:$env{FLANN_ONEAPI_PREFIX}/lib:/opt/intel/oneapi/compiler/latest/lib:$penv{LD_LIBRARY_PATH}"
+      },
+      "filter": {
+        "include": {
+          "name": "^oneapi_(common_memory|kdtree_kdtree)$"
+        }
+      }
+    },
+    {
+      "name": "oneapi-full-pr",
+      "inherits": "oneapi-full-kdtree",
+      "filter": {
+        "include": {
+          "name": "^oneapi_(common_memory|kdtree_kdtree|octree_radius_search_function)$"
+        }
+      }
+    },
+    {
+      "name": "oneapi-full-all",
+      "displayName": "Intel oneAPI 2026.1 all oneAPI unit tests",
+      "configurePreset": "oneapi-full-2026.1",
+      "output": {
+        "outputOnFailure": true
+      },
+      "environment": {
+        "ONEAPI_DEVICE_SELECTOR": "opencl:cpu",
+        "LD_LIBRARY_PATH": "${sourceDir}/build/oneapi-full-2026.1/lib64:${sourceDir}/build/oneapi-full-2026.1/lib:$env{FLANN_ONEAPI_PREFIX}/lib64:$env{FLANN_ONEAPI_PREFIX}/lib:/opt/intel/oneapi/compiler/latest/lib:$penv{LD_LIBRARY_PATH}"
+      },
+      "filter": {
+        "include": {
+          "name": "^(oneapi_.*|oneAPI_.*|gp3_test)$"
+        }
+      }
+    },
+    {
+      "name": "oneapi-full-gpu-all",
+      "displayName": "Intel oneAPI 2026.1 all oneAPI unit tests on GPU",
+      "configurePreset": "oneapi-full-2026.1",
+      "output": {
+        "outputOnFailure": true
+      },
+      "environment": {
+        "ONEAPI_DEVICE_SELECTOR": "level_zero:gpu",
+        "LD_LIBRARY_PATH": "${sourceDir}/build/oneapi-full-2026.1/lib64:${sourceDir}/build/oneapi-full-2026.1/lib:$env{FLANN_ONEAPI_PREFIX}/lib64:$env{FLANN_ONEAPI_PREFIX}/lib:/opt/intel/oneapi/compiler/latest/lib:$penv{LD_LIBRARY_PATH}"
+      },
+      "filter": {
+        "include": {
+          "name": "^(oneapi_.*|oneAPI_.*|gp3_test)$"
+        }
+      }
+    }
+  ]
+}

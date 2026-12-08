@@ -1,0 +1,94 @@
+libpcl-oneapi (1.15.1+oneapi-5) UNRELEASED; urgency=medium
+
+  * Optimize VoxelGrid::filterStridedAsync by replacing the 6-way
+    sycl::reduction min/max pass with a single-kernel work-group local-memory
+    reduction (<=64 groups) and sorting packed <voxel_key, point_index>
+    sycl::int2 pairs via oneDPL std::sort on GPU and tbb::parallel_sort on CPU
+    devices while preserving GPU-resident DEVICE_MEMORY and async event
+    chaining.
+  * Add Debian Trixie, Fedora 44, and Fedora 45 RPM/DEB packaging, lib64
+    install/discovery support, and CI/CD workflows.
+  * Optimize oneAPI build times with per-source device code splitting,
+    -gline-tables-only, and Ninja job pools.
+
+ -- ECI Maintainer <eci.maintainer@intel.com>  Tue, 08 Dec 2026 10:30:00 -0700
+
+libpcl-oneapi (1.15.1+oneapi-4) UNRELEASED; urgency=medium
+
+  * Add zero-copy device-resident KdTreeFLANN::nearestKSearch and
+    nearestKSearchAsync overloads accepting caller-owned USM pointers (with
+    optional byte stride), reusable DeviceArray buffers, and PointCloudDev
+    without host TBB staging or per-call buffer allocations.
+  * Add device-native KdTreeFLANN::setInputCloud fast path for PointCloudDev
+    and raw strided USM buffers leveraging libflann-oneapi's GPU KD-tree
+    builder.
+  * Add SYCL on-queue pcl::oneapi::transformPointCloud helpers with optional
+    sycl::event dependency chaining in pcl/oneapi/common/transforms.h.
+  * Add PassThrough::filterAsync and VoxelGrid::filterAsync (including strided
+    USM overloads) and replace VoxelGrid's host CPU loops with a GPU-resident
+    DEVICE_MEMORY pipeline (sycl::reduction min/max, oneDPL sort_by_key radix
+    sort, and GPU run-length boundary extraction).
+  * Install pcl/oneapi/impl/pcl_base.hpp and pcl/oneapi/common/impl/*.hpp so
+    PCL_NO_PRECOMPILE custom point types work from installed packages.
+
+ -- ECI Maintainer <eci.maintainer@intel.com>  Mon, 07 Dec 2026 15:15:00 -0700
+
+libpcl-oneapi (1.15.1+oneapi-3) UNRELEASED; urgency=medium
+
+  * Build the CPack Debian packages with VTK, pcl_visualization and all point
+    types so they stay ABI-compatible with the Ubuntu PCL packages they
+    replace. ROS 2 Lyrical rtabmap failed with an undefined
+    pcl::MeshQuadricDecimationVTK symbol against the VTK-less libpcl-surface.
+  * Add libvtk9-dev and the Qt OpenGL development package VTK's
+    GUISupportQt target requires (libqt5opengl5-dev on Jammy/Noble,
+    qt6-base-dev on Resolute) to the build dependencies and to libpcl-dev.
+
+ -- ECI Maintainer <eci.maintainer@intel.com>  Fri, 20 Nov 2026 12:00:00 -0700
+
+libpcl-oneapi (1.15.1+oneapi-2) UNRELEASED; urgency=medium
+
+  * Build with the latest installed oneAPI compiler instead of a hard-coded
+    2026.1 path, and drop the 2026.1/2023.1 version pins from the generated
+    build dependencies, so builds no longer break when a newer oneAPI release
+    is installed alongside 2026.1.
+
+ -- ECI Maintainer <eci.maintainer@intel.com>  Thu, 19 Nov 2026 12:00:00 -0700
+
+libpcl-oneapi (1.15.1+oneapi-1) UNRELEASED; urgency=medium
+
+  * Version Debian packages as 1.15.1+oneapi-1 so libpcl-common1.15 and peer
+    libraries sort higher than upstream Ubuntu 26.04 (1.15.1+dfsg-2) and
+    satisfy (>= 1.15.1+dfsg) dependencies in ROS 2 Lyrical packages.
+
+ -- ECI Maintainer <eci.maintainer@intel.com>  Fri, 13 Nov 2026 20:50:00 -0700
+
+libpcl-oneapi (1.15.1-3) UNRELEASED; urgency=medium
+
+  * Add Ubuntu 26.04 (Resolute) / ROS 2 Lyrical build, packaging, and CI
+    publication support.
+  * Drop obsolete Boost::system CMake component lookup and link dependency for
+    Boost 1.90 compatibility on Ubuntu 26.04.
+  * Declare g++ and gfortran in generated Debian build dependencies so host
+    GCC 15 standard library headers resolve cleanly under icpx on Resolute.
+
+ -- ECI Maintainer <eci.maintainer@intel.com>  Wed, 04 Nov 2026 11:13:00 -0700
+
+libpcl-oneapi (1.15.1-2) UNRELEASED; urgency=medium
+
+  * Prevent null-queue crashes in octree neighbor results and oneAPI device
+    memory, including 2D allocations and pattern fills.
+  * Correct device-memory row pointers to use the physical stride.
+  * Exercise octree and memory regressions in the installed-extension tests
+    and require their results in pull-request CI.
+  * Link consumer tests against the locally built PCL package libraries.
+
+ -- ECI Maintainer <eci.maintainer@intel.com>  Tue, 06 Oct 2026 00:00:00 +0000
+
+libpcl-oneapi (1.15.1-1) UNRELEASED; urgency=medium
+
+  * Initial Intel oneAPI DPC++/SYCL accelerated PCL package release.
+  * Provide modular oneAPI components (common, kdtree, search, features,
+    filters, octree, registration, sample-consensus, segmentation, surface).
+  * Build with oneAPI 2026.1 and flann-oneapi integration.
+
+ -- ECI Maintainer <eci.maintainer@intel.com>  Wed, 09 Sep 2026 12:00:00 +0000

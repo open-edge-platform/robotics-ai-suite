@@ -1,0 +1,66 @@
+ARG FEDORA_IMAGE=fedora:45@sha256:a7d72ba2745b100a3351087472e5ee7b2450af7cf331e7673007e3817612839c
+FROM ${FEDORA_IMAGE} AS builder
+
+RUN printf '%s\n' \
+        '[oneAPI]' \
+        'name=Intel oneAPI repository' \
+        'baseurl=https://yum.repos.intel.com/oneapi' \
+        'enabled=1' \
+        'gpgcheck=1' \
+        'repo_gpgcheck=1' \
+        'gpgkey=https://yum.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB' \
+        > /etc/yum.repos.d/oneAPI.repo \
+    && dnf install -y \
+        cmake \
+        flann-devel \
+        gcc-c++ \
+        gcc-gfortran \
+        gtest-devel \
+        intel-oneapi-compiler-dpcpp-cpp \
+        intel-oneapi-libdpstd-devel \
+        intel-oneapi-tbb-devel \
+        lz4-devel \
+        ninja-build \
+        pkgconf-pkg-config \
+        procps-ng \
+        rpm-build \
+    && dnf clean all
+
+WORKDIR /source
+COPY . .
+
+RUN . /opt/intel/oneapi/setvars.sh --force >/dev/null \
+    && cmake -S . -B /build -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_C_COMPILER=icx \
+        -DCMAKE_CXX_COMPILER=icpx \
+        -DBUILD_DPCPP_LIB=ON \
+        -DBUILD_TESTS=ON \
+        -DBUILD_EXAMPLES=OFF \
+        -DBUILD_DOC=OFF \
+        -DBUILD_PYTHON_BINDINGS=OFF \
+        -DBUILD_MATLAB_BINDINGS=OFF \
+    && cmake --build /build --target flann_oneapi flann_oneapi_static flanntest_dp --parallel 2 \
+    && cpack --config /build/CPackConfig.cmake -G RPM -B /artifacts \
+    && rm -rf /artifacts/_CPack_Packages \
+    && cd /artifacts \
+    && sha256sum ./* > SHA256SUMS
+
+RUN dnf install -y /artifacts/*.rpm \
+    && dnf clean all \
+    && . /opt/intel/oneapi/setvars.sh --force >/dev/null \
+    && cmake -S dev/oneapi-consumer -B /consumer -G Ninja \
+        -DCMAKE_CXX_COMPILER=icpx \
+    && cmake --build /consumer --parallel 2
+
+FROM builder AS runtime
+RUN dnf install -y \
+        intel-compute-runtime \
+        intel-level-zero \
+        oneapi-level-zero \
+    && dnf clean all
+ENV ONEAPI_DEVICE_SELECTOR=level_zero:gpu
+CMD ["/bin/bash", "-lc", ". /opt/intel/oneapi/setvars.sh --force >/dev/null && /build/bin/flanntest_dp && /consumer/flann-oneapi-consumer && exec /consumer/flann-oneapi-consumer-static"]
+
+FROM scratch AS artifacts
+COPY --from=builder /artifacts/ /

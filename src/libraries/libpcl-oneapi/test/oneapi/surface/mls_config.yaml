@@ -1,0 +1,17 @@
+Radius_Tests:
+radius:      [  0.19, 0.24, 0.37, 0.45, 0.94, 1.05, 2.15  ]
+polynomial_order:  [ 2, 3, 4, 5 ]
+upsampling_step: [  0.05, 0.08, 0.12 ]
+upsampling_radius: [ 0.06, 0.10, 0.2 ]
+point_density: [ 20, 50, 85 ]
+dilation_voxel_size: [ 0.06, 0.08, 0.2 ]
+dilation_iteration: [ 5 ]
+test_file: curve3d.pcd
+distinct_cloud_file: curve_close.pcd
+
+radius_p:      [ 0.1 ]
+polynomial_order_p:  [ 2 ]
+block_size: 20000
+test_file_p: milk_color.pcd
+#test_file_p: using_kinfu_large_scale_output.pcd
+

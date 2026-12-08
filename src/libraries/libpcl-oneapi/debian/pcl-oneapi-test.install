@@ -1,0 +1,5 @@
+obj-x86_64-linux-gnu/test/oneapi/*/test_oneapi_* opt/intel/pcl/oneapi/tests/
+test/*.pcd opt/intel/pcl/oneapi/data/
+test/oneapi/data/*.pcd opt/intel/pcl/oneapi/data/
+test/oneapi/*/*.yaml opt/intel/pcl/oneapi/configs/
+test/oneapi/README.md opt/intel/pcl/oneapi/

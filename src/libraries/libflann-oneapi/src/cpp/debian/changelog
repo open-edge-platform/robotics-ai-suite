@@ -1,0 +1,41 @@
+libflann-oneapi (1.9.2-5) UNRELEASED; urgency=medium
+
+  * Fuse gpu_vind_ index remapping and query/radius finiteness validation
+    directly into nearestKernel using a pre-allocated HOST_MEMORY flag.
+  * Switch host-path knnSearchGpu staging buffers to DEVICE_MEMORY with
+    chained async events, reducing per-call synchronization overhead.
+  * Fix strided output index remapping for GPU-resident knnSearch.
+
+ -- ECI Maintainer <eci.maintainer@intel.com>  Mon, 07 Dec 2026 20:35:00 +0000
+
+libflann-oneapi (1.9.2-4) UNRELEASED; urgency=medium
+
+  * Replace host-CPU TBB KD-tree construction with a 100% device-native
+    Morton-sorted collapsed Karras radix tree using SYCL and oneDPL.
+  * Allocate internal tree buffers in DEVICE_MEMORY and support zero-copy
+    sycl::malloc_device inputs with device-side finiteness validation.
+  * Move radiusSearchGpu index remapping to device kernels.
+
+ -- ECI Maintainer <eci.maintainer@intel.com>  Mon, 07 Dec 2026 17:45:00 +0000
+
+libflann-oneapi (1.9.2-3) UNRELEASED; urgency=medium
+
+  * Enable Fedora 44, Fedora 45, and Debian Trixie packaging and CI/CD support.
+  * Install RPM libraries, pkg-config, and CMake metadata under /usr/lib64.
+
+ -- ECI Maintainer <eci.maintainer@intel.com>  Tue, 17 Nov 2026 14:00:00 +0000
+
+libflann-oneapi (1.9.2-2) UNRELEASED; urgency=medium
+
+  * Unpin Intel oneAPI compiler and TBB package dependencies for oneAPI 2026.2+.
+  * Add oneapi-latest CMake presets as the default build and test configuration.
+
+ -- ECI Maintainer <eci.maintainer@intel.com>  Thu, 12 Nov 2026 15:00:00 +0000
+
+libflann-oneapi (1.9.2-1) UNRELEASED; urgency=medium
+
+  * Initial Intel oneAPI DPC++ accelerated FLANN package release.
+  * Provide libflann-oneapi1.9 runtime package and libflann-oneapi-dev.
+  * Support Intel GPU Level Zero device execution with CPU queue fallback.
+
+ -- ECI Maintainer <eci.maintainer@intel.com>  Tue, 08 Sep 2026 12:00:00 +0000

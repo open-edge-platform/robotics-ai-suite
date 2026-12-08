@@ -1,0 +1,30 @@
+Diagnostics:
+  UnusedIncludes: None
+  ClangTidy:
+    Remove: '*'
+
+---
+If:
+  PathMatch: src/cpp/flann/algorithms/dpcpp/.*\.(h|hpp)
+CompileFlags:
+  Add:
+    - -xc++
+    - -fsycl
+    - -isystem
+    - /opt/intel/oneapi/compiler/latest/include
+    - -isystem
+    - /opt/intel/oneapi/dpl/latest/include
+
+---
+If:
+  PathMatch: benchmark/.*\.(h|hpp)
+CompileFlags:
+  Add:
+    - -DFLANN_USE_DPCPP
+    - -fsycl
+    - -I
+    - src/cpp
+    - -isystem
+    - /opt/intel/oneapi/compiler/latest/include
+    - -isystem
+    - /opt/intel/oneapi/dpl/latest/include

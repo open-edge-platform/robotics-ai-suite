@@ -1,0 +1,14 @@
+{
+  "format_version": 1,
+  "ci": {
+    "manifest_namespace": "libflann-oneapi",
+    "changelog_components": [
+      "cpp"
+    ],
+    "package_components": [
+      {
+        "path": "cpp"
+      }
+    ]
+  }
+}

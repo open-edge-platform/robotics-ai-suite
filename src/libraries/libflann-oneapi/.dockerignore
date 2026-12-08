@@ -1,0 +1,10 @@
+.git
+.gitignore
+.clangd
+.vscode
+build
+data
+datasets
+dist
+tmp
+*.save

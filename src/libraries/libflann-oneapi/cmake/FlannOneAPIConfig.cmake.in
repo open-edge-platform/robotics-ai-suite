@@ -1,0 +1,31 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_package(flann QUIET CONFIG)
+if(NOT TARGET flann::flann_cpp)
+    find_dependency(PkgConfig)
+    pkg_check_modules(PC_FLANN REQUIRED flann)
+    if(NOT TARGET flann::flann_cpp)
+        add_library(flann::flann_cpp UNKNOWN IMPORTED)
+        find_library(
+            FLANN_CPP_LIB
+            NAMES flann_cpp
+            HINTS ${PC_FLANN_LIBDIR} ${PC_FLANN_LIBRARY_DIRS})
+        if(FLANN_CPP_LIB)
+            set_target_properties(flann::flann_cpp PROPERTIES IMPORTED_LOCATION "${FLANN_CPP_LIB}")
+        endif()
+        if(PC_FLANN_INCLUDE_DIRS)
+            set_target_properties(flann::flann_cpp PROPERTIES INTERFACE_INCLUDE_DIRECTORIES
+                                                              "${PC_FLANN_INCLUDE_DIRS}")
+        endif()
+        if(PC_FLANN_LIBRARIES)
+            set_target_properties(flann::flann_cpp PROPERTIES INTERFACE_LINK_LIBRARIES
+                                                              "${PC_FLANN_LIBRARIES}")
+        endif()
+    endif()
+endif()
+find_dependency(TBB)
+find_dependency(oneDPL CONFIG)
+
+include("${CMAKE_CURRENT_LIST_DIR}/@oneapi_targets_export_name@.cmake")
+check_required_components("flann-oneapi")

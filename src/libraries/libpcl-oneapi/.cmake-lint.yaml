@@ -1,0 +1,9 @@
+# .cmake-lint.yaml for libpcl-oneapi
+---
+lint:
+  disabled_codes:
+    - C0103
+    - C0111
+    - C0113
+    - C0301
+    - C0307

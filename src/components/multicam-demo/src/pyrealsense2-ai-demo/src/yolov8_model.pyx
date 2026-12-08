@@ -71,39 +71,42 @@ cdef class YoloV8ModelBase():
 		self.ov_model.reshape({0: [1, 3, image_size, image_size]})
 
 		# Fold preprocess (BGR u8 NHWC -> RGB f32 NCHW /255) into the model graph
-		# so the device does color/scale/layout (and on GPU, resize) instead of
-		# the CPU. NPU's compiler does not support dynamic input shapes, so on
-		# NPU we keep the input static and resize on the host before submit.
-		self._device_resize = device.upper().startswith("GPU")
+		# so the device does color/scale/layout instead of the CPU. Input spatial
+		# dimensions stay static (image_size x image_size) because preprocess()
+		# applies aspect-ratio-preserving letterboxing on the host.
+		self._device_resize = False
 		ppp = ov.preprocess.PrePostProcessor(self.ov_model)
-		in_tensor = ppp.input().tensor() \
+		ppp.input().tensor() \
 			.set_element_type(ov.Type.u8) \
 			.set_layout(ov.Layout("NHWC")) \
 			.set_color_format(ov.preprocess.ColorFormat.BGR)
-		if self._device_resize:
-			in_tensor.set_spatial_dynamic_shape()
-		in_pre = ppp.input().preprocess() \
+		ppp.input().preprocess() \
 			.convert_element_type(ov.Type.f32) \
-			.convert_color(ov.preprocess.ColorFormat.RGB)
-		if self._device_resize:
-			in_pre = in_pre.resize(ov.preprocess.ResizeAlgorithm.RESIZE_LINEAR)
-		in_pre.scale(255.0)
+			.convert_color(ov.preprocess.ColorFormat.RGB) \
+			.scale(255.0)
 		ppp.input().model().set_layout(ov.Layout("NCHW"))
 		self.ov_model = ppp.build()
 
+		# Disable auto-batching on GPU: with static input shapes, THROUGHPUT enables
+		# AUTO_BATCH (waiting up to 1000ms to fill a batch), which destroys real-time
+		# camera latency and allocates hundreds of infer requests.
+		compile_cfg = {"PERFORMANCE_HINT": "THROUGHPUT"}
+		if device.upper().startswith("GPU"):
+			compile_cfg["ALLOW_AUTO_BATCHING"] = "NO"
 		self.compiled_model = self.core.compile_model(
 			self.ov_model, device,
-			{"PERFORMANCE_HINT": "THROUGHPUT"}
+			compile_cfg
 		)
 
 		self.input_layer_ir = self.compiled_model.input(0)
-		# Input tensor H/W are dynamic (PPP resizes whatever we feed it down to
-		# the static model size). Track the model's static input size for any
-		# code that wants the post-resize geometry.
 		self.input_height = image_size
 		self.input_width = image_size
 
-		self.infer_queue = AsyncInferQueue(self.compiled_model)
+		# Cap in-flight async requests per camera: static GPU THROUGHPUT can report
+		# hundreds of optimal requests, which exhausts USM host memory across
+		# multiple cameras and builds up queueing latency.
+		optimal_nireq = self.compiled_model.get_property("OPTIMAL_NUMBER_OF_INFER_REQUESTS")
+		self.infer_queue = AsyncInferQueue(self.compiled_model, jobs=min(4, max(2, optimal_nireq)))
 		self.infer_queue.set_callback(self.callback)
 
 		self.infer_request = self.compiled_model.create_infer_request()
@@ -111,7 +114,7 @@ cdef class YoloV8ModelBase():
 		self.infer_times = deque(maxlen=60)  # rolling window for latency (not used for fps display)
 		self._infer_count = 0          # total inferences completed
 		self._infer_start_time = None  # wall time of first completed inference
-		self.outputs = deque()
+		self.outputs = deque(maxlen=4)
 		self.async_mod = True
 		self.name = name
 		if name is None:
@@ -177,13 +180,24 @@ cdef class YoloV8ModelBase():
 		self.outputs.append((boxes, masks, image))
 
 	def preprocess(self, image):
+		# Aspect-ratio-preserving letterbox resize to (input_width, input_height)
+		# with gray (114) padding, matching Ultralytics YOLOv8 preprocessing.
 		# PPP graph handles BGR->RGB, u8->f32, /255, NHWC->NCHW on the device.
-		# When device_resize is on (GPU) we feed the raw camera frame; otherwise
-		# (NPU) we resize on the host so the input matches the static model size.
-		if self._device_resize:
-			frame = image
-		else:
-			frame = cv2.resize(image, (self.input_width, self.input_height))
+		cdef int img_h = image.shape[0]
+		cdef int img_w = image.shape[1]
+		cdef float scale = min(self.input_width / float(img_w), self.input_height / float(img_h))
+		cdef int new_w = int(round(img_w * scale))
+		cdef int new_h = int(round(img_h * scale))
+		cdef int pad_x = (self.input_width - new_w) // 2
+		cdef int pad_y = (self.input_height - new_h) // 2
+		cdef int pad_right = self.input_width - new_w - pad_x
+		cdef int pad_bottom = self.input_height - new_h - pad_y
+
+		resized = cv2.resize(image, (new_w, new_h), interpolation=cv2.INTER_LINEAR)
+		frame = cv2.copyMakeBorder(
+			resized, pad_y, pad_bottom, pad_x, pad_right,
+			cv2.BORDER_CONSTANT, value=(114, 114, 114)
+		)
 		return np.ascontiguousarray(frame[np.newaxis])
 
 	def postprocess(self, pred_boxes, pred_masks, orig_img):
@@ -201,19 +215,19 @@ cdef class YoloV8ModelBase():
 		cdef int img_height = orig_img.shape[0]
 		cdef int img_width = orig_img.shape[1]
 
-		cdef np.ndarray[float, ndim=2] boxes = box_predictions[:, :4]
+		cdef float scale = min(self.input_width / float(img_width), self.input_height / float(img_height))
+		cdef int new_w = int(round(img_width * scale))
+		cdef int new_h = int(round(img_height * scale))
+		cdef int pad_x = (self.input_width - new_w) // 2
+		cdef int pad_y = (self.input_height - new_h) // 2
 
-		# Scale boxes to original image dimensions
-		cdef np.ndarray[long, ndim=1] input_shape = np.array([self.input_width, self.input_height, self.input_width, self.input_height])
-		boxes = np.divide(boxes, input_shape, dtype=np.float32)
-		boxes *= np.array([img_width, img_height, img_width, img_height])
-
-		# Convert bounding box (x, y, w, h) to bounding box (x1, y1, x2, y2)
-		cdef np.ndarray[float, ndim=2] xy = boxes.copy();
-		boxes[..., 0] = xy[..., 0] - xy[..., 2] / 2
-		boxes[..., 1] = xy[..., 1] - xy[..., 3] / 2
-		boxes[..., 2] = xy[..., 0] + xy[..., 2] / 2
-		boxes[..., 3] = xy[..., 1] + xy[..., 3] / 2
+		# Convert bounding box (cx, cy, w, h) in letterbox space to (x1, y1, x2, y2) in original image space
+		cdef np.ndarray[float, ndim=2] xy = box_predictions[:, :4].copy()
+		cdef np.ndarray[float, ndim=2] boxes = np.empty_like(xy)
+		boxes[..., 0] = (xy[..., 0] - xy[..., 2] / 2.0 - pad_x) / scale
+		boxes[..., 1] = (xy[..., 1] - xy[..., 3] / 2.0 - pad_y) / scale
+		boxes[..., 2] = (xy[..., 0] + xy[..., 2] / 2.0 - pad_x) / scale
+		boxes[..., 3] = (xy[..., 1] + xy[..., 3] / 2.0 - pad_y) / scale
 
 		# Check the boxes are within the image
 		boxes[:, 0] = np.clip(boxes[:, 0], 0, img_width)
@@ -326,23 +340,32 @@ cdef class YoloV8ModelBase():
 
 		cdef np.ndarray[float, ndim=3] masks = masks_.reshape((-1, mask_height, mask_width))
 
-		# Downscale the boxes to match the mask size
-		scale_boxes = self.rescale_boxes(boxes, (img_height, img_width), (mask_height, mask_width))
+		# Map original-image boxes back into the letterboxed mask coordinate space
+		cdef float scale = min(self.input_width / float(img_width), self.input_height / float(img_height))
+		cdef int new_w = int(round(img_width * scale))
+		cdef int new_h = int(round(img_height * scale))
+		cdef int pad_x = (self.input_width - new_w) // 2
+		cdef int pad_y = (self.input_height - new_h) // 2
+		cdef float mx_scale = mask_width / float(self.input_width)
+		cdef float my_scale = mask_height / float(self.input_height)
 
 		# For every box/mask pair, get the mask map
-		mask_maps = np.zeros((len(scale_boxes), img_height, img_width))
-		blur_size = (int(img_width / mask_width), int(img_height / mask_height))
-		for i in range(len(scale_boxes)):
+		mask_maps = np.zeros((len(boxes), img_height, img_width), dtype=np.uint8)
+		blur_size = (max(1, int(img_width / mask_width)), max(1, int(img_height / mask_height)))
+		for i in range(len(boxes)):
 
-			scale_x1 = int(math.floor(scale_boxes[i][0]))
-			scale_y1 = int(math.floor(scale_boxes[i][1]))
-			scale_x2 = int(math.ceil(scale_boxes[i][2]))
-			scale_y2 = int(math.ceil(scale_boxes[i][3]))
+			scale_x1 = max(0, min(mask_width - 1, int(math.floor((boxes[i][0] * scale + pad_x) * mx_scale))))
+			scale_y1 = max(0, min(mask_height - 1, int(math.floor((boxes[i][1] * scale + pad_y) * my_scale))))
+			scale_x2 = max(scale_x1 + 1, min(mask_width, int(math.ceil((boxes[i][2] * scale + pad_x) * mx_scale))))
+			scale_y2 = max(scale_y1 + 1, min(mask_height, int(math.ceil((boxes[i][3] * scale + pad_y) * my_scale))))
 
-			x1 = int(math.floor(boxes[i][0]))
-			y1 = int(math.floor(boxes[i][1]))
-			x2 = int(math.ceil(boxes[i][2]))
-			y2 = int(math.ceil(boxes[i][3]))
+			x1 = max(0, min(img_width, int(math.floor(boxes[i][0]))))
+			y1 = max(0, min(img_height, int(math.floor(boxes[i][1]))))
+			x2 = max(0, min(img_width, int(math.ceil(boxes[i][2]))))
+			y2 = max(0, min(img_height, int(math.ceil(boxes[i][3]))))
+
+			if x2 <= x1 or y2 <= y1:
+				continue
 
 			scale_crop_mask = masks[i][scale_y1:scale_y2, scale_x1:scale_x2]
 			crop_mask = cv2.resize(scale_crop_mask, (x2 - x1, y2 - y1), interpolation=cv2.INTER_CUBIC)
