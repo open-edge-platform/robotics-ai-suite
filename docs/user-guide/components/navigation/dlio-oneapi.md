@@ -102,7 +102,7 @@ Builds directly on the Intel® Robotics AI Suite [PCL oneAPI Component](../senso
 
 | Package / Target | Build Type | Description |
 | --- | --- | --- |
-| `ros-<distro>-dlio-core` (`libdlio.so`, `dlio::dlio`, `dlio.pc`) | Pure CMake (`icpx`) | Shared C++17 odometry library with oneAPI SYCL GPU/CPU backends, OpenMP CPU reference backend, and optional header-only PCL adapter (`dlio/adapters/pcl.hpp`). |
+| `libdlio-oneapi` (`libdlio.so`, `dlio::dlio`, `dlio.pc`) | Pure CMake (`icpx`) | Shared C++17 odometry library installed under `/usr` with oneAPI SYCL GPU/CPU backends, OpenMP CPU reference backend, and optional header-only PCL adapter (`dlio/adapters/pcl.hpp`). |
 | `ros-<distro>-dlio-ros2` (`dlio_odom_node`, `dlio_ros2_component`) | `ament_cmake` (`g++`) | Composable ROS 2 odometry node, zero-PCL `PointCloud2` converter, default parameter file (`dlio_params.yaml`), and launch file (`dlio.launch.py`). |
 
 ---
@@ -124,7 +124,7 @@ Builds directly on the Intel® Robotics AI Suite [PCL oneAPI Component](../senso
 
 :::{tab-item} ROS 2 Deployment (Recommended)
 
-Install the ROS 2 node and runtime library (automatically pulls `ros-<distro>-dlio-core`, `libpcl-oneapi`, and `libflann-oneapi` runtime dependencies):
+Install the ROS 2 node and runtime library (automatically pulls `libdlio-oneapi`, `libpcl-oneapi`, and `libflann-oneapi` runtime dependencies):
 
 ```bash
 sudo apt-get update
@@ -139,7 +139,7 @@ For standalone C++17 applications without ROS 2:
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y ros-${ROS_DISTRO}-dlio-core
+sudo apt-get install -y libdlio-oneapi
 ```
 
 :::
