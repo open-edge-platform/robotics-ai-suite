@@ -1,37 +1,62 @@
-# Release Notes: Robotics AI Suite 2026.2
+# Release Notes: Robotics AI Suite 2026.3
 
-**Release Date**: September 10, 2026
+**Release Date**: December 3, 2026
 
 ## Autonomous Mobile Robot
 
+**New**:
+
+- **Wandering modular architecture & sensor fusion**:
+  - Added `adbscan-sensor-fusion` (`0.1.0-1`) with a point-cloud fusion node and sensor configurations (ROS 2 Humble and Jazzy).
+  - Added `nav2-adbscan-layer` (`0.1.0-1`) providing an ADBSCAN Nav2 costmap plugin and obstacle markers (ROS 2 Humble and Jazzy).
+  - Added `wandering-bringup` (`0.2.0-2`) consolidating Gazebo simulation and Clearpath Robotics Jackal bringup under Wandering.
+  - Added `wandering-app` (`2.4.0-1`) as the dedicated Wandering application package and promoted `wandering` (`2.4.0-1`) to the top-level Wandering metapackage, replacing legacy per-platform Wandering tutorial packages (`wandering-aaeon-tutorial`, `wandering-gazebo-tutorial`, `wandering-irobot-tutorial`, `wandering-jackal-tutorial`, `wandering-tutorials`).
+- **ADBSCAN core library & obstacle interfaces**:
+  - Added `adbscan-core` (`0.1.0-2`), extracting a shared, reusable clustering library package for ROS 2 Humble and Jazzy.
+  - Added `nav2-dynamic-msgs` (`0.0.1-1`) for obstacle message interfaces alongside ADBSCAN (ROS 2 Humble, Jazzy, and Lyrical).
+  - Removed legacy standalone ADBSCAN tutorial wrapper packages (`aaeon-adbscan-tutorial`, `follow-me-tutorial`, `follow-me-tutorial-w-gesture`).
+- **Initial ROS 2 Lyrical Luth (Ubuntu 26.04 LTS, Resolute) support**: Added `ros-lyrical-benchmark-framework` (`0.2.6-12`) and `ros-lyrical-nav2-dynamic-msgs` (`0.0.1-1`), with `ros-kpi` build and environment setup scripts updated to detect and source `/opt/ros/lyrical`.
+- **Canonical Workshop environments**: Added Canonical Workshop configurations, SDK hooks, and validation guides for AMR components (`adbscan`, `collaborative-slam`, `fast-mapping`, `groundfloor`, `its-planner`, `multicam-demo`, `object-detection`, `ros-kpi`, `wandering`, `realsense`, and `ros1-bridge`).
+- **Installer**: Added an RT-Linux installation option to the Robotics AI Suite installer.
+
 **Improved**:
 
-- Added opt-in per-stage latency profiling (lock-free ring buffer with a dedicated writer thread, using `CLOCK_MONOTONIC` to stay immune to PTP clock steps) behind CMake build options, off by default to match upstream.
-- Hardened the ported SLAM sources with mutex/locking corrections around shared LiDAR/IMU buffers, division-by-zero and out-of-bounds guards, `main()` try/catch wrapping, and removal of an internal-lab IP address from a configuration comment (BDBA information-leakage finding).
-- `ros-kpi`: Streamlined the benchmarking component and its packaging.
+- **`ros-kpi` (`benchmark-framework` `0.2.6` → `0.2.6-12`)**:
+  - Added the `wandering_jackal` physical hardware benchmark scenario for Clearpath Robotics Jackal (J100) with the AAEON UP Nexus WCL Edge onboard compute board, including MCU/motor power-monitoring guidance (`JACKAL_POWER_MONITORING.md`), Makefile targets, and scoped cleanup sweeps that preserve Clearpath base services.
+  - Added opt-in remote-launch benchmarking over SSH (`--remote-ip` / `--remote-user` and `remote:` YAML config) with automatic Fast DDS unicast peer discovery (`fastdds_peers.py`), `ROS_DOMAIN_ID` auto-detection, remote CPU/memory probing, and Intel `xe` DRM GPU sysfs monitoring support (`tile*/gt*/gtidle`, `freq0`).
+  - Added per-core CPU hot-spotting stacked by ROS 2 node (`visualize_resources.py --core-nodes`) and automatic latency-spike correlation with top CPU consumers in Level 1 KPI output (`analyze_trigger_latency.py --max-latency-spikes`).
+  - Updated `wandering` and `adbscan` benchmark profiles to use `wandering_bringup` headless simulation and direct `ros2 bag play` + `adbscan_sub` launch, respectively; added `python3-jsonschema` and `python3-openpyxl` runtime dependencies and an installed-package `test-e2e` target.
+- **Object Detection & Segmentation tutorials (`object-detection-tutorial` `2.3-4`/`2.3-5`, `segmentation-realsense-tutorial` `2.3-4`/`2.3-5`)**:
+  - Added a `headless` launch argument (default `auto` when no display is available) that skips RViz, drops the RViz pipeline output that aborted `openvino_node`, and prints detections to the terminal.
+  - Changed default inference device selection to `device:=AUTO` (GPU when available, otherwise CPU), registered the `device` launch argument by name, and added graceful shutdown with a list of available OpenVINO™ devices if the selected device is unavailable.
+- **RealSense tutorial (`realsense2-tutorial-demo` `2.3-5` – `2.3-7`)**: Added a `camera_type` launch argument (`usb`/`gmsl`) with a `find_cameras.sh` detection helper replacing `use_sub_camera`, and explicitly set color and depth profiles for the D457 GMSL branch to prevent invalid-resolution fallbacks.
+- **Unified workspace & CMake/CPack Debian packaging**:
+  - Migrated Debian packaging from legacy `debhelper` (`debian/control`, `rules`, `compat`) to native CMake/CPack in a unified `src/` workspace layout across `adbscan`, `collaborative-slam`, `groundfloor`, `its-planner`, `multicam-demo`, `object-detection`, `ros-kpi`, and `simulations`.
+  - Dropped build-only `ament` tooling (`ament-cmake`, `ament-lint-auto`, `ament-lint-common`) from runtime dependencies in `pointcloud-groundfloor-segmentation` (`2.4-1`).
+
+**Fixed**:
+
+- **`realsense2-tutorial-demo` (`2.3-5`)**: Added `image_transport_overrides.yaml` to restrict raw image topics to compatible color/depth transports, preventing `realsense2_camera_node` from attaching color compressors to depth topics (and vice versa), which previously caused continuous conversion errors and visible camera stream stutter.
+- **`wandering-bringup` (`0.2.0-2`)**: Updated `wait_for_slam_map` readiness probe to use `transient_local` and `reliable` QoS and removed a duplicate `slam_toolbox_nav2` launch action in `wandering_sim.launch.py`.
+- **`simulations` (`picknplace`, `picknplace-simulation`, `robot-config`, `robot-config-plugins`, `rvc`, `rvc-simulation`, `realsense2-tutorial-demo`, `turtlesim-tutorial-demo`)**: Set `CMAKE_INSTALL_PREFIX` to `/opt/ros/<distro>` during Debian packaging so `.dsv` environment hooks (such as `CYCLONEDDS_URI`) resolve to the installed ROS prefix; guarded optional `gazebo_msgs` imports in `robot_config.utils` for Gazebo Harmonic deployments.
+- **`ros-kpi` (`0.2.6-1` – `0.2.6-11`)**: Fixed thread-mode CPU attribution in `aggregate_core_by_node()` via `tgid`, fixed a `ros2_graph_monitor.py` startup race that silently produced an empty `graph_timing.csv`, fixed file-handle leaks in GPU/NPU resource monitoring, fixed `CONF_LAUNCH_CMD` quoting and `/opt/ros/*/lib/` cleanup sweeps in `benchmark_runner.sh`, and increased `realsense2_tutorial` `init_sleep` to 20 s for USB camera detection.
 
 ## Humanoid Toolkit
 
-This release extends humanoid support to the Intel® Core™ Ultra Series 3 Processors-based platform, introduces NVIDIA Isaac-GR00T foundation-model pipelines accelerated with the OpenVINO™ toolkit, and adds three new LiDAR-based SLAM back-ends for mobile robot localization and mapping, each shipped as a pristine upstream git submodule with Intel changes applied as patches, so they can be evaluated as alternative back-ends without forking the reference navigation stack. All three are validated by replaying public datasets and include reference Intel® Core™ Ultra Series 3 Processors core-pinning and frequency-locking scripts plus opt-in per-stage latency profiling.
-
 **New**:
 
-- **LIO SLAM: FAST-LIO2** — Added a computationally efficient, tightly-coupled LiDAR-Inertial Odometry pipeline (`fast-lio2-demo`) ported to ROS 2 Jazzy on Ubuntu 24.04. Includes new LiDAR configurations, a configurable OpenMP thread count sized from runtime CPU affinity, a preprocessing crash fix for Velodyne scans missing a `time` field, and validation via public NCLT dataset replay.
-- **LIVO SLAM: FAST-LIVO2** — Added a direct (feature-less) LiDAR-Inertial-Visual Odometry pipeline (`fast-livo2-demo`) that fuses LiDAR-inertial pose estimation with dense visual-inertial tracking for robustness in geometrically- or visually-degraded environments. Ported from ROS 1/catkin to ROS 2 (validated on Humble and Jazzy), with a Livox Mid-360 + RealSense D415 sensor profile and validation via public NTU VIRAL dataset replay.
-- **LIO SLAM: Point-LIO** — Added a high-bandwidth, robust LiDAR-Inertial Odometry pipeline (`point-lio-demo`) using a point-by-point EKF update (no in-frame motion distortion) and a stochastic-process-augmented kinematic model that tolerates IMU saturation during aggressive motion. Ported to ROS 2/ament with new Avia, Mid-360, and Velodyne configurations and validation via public UrbanLoco dataset replay.
-- **GR00T N1.7 (OpenVINO™ Toolkit)** — Added `gr00t-n1d7-ov`, an implementation of the NVIDIA Isaac-GR00T N1.7 embodied AI foundation model for robot manipulation and generalist control, with an end-to-end pipeline that accelerates inference on Intel platforms via OpenVINO™ IR model conversion. Includes a LIBERO finetuned-checkpoint workflow for convenient evaluation.
-- **GEAR-SONIC Whole-Body Control** — Added `gr00t-wbc`, a comprehensive optimization of the SONIC humanoid whole-body-control (WBC) inference pipeline on the Intel® Core™ Ultra Series 3 Processors-based platform. SONIC is a behavior foundation model that produces natural, whole-body movement (walking, crawling, teleoperation, multi-modal control) from a single unified policy. The pipeline adds OpenVINO™ inference acceleration, a real-time control thread design, and priority-based Intel NPU scheduling, demonstrating that Intel® Core™ Ultra Series 3 Processors can meet SONIC WBC's determinism requirements with substantial power savings compared to GPU execution (OpenVINO™ 2026.3, ROS 2 Jazzy, Ubuntu 24.04 RT).
+- **6D Object Pose Estimation: GDRNPP (OpenVINO™ Toolkit)** — Added `gdrnpp-ov`, an OpenVINO™-accelerated 6D object pose estimation pipeline combining YOLOX object detection with GDRN pose estimation on Intel CPUs and GPUs (`AUTO` device selection). Supports direct regression, PnP RANSAC, optional depth-based translation refinement (`CppEGLRenderer`), BOP evaluation, per-stage profiling, and a lightweight deployment environment without PyTorch, `torchvision`, `mmcv`, or `detectron2`.
 
 **Improved**:
 
-- **Model Predictive Control (MPC) demo** — Updated the OCS2-based MPC pipeline (ACT reference model + OCS2 optimization + MuJoCo simulation) documentation and setup for the 2026.2 platform.
-- Added reference Intel® Core™ Ultra Series 3 Processors core-pinning and CPU frequency-locking scripts and reproducible one-command validation flows (`reproduce_all.sh`) across the new SLAM pipelines for deterministic, comparable benchmarking.
-- Refreshed the imitation-learning and VLA sample pipelines (ACT, Diffusion Policy, Improved 3D Diffusion Policy, Pi0.5 with Real-Time Chunking, Robotics Diffusion Transformer, LLM Robotics, OpenClaw + AgenticROS, ORB-SLAM3) for the 2026.2 documentation and platform references.
+- **GR00T N1.7 (`gr00t-n1d7-ov`)** — Updated the single-OV server path to read `llm_static_seq_len` from export metadata and pad `input_ids`, `attention_mask`, and `position_ids` to the static sequence length.
+- **Platform & Sensor Documentation** — Updated Humanoid validated hardware listings for Intel® Core™ Ultra Series 2 and Series 3 Processors and expanded GMSL camera SSDT configuration documentation.
 
 
 :::{toctree}
 :hidden:
 
+Release Notes 2026.2 <./release-notes/release-2026.2.md>
 Release Notes 2026.1 <./release-notes/release-2026.1.md>
 Release Notes 2026.0 <./release-notes/release-2026.0.md>
 Release Notes 25.36 <./release-notes/release-25.36.md>
