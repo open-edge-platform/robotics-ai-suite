@@ -74,7 +74,7 @@ This directory contains the GitHub Actions workflows for continuous integration,
      - For `deploy`, sets a pending `PR preview` commit status on the PR.
   2. `deploy`:
      - Confirms the PR is still open at the built commit.
-     - Downloads the `website` artifact from the triggering run, syncs it to `pr/<number>` in S3, invalidates the CloudFront path, and posts or updates a PR comment with the preview link.
+     - Downloads the `website` artifact from the triggering run, syncs it to `pr/<number>` in S3, invalidates the CloudFront path, and posts or updates a PR comment with the preview link and direct links to changed or added pages.
   3. `report`:
      - Finalizes the `PR preview` status: success linking to the preview, or failure when the deploy fails.
   4. `cleanup`:
