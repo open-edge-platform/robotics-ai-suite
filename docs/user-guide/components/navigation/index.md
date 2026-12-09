@@ -109,6 +109,14 @@ Real-time spatial clustering with ADBScan, 3D voxel representation with FastMapp
 Direct 6-DoF state estimation using FAST-LIO2, FAST-LIVO2, and Point-LIO on Intel platforms with CPU core pinning.
 :::
 
+:::{grid-item-card} **DLIO oneAPI Component**
+:link: dlio-oneapi
+:link-type: doc
+:link-alt: clickable cards
+
+Intel oneAPI / SYCL GPU-accelerated Direct LiDAR-Inertial Odometry (`libdlio` & `dlio_ros2`) with a pure C++17 ABI and zero-PCL ROS 2 node.
+:::
+
 :::{grid-item-card} **Collaborative Visual SLAM**
 :link: collaborative-slam
 :link-type: doc
@@ -179,6 +187,7 @@ The following table indexes navigation packages, tutorials, and end-to-end refer
 | **Robot Re-localization** | Localization Recovery | Low-memory candidate pose scoring, recovery behavior | [Robot Re-localization Package for ROS 2 Navigation](navigation-relocalization.md) |
 | **Dynamic Obstacle Avoidance** | Costmaps / Perception | Adaptive DBSCAN (`nav2_adbscan_layer`), RealSense, LiDAR | [Dynamic Obstacle Avoidance and Costmap Layers](dynamic-obstacle-avoidance.md) |
 | **LIO & LIVO Pipelines** | Odometry / State Estimation | FAST-LIO2, FAST-LIVO2, Point-LIO, Livox Mid-360, IMU | [LiDAR and Visual Odometry Pipelines (LIO & LIVO)](lio-livo-pipelines.md) |
+| **DLIO oneAPI Component** | Odometry / State Estimation | Intel oneAPI SYCL, `libdlio`, `dlio_ros2`, NanoGICP, Ouster/Velodyne/Hesai/Livox | [DLIO oneAPI Component](dlio-oneapi.md) |
 | **Collaborative Visual SLAM** | Mapping / SLAM | Multi-robot map merging, SSE/AVX2/Level-Zero optimization | [Collaborative Visual SLAM](collaborative-slam.md) |
 | **FastMapping Algorithm** | 3D Voxel Mapping | OctoMap 3D voxel generation from RealSense depth cameras | [FastMapping Algorithm](run-fastmapping-algorithm.md) |
 | **ADBSCAN Follow-me** | Tracking / Perception | Adaptive point cloud clustering, person tracking and following | [ADBSCAN Follow-me](adbscan-follow-me.md) |
@@ -199,6 +208,7 @@ its-path-planner-plugin
 navigation-relocalization
 dynamic-obstacle-avoidance
 lio-livo-pipelines
+DLIO oneAPI Component <dlio-oneapi>
 Collaborative Visual SLAM <collaborative-slam>
 FastMapping Algorithm <run-fastmapping-algorithm>
 ADBSCAN Follow-me <adbscan-follow-me>

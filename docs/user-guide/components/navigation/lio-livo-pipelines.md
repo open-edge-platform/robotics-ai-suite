@@ -4,7 +4,7 @@ Accurate and low-latency state estimation is the foundation of dynamic and auton
 
 The Robotics AI Suite integrates high-performance **LiDAR-Inertial Odometry (LIO)** and **LiDAR-Inertial-Visual Odometry (LIVO)** pipelines to deliver real-time, 6-DoF pose estimation and high-density 3D mapping on Intel platforms.
 
-For detailed deployment tutorials and pipeline source code, refer to [LIO SLAM: FAST-LIO2](../../software_references/humanoid/sample_pipelines/fast_lio2_demo.md), [LIVO SLAM: FAST-LIVO2](../../software_references/humanoid/sample_pipelines/fast_livo2_demo.md), and [LIO SLAM: Point-LIO](../../software_references/humanoid/sample_pipelines/point_lio_demo.md).
+For detailed deployment tutorials and pipeline source code, refer to [LIO SLAM: FAST-LIO2](../../software_references/humanoid/sample_pipelines/fast_lio2_demo.md), [LIVO SLAM: FAST-LIVO2](../../software_references/humanoid/sample_pipelines/fast_livo2_demo.md), and [LIO SLAM: Point-LIO](../../software_references/humanoid/sample_pipelines/point_lio_demo.md). For Intel GPU-accelerated Direct LiDAR-Inertial Odometry via a reusable C++17 library and zero-PCL ROS 2 node, see the [DLIO oneAPI Component](dlio-oneapi.md).
 
 
 ## Architecture Overview
