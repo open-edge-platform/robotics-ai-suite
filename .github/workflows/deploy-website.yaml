@@ -15,18 +15,10 @@ on:  # yamllint disable-line rule:truthy
   push:
     branches: [main]
     paths: *website-paths
-  workflow_dispatch:
-    inputs:
-      release_branch:
-        description: >-
-          Release branch to publish as a selectable documentation version
-          (e.g. release-2026.3.0). Leave empty to publish main.
-        required: false
-        default: ''
-        type: string
+  workflow_dispatch: {}
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || inputs.release_branch || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 env:
@@ -50,31 +42,28 @@ jobs:
       - name: Resolve documentation version
         id: version
         env:
-          RELEASE_BRANCH: ${{ inputs.release_branch }}
+          REF_NAME: ${{ github.ref_name }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          if [[ -n "$RELEASE_BRANCH" ]]; then
-            if [[ ! "$RELEASE_BRANCH" =~ ^release-([0-9]+\.[0-9]+)(\.[0-9]+)?$ ]]; then
-              echo "::error::Invalid release branch: $RELEASE_BRANCH (expected release-X.Y[.Z])"
-              exit 1
-            fi
-            version="${BASH_REMATCH[1]}"
-            checkout_ref="release-${BASH_REMATCH[1]}${BASH_REMATCH[2]}"
-            base_url="/${version}/"
-          else
+          if [[ -n "$PR_NUMBER" ]]; then
             version=dev
-            checkout_ref=""
-            base_url="${PR_NUMBER:+/pr/${PR_NUMBER}}/"
-            [[ "$base_url" != / ]] || base_url=/dev/
+            base_url="/pr/${PR_NUMBER}/"
+          elif [[ "$REF_NAME" =~ ^release-([0-9]+\.[0-9]+)(\.[0-9]+)?$ ]]; then
+            version="${BASH_REMATCH[1]}"
+            base_url="/${version}/"
+          elif [[ "$REF_NAME" == "main" ]]; then
+            version=dev
+            base_url="/dev/"
+          else
+            echo "::error::Unsupported branch for publishing: $REF_NAME (expected main or release-X.Y[.Z])"
+            exit 1
           fi
           echo "version=${version}" >> "$GITHUB_OUTPUT"
-          echo "checkout_ref=${checkout_ref}" >> "$GITHUB_OUTPUT"
           echo "base_url=${base_url}" >> "$GITHUB_OUTPUT"
 
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          ref: ${{ steps.version.outputs.checkout_ref }}
           fetch-depth: 0
           persist-credentials: false
 
@@ -82,6 +71,8 @@ jobs:
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020  # v7.0.0
         with:
           node-version: 22.12.0
+          cache: npm
+          cache-dependency-path: docs/website/package-lock.json
 
       - name: Install dependencies
         working-directory: docs/website
@@ -148,7 +139,7 @@ jobs:
     needs: build
     if: >-
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
-      github.ref == 'refs/heads/main'
+      (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/release-'))
     runs-on: ubuntu-latest
     # Serialize read-modify-write of the shared switcher.json across versions.
     concurrency:
