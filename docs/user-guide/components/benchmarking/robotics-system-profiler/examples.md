@@ -1,8 +1,6 @@
-<!--
-Copyright (C) 2026 Intel Corporation
+{/* Copyright (C) 2026 Intel Corporation
 
-SPDX-License-Identifier: Apache-2.0
--->
+SPDX-License-Identifier: Apache-2.0 */}
 
 # Practical Examples
 
@@ -14,24 +12,22 @@ A 30-second snapshot to verify system health.
 
 1. Source your ROS2 environment:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    source /opt/ros/jazzy/setup.bash
    ```
 
-   :::
-   :::{tab-item} **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    source /opt/ros/humble/setup.bash
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
 2. Launch your ROS2 system:
 

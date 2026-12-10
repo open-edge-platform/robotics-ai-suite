@@ -52,15 +52,3 @@
 
 - **GR00T N1.7 (`gr00t-n1d7-ov`)** — Updated the single-OV server path to read `llm_static_seq_len` from export metadata and pad `input_ids`, `attention_mask`, and `position_ids` to the static sequence length.
 - **Platform & Sensor Documentation** — Updated Humanoid validated hardware listings for Intel® Core™ Ultra Series 2 and Series 3 Processors and expanded GMSL camera SSDT configuration documentation.
-
-
-:::{toctree}
-:hidden:
-
-Release Notes 2026.2 <./release-notes/release-2026.2.md>
-Release Notes 2026.1 <./release-notes/release-2026.1.md>
-Release Notes 2026.0 <./release-notes/release-2026.0.md>
-Release Notes 25.36 <./release-notes/release-25.36.md>
-Release Notes 25.15 <./release-notes/release-25.15.md>
-
-:::

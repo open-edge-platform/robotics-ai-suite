@@ -75,11 +75,6 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Enable version switcher
-        env:
-          DOCS_VERSION: ${{ steps.version.outputs.version }}
-        run: printf '%s\n%s\n' "$DOCS_URL" "$DOCS_VERSION" > docs/user-guide/switcher_data.txt
-
       - name: Set up Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020  # v7.0.0
         with:
@@ -91,20 +86,14 @@ jobs:
         working-directory: docs/website
         run: npm ci
 
-      - name: Build Sphinx and Docusaurus
+      - name: Build Docusaurus website
         working-directory: docs/website
         env:
           BASE_URL: ${{ steps.version.outputs.base_url }}
+          DOCS_VERSION: ${{ steps.version.outputs.version }}
+          SITE_URL: ${{ env.DOCS_URL }}
           HF_ORG: ${{ vars.HF_ORG }}
         run: npm run build
-
-      # Release branches may hardcode a different switcher URL in conf.py.
-      - name: Point version switcher at site
-        working-directory: docs/website/build
-        run: |
-          key='DOCUMENTATION_OPTIONS.theme_switcher_json_url ='
-          grep -rlZF "$key" development-stack \
-            | xargs -0 -r sed -i "s|${key}.*;\$|${key} '${DOCS_URL}/${SWITCHER_PATH}';|"
 
       - name: Install browsers for website tests
         working-directory: docs/website
@@ -124,13 +113,14 @@ jobs:
         run: |
           test -s build/index.html
           test -s build/models/index.html
+          test -s build/skills/index.html
           test ! -e 'build/models/:slug'
           ! grep -Fq '/models/:slug/' build/sitemap.xml
           test -s build/development-stack/ai-suite-robotics/index.html
-          test -s build/development-stack/_static/styles/pydata-sphinx-theme.css
+          test -s build/development-stack/hardware_blueprints/index.html
           test -s build/search-index.json
-          grep -Fq 'href="../_static/styles/pydata-sphinx-theme.css?digest=' build/development-stack/ai-suite-robotics/index.html
-          grep -Fq 'href="../_static/css/style_home_section_tiles.css"' build/development-stack/ai-suite-robotics/index.html
+          test -s build/llms.txt
+          test -s build/llms-full.txt
           grep -Fq "href=\"${PREVIEW_BASE}models/\"" build/development-stack/ai-suite-robotics/index.html
           grep -Fq "href=\"${PREVIEW_BASE}development-stack/ai-suite-robotics/\"" build/development-stack/ai-suite-robotics/index.html
 

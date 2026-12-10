@@ -2,10 +2,7 @@
 
 Isaac-GR00T is an open embodied AI foundation-model stack for robot manipulation and generalist control. It is designed for workflows involving perception, reasoning, and action generation in robotics applications.
 
-```{image} ../../developer_tools/assets/images/gr00t-n1d7-model-architecture.png
-:align: center
-:width: 85%
-```
+<img src={require("../../developer_tools/assets/images/gr00t-n1d7-model-architecture.png").default} alt="" style={{ width: "85%", display: "block", margin: "0 auto" }} />
 
 This project demonstrates an implementation the gr00t n1.7 using the OpenVINO™ toolkit, specifically accelerating inference on Intel platforms. It provides a comprehensive end-to-end pipeline.
 

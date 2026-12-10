@@ -16,24 +16,22 @@ Complete the [Getting Started](../../../platform_foundation/getting_started.md) 
 
 ## Install OpenVINO™ toolkit tutorial packages
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 sudo apt install ros-jazzy-object-detection-tutorial
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 sudo apt install ros-humble-object-detection-tutorial
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ## Run Demo with Image Input
 
@@ -57,8 +55,9 @@ Run one of the following commands to launch the object detection node with a spe
   ros2 launch object_detection_tutorial openvino_object_detection.launch.py device:=NPU
   ```
 
-> [!NOTE]
-> If no device is specified, the GPU is selected by default as an inference engine.
+:::note
+If no device is specified, the GPU is selected by default as an inference engine.
+:::
 
 Once the tutorial is started, the ``mobilenetssd`` model is downloaded, converted into IR files, and the inference process begins.
 
@@ -73,4 +72,4 @@ To close this application, type ``Ctrl-c`` in the terminal where you ran the lau
 ### Troubleshooting
 
 For general robot issues, refer to
-the [troubleshooting guide](../../../resources/troubleshooting).
+the [troubleshooting guide](../../../resources/troubleshooting.md).

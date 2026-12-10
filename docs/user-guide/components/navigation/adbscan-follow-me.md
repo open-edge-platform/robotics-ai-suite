@@ -1,8 +1,6 @@
-<!--
-Copyright (C) 2026 Intel Corporation
+{/* Copyright (C) 2026 Intel Corporation
 
-SPDX-License-Identifier: Apache-2.0
--->
+SPDX-License-Identifier: Apache-2.0 */}
 
 # ADBSCAN Follow-me
 
@@ -118,47 +116,43 @@ Complete the [Getting Started](../../platform_foundation/getting_started.md) gui
 Install the following package with ROS 2 bag files in order to publish point
 cloud data from LIDAR and RealSense camera:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 sudo apt install ros-jazzy-bagfile-laser-pointcloud
 ```
 
-:::
-:::{tab-item}  **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 sudo apt install ros-humble-bagfile-laser-pointcloud
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 Run the following commands in a terminal:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 source /opt/ros/jazzy/setup.bash
 ros2 bag play --loop /opt/ros/jazzy/share/bagfiles/laser-pointcloud
 ```
 
-:::
-:::{tab-item}  **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 source /opt/ros/humble/setup.bash
 ros2 bag play --loop /opt/ros/humble/share/bagfiles/laser-pointcloud
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 This command will launch the ROS 2 bag file and publish the recorded point
 cloud data to respective topics. You will view the following screen output:
@@ -174,49 +168,45 @@ include `/scan` (point cloud from 2D LIDAR) and `/camera/depth/color/points`
 Install `ros-jazzy-adbscan-oneapi` Deb package from Intel® Autonomous Mobile
 Robot APT repository:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 sudo apt update
 sudo apt install ros-jazzy-adbscan-oneapi
 ```
 
-:::
-:::{tab-item}  **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 sudo apt update
 sudo apt install ros-humble-adbscan-oneapi
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 Run the following command in a terminal:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 source /opt/ros/jazzy/setup.bash
 ros2 run adbscan_ros2 adbscan_sub --ros-args --params-file /opt/ros/jazzy/share/adbscan_ros2/config/adbscan_sub_RS.yaml
 ```
 
-:::
-:::{tab-item}  **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 source /opt/ros/humble/setup.bash
 ros2 run adbscan_ros2 adbscan_sub --ros-args --params-file /opt/ros/humble/share/adbscan_ros2/config/adbscan_sub_RS.yaml
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 This will print tables with the benchmarking data as showed below:
 
@@ -231,49 +221,45 @@ which PCL library is being used.
 Install `ros-jazzy-adbscan-ros2` Deb package from Intel® Autonomous Mobile
 Robot APT repository
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 sudo apt update
 sudo apt install ros-jazzy-adbscan-ros2
 ```
 
-:::
-:::{tab-item}  **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 sudo apt update
 sudo apt install ros-humble-adbscan-ros2
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 Run the following command in a terminal
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 source /opt/ros/jazzy/setup.bash
 ros2 run adbscan_ros2 adbscan_sub --ros-args --params-file /opt/ros/jazzy/share/adbscan_ros2/config/adbscan_sub_RS.yaml
 ```
 
-:::
-:::{tab-item}  **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 source /opt/ros/humble/setup.bash
 ros2 run adbscan_ros2 adbscan_sub --ros-args --params-file /opt/ros/humble/share/adbscan_ros2/config/adbscan_sub_RS.yaml
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 This will print a similar table with the benchmarking data.
 
@@ -300,24 +286,22 @@ For example, you can use the following command to run the optimized ADBSCAN
 with `oneapi_octree` library and display the benchmarking data for
 an average of 5 frames:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 ros2 run adbscan_ros2 adbscan_sub --ros-args --params-file /opt/ros/jazzy/share/adbscan_ros2/config/adbscan_sub_RS.yaml  -p benchmark_number_of_frames:=5 -p oneapi_library:=oneapi_octree
 ```
 
-:::
-:::{tab-item}  **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 ros2 run adbscan_ros2 adbscan_sub --ros-args --params-file /opt/ros/humble/share/adbscan_ros2/config/adbscan_sub_RS.yaml  -p benchmark_number_of_frames:=5 -p oneapi_library:=oneapi_octree
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 A complete list of the reconfigurable parameters is given below:
 
@@ -419,26 +403,24 @@ utilize the `taskset` command to set the process's CPU affinity. For example,
 you can direct `adbscan_ros2` to run on CPU core 0 which is
 a performance-core (P-core).
 
-  ::::{tab-set}
-  :::{tab-item} **Jazzy**
-  :sync: jazzy
+  <Tabs groupId="humble-jazzy">
+  <TabItem value="jazzy" label="Jazzy">
 
   ```bash
   source /opt/ros/jazzy/setup.bash
   taskset -c 0 ros2 run adbscan_ros2 adbscan_sub --ros-args --params-file /opt/ros/jazzy/share/adbscan_ros2/config/adbscan_sub_RS.yaml
   ```
 
-  :::
-  :::{tab-item}  **Humble**
-  :sync: humble
+  </TabItem>
+  <TabItem value="humble" label="Humble">
 
   ```bash
   source /opt/ros/humble/setup.bash
   taskset -c 0 ros2 run adbscan_ros2 adbscan_sub --ros-args --params-file /opt/ros/humble/share/adbscan_ros2/config/adbscan_sub_RS.yaml
   ```
 
-  :::
-  ::::
+  </TabItem>
+  </Tabs>
 
 ## Simulate Follow-me in Gazebo
 
@@ -460,26 +442,24 @@ Install `ros-jazzy-followme-turtlebot3-gazebo` Deb package from Intel®
 Autonomous Mobile Robot APT repository. This is the wrapper package which will
 launch all of the dependencies in the backend.
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 sudo apt update
 sudo apt install ros-jazzy-followme-turtlebot3-gazebo
 ```
 
-:::
-:::{tab-item}  **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 sudo apt update
 sudo apt install ros-humble-followme-turtlebot3-gazebo
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 #### Activate Python Virtual Environment
 
@@ -496,9 +476,8 @@ This application uses
 [Mediapipe Hands Framework](https://mediapipe.readthedocs.io/en/latest/solutions/hands.html)
 for hand gesture recognition and Intel® OpenVINO™ for speech recognition. Install the following modules:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 pip3 install --upgrade pip
@@ -509,9 +488,8 @@ pip3 install -r /opt/ros/jazzy/share/followme_turtlebot3_gazebo/scripts/requirem
 pip3 install -r /opt/ros/jazzy/share/followme_turtlebot3_gazebo/scripts/requirements_audio_jazzy.txt
 ```
 
-:::
-:::{tab-item}  **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 pip3 install --upgrade pip
@@ -522,33 +500,31 @@ pip3 install -r /opt/ros/humble/share/followme_turtlebot3_gazebo/scripts/require
 pip3 install -r /opt/ros/humble/share/followme_turtlebot3_gazebo/scripts/requirements_audio_humble.txt
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ### Run Demo with 2D Lidar
 
 Run the following script to launch `Gazebo` simulator and ROS 2 rviz2.
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 sudo chmod +x /opt/ros/jazzy/share/followme_turtlebot3_gazebo/scripts/demo_lidar.sh
 /opt/ros/jazzy/share/followme_turtlebot3_gazebo/scripts/demo_lidar.sh
 ```
 
-:::
-:::{tab-item}  **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 sudo chmod +x /opt/ros/humble/share/followme_turtlebot3_gazebo/scripts/demo_lidar.sh
 /opt/ros/humble/share/followme_turtlebot3_gazebo/scripts/demo_lidar.sh
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 You will see two panels side-by-side: `Gazebo` GUI on the left and ROS 2 RViz
 display on the right.
@@ -591,26 +567,24 @@ the following conditions are true:
 
 Run the following script to launch `Gazebo` simulator and ROS 2 rviz2.
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 sudo chmod +x /opt/ros/jazzy/share/followme_turtlebot3_gazebo/scripts/demo_RS.sh
 /opt/ros/jazzy/share/followme_turtlebot3_gazebo/scripts/demo_RS.sh
 ```
 
-:::
-:::{tab-item}  **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 sudo chmod +x /opt/ros/humble/share/followme_turtlebot3_gazebo/scripts/demo_RS.sh
 /opt/ros/humble/share/followme_turtlebot3_gazebo/scripts/demo_RS.sh
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 In this demo, RealSense camera of the TurtleBot3 robot is selected as
 the input point cloud sensor. After running all of the above commands,
@@ -714,24 +688,22 @@ Find a brief description of the parameters in the following list:
 - You can stop the demo anytime by pressing `ctrl-C`. If the `Gazebo` simulator
   freezes or does not stop, please use the following commands in a terminal:
 
-  ::::{tab-set}
-  :::{tab-item} **Jazzy (Gazebo Harmonic)**
-  :sync: jazzy
+  <Tabs groupId="humble-jazzy">
+  <TabItem value="jazzy" label="Jazzy (Gazebo Harmonic)">
 
   ```bash
   sudo killall -9 gz ruby
   ```
 
-  :::
-  :::{tab-item}  **Humble (Gazebo Fortress)**
-  :sync: humble
+  </TabItem>
+  <TabItem value="humble" label="Humble (Gazebo Fortress)">
 
   ```bash
   sudo killall -9 gazebo gzserver gzclient
   ```
 
-  :::
-  ::::
+  </TabItem>
+  </Tabs>
 
 ## Deploy Follow-me on a Physical Mobile Robot (Clearpath Jackal / AAEON AMR)
 
@@ -759,26 +731,24 @@ before continuing.
 Deployments can run from the prebuilt Debian packages installed from the
 Robotics AI Dev Kit APT repository:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 sudo apt update
 sudo apt install ros-jazzy-adbscan-ros2 ros-jazzy-adbscan-ros2-follow-me ros-jazzy-follow-me-interfaces
 ```
 
-:::
-:::{tab-item}  **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 sudo apt update
 sudo apt install ros-humble-adbscan-ros2 ros-humble-adbscan-ros2-follow-me ros-humble-follow-me-interfaces
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 Alternatively, if building directly from source in a cloned workspace:
 
@@ -791,9 +761,8 @@ source install/setup.bash
 
 To launch the follow-me application on a robot platform using Intel RealSense depth sensing, run:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 source /opt/ros/jazzy/setup.bash
@@ -803,9 +772,8 @@ source /opt/ros/jazzy/setup.bash
 ros2 launch adbscan_ros2_follow_me play_demo_realsense_launch.py
 ```
 
-:::
-:::{tab-item}  **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 source /opt/ros/humble/setup.bash
@@ -815,31 +783,29 @@ source /opt/ros/humble/setup.bash
 ros2 launch adbscan_ros2_follow_me play_demo_realsense_launch.py
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 For 2D LiDAR based tracking:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 source /opt/ros/jazzy/setup.bash
 ros2 launch adbscan_ros2_follow_me play_demo_lidar_launch.py
 ```
 
-:::
-:::{tab-item}  **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 source /opt/ros/humble/setup.bash
 ros2 launch adbscan_ros2_follow_me play_demo_lidar_launch.py
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 After starting the node, the robot begins searching for trackable clusters in its initial detection radius (`init_tgt_loc`, default 0.5m–0.8m) and tracks the centroid of the acquired target as it moves.
 
@@ -937,4 +903,4 @@ Find a brief description of the parameters in the following list:
   parameter `max_angular` in the parameter file.
 - If the motor controller board does not start, restart the robot.
 - For general robot issues, refer to
-  the [troubleshooting guide](../../resources/troubleshooting).
+  the [troubleshooting guide](../../resources/troubleshooting.md).

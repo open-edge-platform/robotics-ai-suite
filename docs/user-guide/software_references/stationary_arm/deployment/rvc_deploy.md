@@ -6,7 +6,7 @@ The Stationary Robot Toolkit Vision and Controls Reference Demo (RVC) is a ROS 2
 
 The demonstration connects real-time camera perception, 2D/3D grasp selection, state-machine task orchestration, and MoveIt 2 Servo trajectory streaming into an integrated industrial cell pipeline.
 
-```{mermaid}
+```mermaid
 flowchart LR
     camera[RealSense Depth Camera] --> perception[Perception Engine]
     perception --> grasp[Oriented Grasp Selection]
@@ -89,12 +89,10 @@ The motion controller loads runtime constraints and workspace bounding boxes fro
 ### 2. Waypoint and Coordinate Frame Conversion
 Universal Robots teach pendants and ROS 2 use different coordinate conventions. To define custom safe points and drop locations in `waypoint.yaml`, transform the pendant readings:
 
-:::{figure} ../images/convertWaypoint.png
-:alt: Converting Teach Pendant Coordinates to ROS 2
-:width: 600px
-
-Converting Universal Robots teach pendant tool positions to ROS 2 coordinate conventions
-:::
+<figure>
+<img src={require("../images/convertWaypoint.png").default} alt="Converting Teach Pendant Coordinates to ROS 2" style={{ width: "600px" }} />
+<figcaption>Converting Universal Robots teach pendant tool positions to ROS 2 coordinate conventions</figcaption>
+</figure>
 
 1. Set the pendant coordinate feature dropdown to **base**.
 2. Note the pendant Cartesian position $(X, Y, Z)$ and convert to ROS 2 meters:
@@ -178,9 +176,7 @@ When substituting the Robotiq 2F-85 with a custom pneumatic or electric gripper:
 2. If the gripper driver uses `ros2_control`, expose the active joints in the hardware configuration.
 3. Compute the new Tool Center Point (TCP) z-offset (distance from `tool0` to the grasping point) and update `ee_link` in the MoveIt 2 configuration.
 
-:::{figure} ../images/tftree.svg
-:alt: TF Tree of Composite Robot Model
-:width: 100%
-
-ROS 2 TF transformation hierarchy for the composite manipulator and gripper
-:::
+<figure>
+<img src={require("../images/tftree.svg").default} alt="TF Tree of Composite Robot Model" style={{ width: "100%" }} />
+<figcaption>ROS 2 TF transformation hierarchy for the composite manipulator and gripper</figcaption>
+</figure>

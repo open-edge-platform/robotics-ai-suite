@@ -1,8 +1,6 @@
-<!--
-Copyright (C) 2026 Intel Corporation
+{/* Copyright (C) 2026 Intel Corporation
 
-SPDX-License-Identifier: Apache-2.0
--->
+SPDX-License-Identifier: Apache-2.0 */}
 
 # Quick Start Guide
 
@@ -13,26 +11,24 @@ Complete the [installation](installation.md) before proceeding.
 The `quickstart` script provides a guided menu that handles ROS2 environment
 setup automatically:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 cd /opt/ros/jazzy/benchmarking
 ./quickstart
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 cd /opt/ros/humble/benchmarking
 ./quickstart
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 The menu guides you through:
 
@@ -48,26 +44,24 @@ The `./quickstart` script is the recommended entry point.
 
 ### Monitor All Nodes
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 source /opt/ros/jazzy/setup.bash
 export ROS_DOMAIN_ID=0
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 source /opt/ros/humble/setup.bash
 export ROS_DOMAIN_ID=0
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ```bash
 # Quick 30-second check
@@ -96,9 +90,10 @@ uv run python src/monitor_stack.py --node /slam_toolbox --session my_session --d
 ./grafana-monitor.sh --remote-ip 192.168.1.100 --remote-user ubuntu --node /slam_toolbox
 ```
 
-> [!NOTE]
-> Allow 30–60 seconds for DDS discovery to complete before topic data
-> starts flowing on remote sessions. Use `--duration` ≥ 90s for remote monitoring.
+:::note
+Allow 30–60 seconds for DDS discovery to complete before topic data
+starts flowing on remote sessions. Use `--duration` ≥ 90s for remote monitoring.
+:::
 
 ## Results
 

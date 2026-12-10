@@ -1,7 +1,4 @@
-<link rel="stylesheet" type="text/css" href="../_static/css/style_home_section_tiles.css">
-
 # Robotics AI Suite
-
 
 Edge AI Suites are collections of open, industry-specific AI software
 development kits (SDKs), microservices, and sample applications for independent
@@ -17,13 +14,9 @@ actuators, or optimizing an AI workload on Intel hardware, these documents help
 you find compatible components and pipelines—and guide deployment on Intel
 hardware.
 
-:::{image} ./images/intro-light.png
-:class: only-light
-:::
+<img src={require("./images/intro-light.png").default} alt="" className="only-light" />
 
-:::{image} ./images/intro-dark.png
-:class: only-dark
-:::
+<img src={require("./images/intro-dark.png").default} alt="" className="only-dark" />
 
 ## Robot Form Factors
 
@@ -61,72 +54,3 @@ Continue to the System Requirements guide to learn about supported Intel process
 - **[System Requirements](./platform_foundation/system_requirements.md)** — select a platform and install an OS distribution.
 
 ![Robot Background](./images/RobotBackground.png)
-
-:::{toctree}
-:caption: Getting Started
-:hidden:
-
-System Requirements <platform_foundation/system_requirements.md>
-Development Kits <platform_foundation/development_kits/index.md>
-Installation & Setup <platform_foundation/getting_started.md>
-:::
-
-:::{toctree}
-:caption: Components
-:hidden:
-
-ROS 2 Runtime <components/runtime/index>
-Real-time Determinism <components/realtime_determinism/index>
-Sensors & Perception <components/sensors/index>
-Navigation & SLAM <components/navigation/index>
-Manipulation <components/manipulation/index>
-Simulation <components/simulation/index>
-Virtualization & Workshops <components/virtualization/index>
-Benchmarking & Profiling <components/benchmarking/index>
-Security <components/security/index>
-:::
-
-
-:::{toctree}
-:caption: AI Toolkits
-:hidden:
-
-Overview <ai_resources/intel_powered_ai>
-OpenVINO™ <ai_resources/openvino/index>
-PyTorch XPU <ai_resources/developer_tools/pytorch-xpu>
-Physical AI Studio <ai_resources/physical_ai_studio>
-Geti™ <ai_resources/developer_tools/geti>
-Intel® oneAPI <ai_resources/developer_tools/oneapi>
-AI Skills <ai_resources/skills/index>
-:::
-
-:::{toctree}
-:caption: Hardware Blueprints
-:hidden:
-
-Blueprints and Requirements <hardware_blueprints/index>
-Autonomous Mobile Robot <hardware_blueprints/amr/index>
-Humanoid Robot <hardware_blueprints/humanoid/index>
-Stationary Arm <hardware_blueprints/stationary_arm/index>
-:::
-
-:::{toctree}
-:caption: Reference Workflows
-:hidden:
-
-Autonomous Mobile Robot <software_references/amr/index>
-Humanoid Robot <software_references/humanoid/index>
-Stationary Arm <software_references/stationary_arm/index>
-:::
-
-:::{toctree}
-:caption: Resources
-:hidden:
-
-Software Index <resources/index>
-Heterogeneous Computing <resources/heterogeneous_computing.md>
-Troubleshooting <resources/troubleshooting.md>
-Glossary <resources/glossary.md>
-Release Notes <resources/release-notes.md>
-Get Help or Contribute <https://docs.openedgeplatform.intel.com/dev/OEP-articles/contribution-guide.html>
-:::

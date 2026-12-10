@@ -19,49 +19,45 @@ Complete the [Getting Started](../../../platform_foundation/getting_started.md) 
 
 Install `picknplace-simulation` Debian package from Intel® Autonomous Mobile Robot APT repository.
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 sudo apt update
 sudo apt install ros-jazzy-picknplace-simulation
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 sudo apt update
 sudo apt install ros-humble-picknplace-simulation
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ## Run Demo
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 source /opt/ros/jazzy/setup.bash
 ros2 launch picknplace warehouse.launch.py
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 source /opt/ros/humble/setup.bash
 ros2 launch picknplace warehouse.launch.py
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 FastDDS as backend some times causing stability issues.  Recommended to run with cyclone DDS.
 
@@ -90,8 +86,9 @@ The demonstration workflow is as follows:
 - The item is then placed onto the AMR, which is based on the TurtleBot3 Waffle robot design.
 - Using Nav2, the AMR autonomously plans and traverses a path to the second robotic arm, referred to as ARM2.
 
-> [!NOTE]
-> This demo prioritizes the representation of combined stack usage over intricate details. Some assumptions have been made for simplicity. For instance, the item's location on the conveyor belt is sourced directly from Gazebo without integrating perception systems.
+:::note
+This demo prioritizes the representation of combined stack usage over intricate details. Some assumptions have been made for simplicity. For instance, the item's location on the conveyor belt is sourced directly from Gazebo without integrating perception systems.
+:::
 
 ## Other Details
 
@@ -133,26 +130,24 @@ default configurations, optimized for speed.
 To utilize Cyclone DDS, enable it through the following commands. The apt
 install command issued earlier will ensure Cyclone DDS is installed.
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 sudo apt-get install ros-jazzy-rmw-cyclonedds-cpp
 export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 sudo apt-get install ros-humble-rmw-cyclonedds-cpp
 export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ## Launch Sequence
 

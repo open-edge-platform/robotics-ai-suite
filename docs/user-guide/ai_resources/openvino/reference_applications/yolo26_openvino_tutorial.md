@@ -25,24 +25,22 @@ Connect a USB camera before you launch a pipeline.
 
 ### Install Deb package
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 sudo apt install ros-jazzy-openvino-yolo26
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 sudo apt install ros-humble-openvino-yolo26
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ## Run Demo with USB Camera Input
 
@@ -67,9 +65,10 @@ sudo apt install ros-humble-openvino-yolo26
    ros2 topic hz /ros2_openvino_toolkit/detected_objects
    ```
 
-> [!NOTE]
-> Add `fetch_models:=true` to the launch command to export a missing model before the
-> pipeline starts. In this case, step 1 is not needed.
+:::note
+Add `fetch_models:=true` to the launch command to export a missing model before the
+pipeline starts. In this case, step 1 is not needed.
+:::
 
 To close this application, type ``Ctrl-c`` in the terminal where you ran the launch command.
 
@@ -167,4 +166,4 @@ few results on other images.
 ### Troubleshooting
 
 For general robot issues, refer to
-the [troubleshooting guide](../../../resources/troubleshooting).
+the [troubleshooting guide](../../../resources/troubleshooting.md).

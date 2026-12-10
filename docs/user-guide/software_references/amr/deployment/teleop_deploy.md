@@ -1,8 +1,7 @@
-```{eval-rst}
-.. meta::
-   :description: Validate mobile robot motor control with keyboard teleoperation.
-   :keywords: AMR, teleoperation, keyboard, AAEON
-```
+---
+description: "Validate mobile robot motor control with keyboard teleoperation."
+keywords: ["AMR","teleoperation","keyboard","AAEON"]
+---
 
 # Deploy Robot Teleop Using a Keyboard
 
@@ -27,26 +26,24 @@ You have a robot and a keyboard or an SSH/VNC connection to the robot.
 
 3. Ensure the `ros2-amr-interface` Debian package is installed:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    sudo apt update
    sudo apt install ros-jazzy-aaeon-ros2-amr-interface
    ```
 
-   :::
-   :::{tab-item} **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    sudo apt update
    sudo apt install ros-humble-aaeon-ros2-amr-interface
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
 4. Open a terminal on the robot or establish a new SSH connection to start the control node.
 
@@ -66,30 +63,27 @@ You have a robot and a keyboard or an SSH/VNC connection to the robot.
 
    - Ensure the AAEON node configuration file sets `port_name` to the correct USB device:
 
-     ::::{tab-set}
-     :::{tab-item} **Jazzy**
-     :sync: jazzy
+     <Tabs groupId="humble-jazzy">
+     <TabItem value="jazzy" label="Jazzy">
 
      ```bash
      vi /opt/ros/jazzy/share/ros2_amr_interface/params/aaeon_node_params.yaml
      ```
 
-     :::
-     :::{tab-item} **Humble**
-     :sync: humble
+     </TabItem>
+     <TabItem value="humble" label="Humble">
 
      ```bash
      vi /opt/ros/humble/share/ros2_amr_interface/params/aaeon_node_params.yaml
      ```
 
-     :::
-     ::::
+     </TabItem>
+     </Tabs>
 
    - Start the motor control node:
 
-     ::::{tab-set}
-     :::{tab-item} **Jazzy**
-     :sync: jazzy
+     <Tabs groupId="humble-jazzy">
+     <TabItem value="jazzy" label="Jazzy">
 
      ```bash
      AAEON_NODE_CONFIG_FILE=/opt/ros/jazzy/share/ros2_amr_interface/params/aaeon_node_params.yaml
@@ -101,9 +95,8 @@ You have a robot and a keyboard or an SSH/VNC connection to the robot.
         --remap /amr/battery:=/sensors/battery_state
      ```
 
-     :::
-     :::{tab-item} **Humble**
-     :sync: humble
+     </TabItem>
+     <TabItem value="humble" label="Humble">
 
      ```bash
      AAEON_NODE_CONFIG_FILE=/opt/ros/humble/share/ros2_amr_interface/params/aaeon_node_params.yaml
@@ -115,8 +108,8 @@ You have a robot and a keyboard or an SSH/VNC connection to the robot.
         --remap /amr/battery:=/sensors/battery_state
      ```
 
-     :::
-     ::::
+     </TabItem>
+     </Tabs>
 
 5. [Only for Robot Operating System (ROS) Jazzy] Install the required package if it is not
    already installed:
@@ -127,24 +120,22 @@ You have a robot and a keyboard or an SSH/VNC connection to the robot.
 
 6. On another terminal or new SSH connection, start the teleop keyboard:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    ros2 run teleop_twist_keyboard teleop_twist_keyboard
    ```
 
-   :::
-   :::{tab-item} **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    TURTLEBOT3_MODEL=aaeon ros2 run turtlebot3_teleop teleop_keyboard
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
    When the node starts, it displays the available keyboard commands for controlling the robot.
    The commands depend on the selected robot model.
@@ -153,4 +144,4 @@ You have a robot and a keyboard or an SSH/VNC connection to the robot.
 
 You can stop the demo at any time by pressing `Ctrl+C`.
 
-For general robot issues, see the [troubleshooting guide](../../../resources/troubleshooting).
+For general robot issues, see the [troubleshooting guide](../../../resources/troubleshooting.md).

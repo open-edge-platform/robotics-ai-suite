@@ -5,13 +5,12 @@ It streamlines the path from teleoperated demonstrations to trained manipulation
 
 Explore the source, documentation, and installation instructions:
 
-::::{grid} 1
+<Grid columns="1">
 
-:::{grid-item-card} **Physical AI Studio on GitHub**
-:link: https://github.com/open-edge-platform/physical-ai-studio
-:link-type: url
-:link-alt: clickable cards
+<GridCard title="Physical AI Studio on GitHub" href="https://github.com/open-edge-platform/physical-ai-studio">
 
 Explore the Physical AI Studio repository on GitHub for source code, documentation, installation instructions, and release packages.
-:::
-::::
+
+</GridCard>
+
+</Grid>

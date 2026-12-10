@@ -21,54 +21,42 @@ validating the resulting environment.
 
 For performance analysis, see [Benchmarking and Profiling](../components/benchmarking/index.md).
 
+<Grid columns="2">
 
-::::{grid} 2
-
-:::{grid-item-card} **OpenVINO™**
-:link: openvino/index
-:link-type: doc
-:link-alt: clickable cards
+<GridCard title="OpenVINO™" to="/development-stack/ai_resources/openvino/">
 
 Optimize and deploy deep-learning inference on available Intel compute devices.
-:::
 
-:::{grid-item-card} **PyTorch XPU**
-:link: developer_tools/pytorch-xpu
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="PyTorch XPU" to="/development-stack/ai_resources/developer_tools/pytorch-xpu/">
 
 Accelerate model prototyping, training, and fine-tuning on Intel GPUs.
-:::
 
-:::{grid-item-card} **Physical AI Studio**
-:link: physical_ai_studio
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="Physical AI Studio" to="/development-stack/ai_resources/physical_ai_studio/">
 
 Capture teleoperation datasets, train imitation-learning policies, and evaluate embodied AI workflows.
-:::
 
-:::{grid-item-card} **Geti™**
-:link: developer_tools/geti
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="Geti™" to="/development-stack/ai_resources/developer_tools/geti/">
 
 Use an end-to-end pipeline to label data and create vision AI models optimized for Intel.
-:::
 
-:::{grid-item-card} **Intel® oneAPI**
-:link: developer_tools/oneapi
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="Intel® oneAPI" to="/development-stack/ai_resources/developer_tools/oneapi/">
 
 Develop and accelerate heterogeneous C++, SYCL, and data-parallel compute workloads.
-:::
 
-:::{grid-item-card} **AI Skills**
-:link: skills/index
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="AI Skills" to="/development-stack/ai_resources/skills/">
 
 Find skills for use with the Robotics AI Suite to power AI-enabled development.
-:::
-::::
+
+</GridCard>
+
+</Grid>

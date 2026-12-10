@@ -1,5 +1,4 @@
-(advantech-mio-5381)=
-# Advantech MIO-5381
+# Advantech MIO-5381 {#advantech-mio-5381}
 
 ## Product Link
 
@@ -27,7 +26,6 @@ There is a seperate GMSL AIC **SOM-CM10** This guide will also cover how to powe
 3. **SOM-CM10** Power connection
 4. **Connect** The display, keyboard, mouse.
 5. **Verify** the BIOS and confirm the kit boots.
-
 
 ## Steps
 
@@ -85,10 +83,3 @@ or wobble.
 ## Next Steps
 
 - **[GMSL](./interfaces/gmsl.md)** — review the operating systems validated for this kit before installing your OS.
-
-:::{toctree}
-:caption: Components
-:hidden:
-Supported Operating Systems <supported-operating-systems>
-Interfaces <interfaces/index>
-:::

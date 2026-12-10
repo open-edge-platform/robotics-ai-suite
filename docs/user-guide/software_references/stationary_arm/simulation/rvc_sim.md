@@ -10,7 +10,7 @@ The simulation environment uses **Gazebo** to model physical contacts, kinematic
 * **Camera Sensor**: Simulated RGB-D camera sensor plugin publishing synthetic color images and point clouds matching the RealSense D415 optical frame.
 * **Workstation Environment**: Worktable surface, collision boundary volumes, and target pickable objects.
 
-```{mermaid}
+```mermaid
 flowchart LR
     gazebo[Gazebo Simulation World] -->|Synthetic RGB-D Streams| vision[Perception Engine]
     vision --> grasp[Grasp Selection]

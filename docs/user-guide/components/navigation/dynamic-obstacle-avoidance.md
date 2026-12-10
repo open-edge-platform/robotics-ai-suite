@@ -6,10 +6,9 @@ The Robotics AI Suite addresses dynamic obstacle avoidance by combining high-spe
 
 For practical application examples, see [ADBSCAN Follow-me](adbscan-follow-me.md), [FastMapping Algorithm](run-fastmapping-algorithm.md), and [3D Pointcloud Groundfloor Segmentation for RealSense Camera and 3D LiDAR](../sensors/reference_applications/pointcloud-groundfloor-segmentation.md).
 
-
 ## Architecture Overview
 
-```{mermaid}
+```mermaid
 flowchart TD
     subgraph Sensors["Perception Sensors"]
         RS["RealSense Depth Camera\n(/camera/depth/color/points)"]
@@ -50,7 +49,6 @@ flowchart TD
     Controller --> CmdVel
 ```
 
-
 ## ADBScan: Adaptive Spatial Clustering
 
 Density-Based Spatial Clustering of Applications with Noise (DBSCAN) is an unsupervised clustering algorithm that groups points closely packed together while marking points in low-density regions as outliers. Standard DBSCAN requires fixed distance parameters ($\epsilon$), which leads to poor performance on LiDAR and depth camera point clouds where point density decreases quadratically with distance.
@@ -69,7 +67,6 @@ where $r = \sqrt{x^2 + y^2 + z^2}$ is the Euclidean distance from the sensor ori
 - **Dynamic Cluster Tracking**: Tracks moving centroids, velocities, and 3D oriented bounding boxes of moving obstacles across consecutive frames.
 - **Costmap Plugin (`nav2_adbscan_layer`)**: Emits clustered obstacle arrays directly to a custom Nav2 costmap layer (`nav2_adbscan_layer::ADBScanLayer`), updating lethal and circumscribed costs dynamically without waiting for standard voxel decay timeouts.
 
-
 ## FastMapping: 3D Volumetric Voxel Representation
 
 While 2D occupancy grids are computationally lightweight, they cannot represent multi-level structures, overhanging tables, low clearance pipes, or cantilevered racking.
@@ -80,7 +77,6 @@ The **FastMapping** component provides an Intel-optimized OctoMap implementation
 - **Dynamic 2D Projection**: Projects active 3D voxel volumes into 2D Nav2 obstacle layers on the fly, allowing 2D global and local planners to safely route under elevated obstacles while stopping for hanging obstructions.
 - **Hardware Acceleration**: Optimized with AVX2 and Level-Zero compute kernels for low-latency voxel raycasting on integrated Intel GPUs (iGPUs).
 
-
 ## 3D Groundfloor Segmentation & Traversability
 
 For ground-based AMRs and humanoid robots operating over ramps, uneven ground, and outdoor pavement, naive height filtering classifies sloped terrain as obstacles.
@@ -90,7 +86,6 @@ The **3D Pointcloud Groundfloor Segmentation** package addresses this:
 1. **Surface Normal Estimation**: Computes point surface normals to differentiate vertical obstacle walls from planar floors and inclined ramps.
 2. **Convex Hull Ground Extraction**: Fits planar equations to identify drivable ground, separating positive obstacles (boxes, walls, humans) from negative obstacles (stairs, drop-offs).
 3. **Traversability Scoring**: Publishes labeled traversability point clouds that feed into Nav2 costmaps with terrain roughness penalties.
-
 
 ## Configuring the Dynamic Costmap Stack
 
@@ -144,14 +139,12 @@ local_costmap:
         inflation_radius: 0.60
 ```
 
-
 ## Tuning Controller Server for Dynamic Obstacles
 
 To avoid oscillations when navigating around dynamic obstacles, configure the controller server with appropriate forward simulation lookaheads and collision penalties:
 
 - **MPPI Controller (`nav2_mppi_controller::MPPIController`)**: Uses GPU/CPU vectorized trajectory rollouts to evaluate hundreds of prospective trajectories in real time, smoothly maneuvering around moving targets.
 - **DWB Local Planner (`dwb_core::DWBLocalPlanner`)**: For differential drive platforms, tune `Oscillation.oscillation_reset_dist` and `PathAlign.scale` to avoid abrupt stops when dynamic obstacle layers clear or shift.
-
 
 ## Related Documentation
 

@@ -25,33 +25,30 @@ Complete the [Getting Started](../../platform_foundation/getting_started.md) gui
 Install the `ros-jazzy-its-relocalization-bringup` Deb package from the
 Intel Autonomous Mobile Robot APT repository
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 sudo apt install ros-jazzy-its-relocalization-bringup
 ```
 
-:::
-:::{tab-item}  **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 sudo apt install ros-humble-its-relocalization-bringup
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ### Run the Re-localization
 
 Run the following script to set environment variables and bring up ROS 2
 navigation, and TurtleBot3 robot in Gazebo simulation:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 source /opt/ros/jazzy/setup.bash
@@ -60,9 +57,8 @@ export GAZEBO_MODEL_PATH=$GAZEBO_MODEL_PATH:/opt/ros/jazzy/share/turtlebot3_gaze
 ros2 launch nav2_bringup tb3_simulation_launch.py headless:=False
 ```
 
-:::
-:::{tab-item}  **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 source /opt/ros/humble/setup.bash
@@ -71,8 +67,8 @@ export GAZEBO_MODEL_PATH=$GAZEBO_MODEL_PATH:/opt/ros/humble/share/turtlebot3_gaz
 ros2 launch nav2_bringup tb3_simulation_launch.py headless:=False
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 Set the robot **2D Pose Estimate** in rviz2:
 
@@ -87,26 +83,24 @@ Set the robot **2D Pose Estimate** in rviz2:
 Once ROS 2 navigation is running in Gazebo and the initial robot position is set,
 open a new terminal to bring up the re-localization:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 source /opt/ros/jazzy/setup.bash
 ros2 launch relocalization_bringup relocalization.launch.xml
 ```
 
-:::
-:::{tab-item}  **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 source /opt/ros/humble/setup.bash
 ros2 launch relocalization_bringup relocalization.launch.xml
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 To simulate the re-localization package, we have developed a demo application
 that replicates a scenario in which the sensor encounters a temporary failure.
@@ -119,11 +113,12 @@ toward the goal. To run this demo application execute:
 ros2 launch relocalization_bringup relocalization_demo.launch.xml mode:=demo
 ```
 
-> [!NOTE]
-> Before launching the relocalization package, ensure that the robot
-> initial pose has been set as described above.
+:::note
+Before launching the relocalization package, ensure that the robot
+initial pose has been set as described above.
+:::
 
 ## Troubleshooting
 
 For general robot issues, refer to
-the [troubleshooting guide](../../resources/troubleshooting).
+the [troubleshooting guide](../../resources/troubleshooting.md).

@@ -1,3 +1,6 @@
+import FragmentConditional1 from "./fragment_conditional.md";
+import FragmentTroubleshooting2 from "./fragment_troubleshooting.md";
+
 # Express Setup
 
 The Express Setup will use an installation tool to automatically configure and install the necessary content on your system. If you prefer to perform the steps yourself, use the [Step-by-step Setup](step_by_step.md) guide.
@@ -33,9 +36,10 @@ Visit the Canonical Ubuntu website to see the detailed installation instructions
    sudo -E ./robotics-installer
    ```
 
-   > [!NOTE]
-   > If you are behind a network proxy, make sure you have
-   > defined ``http_proxy`` and ``https_proxy`` environment variables
+   :::note
+   If you are behind a network proxy, make sure you have
+   defined ``http_proxy`` and ``https_proxy`` environment variables
+   :::
 
    ![Installer](../../images/install/installer_1.png)
 
@@ -45,9 +49,10 @@ Visit the Canonical Ubuntu website to see the detailed installation instructions
 
 5. The installer will list all the steps which will be performed. 
 
-   > [!NOTE]
-   > The installer will first initialize the system by uninstalling any packages with names matching the following patterns:
-   > ``*oneapi*`` ``ros-*`` ``intel-igc*`` ``*openvino*`` ``*gazebo*`` ``*realsense*`` ``*level-zero*`` ``libze1``
+   :::note
+   The installer will first initialize the system by uninstalling any packages with names matching the following patterns:
+   ``*oneapi*`` ``ros-*`` ``intel-igc*`` ``*openvino*`` ``*gazebo*`` ``*realsense*`` ``*level-zero*`` ``libze1``
+   :::
 
    ![Installer](../../images/install/installer_3.png)
 
@@ -73,10 +78,11 @@ To use ROS 2 commands in the current shell, source ROS 2 shell setup script:
 source /opt/ros/jazzy/setup.bash
 ```
 
-> [!NOTE]
-> Use an individual ``ROS_DOMAIN_ID`` for every ROS 2
-> node that is expected to participate in a given ROS 2 graph in order to avoid conflicts
-> in handling messages.
+:::note
+Use an individual ``ROS_DOMAIN_ID`` for every ROS 2
+node that is expected to participate in a given ROS 2 graph in order to avoid conflicts
+in handling messages.
+:::
 
 ## 4. Next steps
 
@@ -85,9 +91,6 @@ At this point, the installation is complete. For next steps, explore the followi
 - [Software Index](../../resources/index.md)
 - [Autonomous Mobile Robot Tutorials and Demos](../../software_references/amr/index.md)
 
+<FragmentConditional1 />
 
-```{include} fragment_conditional.md
-```
-
-```{include} fragment_troubleshooting.md
-```
+<FragmentTroubleshooting2 />

@@ -1,8 +1,6 @@
-<!--
-Copyright (C) 2026 Intel Corporation
+{/* Copyright (C) 2026 Intel Corporation
 
-SPDX-License-Identifier: Apache-2.0
--->
+SPDX-License-Identifier: Apache-2.0 */}
 
 # Groundfloor Segmentation Workshop
 
@@ -48,7 +46,7 @@ Each time the bag loops, its timestamps jump back, so `/tmp/groundfloor_launch.l
 
 The bag records aligned depth (`/camera/aligned_depth_to_color/*`), so the actions remap it to the `/camera/depth/*` topics that the launch expects.
 
-:::{note}
+:::note
 Don't use the `laser-pointcloud` bag with this node. Its point cloud is unorganized (1 x 897,000 points), and the node needs a depth-image layout, so every point comes out as INVALID.
 :::
 

@@ -1,3 +1,5 @@
+import FragmentSetupEciRepository1 from "./fragment_setup_eci_repository.md";
+
 # IgH EtherCAT Master Stack
 
 The EtherCAT master stack by IgH\* is used for open source projects for
@@ -14,8 +16,7 @@ Intel® made the following optimizations:
 
 ### Setup ECI Package Repository
 
-```{include} fragment_setup_eci_repository.md
-```
+<FragmentSetupEciRepository1 />
 
 ### Install IgH EtherCAT Master Stack
 
@@ -57,7 +58,7 @@ This section describes the procedure to run IgH EtherCAT Master Stack on ECI.
   - Performance is low compared to the native approach, because the frame
     data have to traverse the lower layers of the network stack
 
-:::{note}
+:::note
 If the target system does not support the IGB device driver, select the
 generic EtherCAT device driver.
 :::
@@ -89,7 +90,7 @@ Do the following:
 
     ![ifconfig output](images/ethercat/ifconfig.png)
 
-    :::{note}
+    :::note
     EtherCAT Master Stack supports dual master configuration. To configure a
     second master, fill the MAC address for **MASTER1_DEVICE** and add the PCI
     address in **REBIND_NICS**.
@@ -325,7 +326,7 @@ Test binary will be released in
 
     ![MASS real-time performance](images/ethercat/mass_rt.png)
 
-:::{tip}
+:::tip
 Useful command parameters:
 
 ```console

@@ -8,7 +8,7 @@ In this software reference, you'll simulate the `wandering` pipeline in Gazebo. 
 
 The simulation pipeline connects sensor streaming, perception, SLAM, costmap layer integration, navigation, and autonomous exploration:
 
-```{mermaid}
+```mermaid
 flowchart TD
     subgraph Sensors["Sensors & Input"]
         RGBD["Gazebo RGB-D Camera\n(/camera/... /depth/points)"]
@@ -87,49 +87,45 @@ simulation.
 
 Install the `wandering` metapackage for your installed ROS 2 distribution:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 sudo apt update
 sudo apt install ros-jazzy-wandering
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 sudo apt update
 sudo apt install ros-humble-wandering
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 If you are developing or building from source, build the application using the `make build` target:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 ROS_DISTRO=jazzy make build
 source install/setup.bash
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 ROS_DISTRO=humble make build
 source install/setup.bash
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ### Launch the Simulation
 
@@ -141,8 +137,9 @@ Execute the command below to start the autonomous simulation pipeline:
 ros2 launch wandering_bringup wandering_sim.launch.py gui:=true
 ```
 
-> [!NOTE]
-> By default, `gui` is set to `false` in `wandering_sim.launch.py`. The Gazebo simulation continues running headlessly in the backend via Gazebo server, significantly reducing GPU and CPU resource overhead while RViz handles visualization. Omit `gui:=true` when running on resource-constrained systems, headless test nodes, or automated benchmarks.
+:::note
+By default, `gui` is set to `false` in `wandering_sim.launch.py`. The Gazebo simulation continues running headlessly in the backend via Gazebo server, significantly reducing GPU and CPU resource overhead while RViz handles visualization. Omit `gui:=true` when running on resource-constrained systems, headless test nodes, or automated benchmarks.
+:::
 
 **What this starts:**
 

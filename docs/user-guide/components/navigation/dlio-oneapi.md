@@ -1,12 +1,10 @@
-<!--
-Copyright (C) 2026 Intel Corporation
+{/* Copyright (C) 2026 Intel Corporation
 
-SPDX-License-Identifier: Apache-2.0
--->
+SPDX-License-Identifier: Apache-2.0 */}
 
 # Direct LiDAR-Inertial Odometry (DLIO) oneAPI Component
 
-{bdg-primary}`C++17` {bdg-info}`oneAPI 2026.1+` {bdg-secondary}`SYCL 2020` {bdg-success}`Level Zero` {bdg-dark}`ROS 2 Humble / Jazzy / Lyrical`
+<Badge variant="primary">C++17</Badge> <Badge variant="info">oneAPI 2026.1+</Badge> <Badge variant="secondary">SYCL 2020</Badge> <Badge variant="success">Level Zero</Badge> <Badge variant="dark">ROS 2 Humble / Jazzy / Lyrical</Badge>
 
 The **Direct LiDAR-Inertial Odometry (DLIO) oneAPI Component** (`libdlio` and `dlio_ros2`) delivers Intel® oneAPI and SYCL™ 2020 hardware acceleration for continuous-time 3D LiDAR-Inertial Odometry in the Intel® Robotics AI Suite for autonomous mobile robots (AMRs), automated guided vehicles (AGVs), and mobile manipulation platforms.
 
@@ -66,33 +64,45 @@ flowchart TD
 
 ### Core Design Principles
 
-::::{grid} 1 2 2 2
-:gutter: 3
+<Grid columns="1 2 2 2">
 
-:::{grid-item-card} **Pure C++17, PCL-Free, SYCL-Free Public ABI**
+<GridCard title="Pure C++17, PCL-Free, SYCL-Free Public ABI">
+
 All SYCL 2020, `libpcl-oneapi`, `libflann-oneapi`, OpenMP, and Boost dependencies are encapsulated privately inside `libdlio.so`. Downstream C++17 and ROS 2 applications include only `<dlio/odometry.hpp>` and `<dlio/types.hpp>` and compile with standard GNU `g++`—no `icpx` or `-fsycl` flags required in consumer builds.
-:::
 
-:::{grid-item-card} **End-to-End Device-Resident Pipeline**
+</GridCard>
+
+<GridCard title="End-to-End Device-Resident Pipeline">
+
 On Intel GPUs, continuous-time IMU deskewing, strided `pcl::oneapi::VoxelGrid` downsampling, `libflann-oneapi` Karras KD-tree construction, closed-form Cardano 3×3 covariance regularization, and lock-free work-group Gauss-Newton / Levenberg-Marquardt Hessian reductions chain directly on the SYCL queue with persistent Unified Shared Memory (USM) buffers and lazy host readbacks.
-:::
 
-:::{grid-item-card} **Runtime Backend Selection & CPU Fallback**
+</GridCard>
+
+<GridCard title="Runtime Backend Selection & CPU Fallback">
+
 Applications choose between `auto`, `oneapi_gpu`, `oneapi_cpu`, and `cpu_openmp` at runtime via configuration or ROS 2 parameters without recompiling. When `allow_cpu_fallback` is enabled, `libdlio` automatically falls back to multi-threaded CPU OpenMP if no GPU device is present.
-:::
 
-:::{grid-item-card} **Zero-PCL ROS 2 Wrapper (`dlio_ros2`)**
+</GridCard>
+
+<GridCard title="Zero-PCL ROS 2 Wrapper (`dlio_ros2`)">
+
 Parses `sensor_msgs/msg/PointCloud2` in a single pass with zero `pcl_conversions` dependency, auto-detecting Ouster, Velodyne, Hesai, Livox, and generic XYZ layouts. Automatically resolves static TF2 extrinsics, synchronizes sweep-start scans with a non-blocking IMU lookahead buffer, and skips GPU-to-host readbacks when debug cloud topics have no subscribers.
-:::
 
-:::{grid-item-card} **Cold-Start GPU Warm-Up & Gap Resilience**
+</GridCard>
+
+<GridCard title="Cold-Start GPU Warm-Up & Gap Resilience">
+
 `OdomOneAPI` pre-warms its SYCL `VoxelGrid` and `NanoGICP` kernels once per GPU device during initialization before live sensor callbacks begin streaming, and guards IMU/observer time-step integration against multi-second sensor dropouts.
-:::
 
-:::{grid-item-card} **Tight Integration with `libpcl-oneapi` & `libflann-oneapi`**
+</GridCard>
+
+<GridCard title="Tight Integration with `libpcl-oneapi` & `libflann-oneapi`">
+
 Builds directly on the Intel® Robotics AI Suite [PCL oneAPI Component](../sensors/libpcl-oneapi.md) and [FLANN oneAPI Component](../sensors/libflann-oneapi.md) for GPU-resident voxel filtering and batched 3D KD-tree nearest-neighbor search.
-:::
-::::
+
+</GridCard>
+
+</Grid>
 
 ---
 
@@ -120,9 +130,8 @@ Builds directly on the Intel® Robotics AI Suite [PCL oneAPI Component](../senso
 
 ### Installing Packages
 
-::::{tab-set}
-
-:::{tab-item} ROS 2 Deployment (Recommended)
+<Tabs>
+<TabItem value="ros-2-deployment-recommended" label="ROS 2 Deployment (Recommended)">
 
 Install the ROS 2 node and runtime library (automatically pulls `libdlio-oneapi`, `libpcl-oneapi`, and `libflann-oneapi` runtime dependencies):
 
@@ -131,9 +140,8 @@ sudo apt-get update
 sudo apt-get install -y ros-${ROS_DISTRO}-dlio-ros2
 ```
 
-:::
-
-:::{tab-item} Standalone C++17 Library
+</TabItem>
+<TabItem value="standalone-c-17-library" label="Standalone C++17 Library">
 
 For standalone C++17 applications without ROS 2:
 
@@ -142,9 +150,8 @@ sudo apt-get update
 sudo apt-get install -y libdlio-oneapi
 ```
 
-:::
-
-:::{tab-item} Building from Source
+</TabItem>
+<TabItem value="building-from-source" label="Building from Source">
 
 Building `dlio_core` from source requires Intel® oneAPI DPC++/C++ (`icpx`), `libpcl-oneapi-dev`, and `libflann-oneapi-dev`. Building `dlio_ros2` uses standard `g++`.
 
@@ -163,9 +170,8 @@ make colcon-build
 
 For CPU-only environments without the oneAPI toolkit, configure `src/dlio_core` with `-DDLIO_WITH_ONEAPI=OFF` using standard `g++`.
 
-:::
-
-::::
+</TabItem>
+</Tabs>
 
 ---
 
@@ -213,7 +219,7 @@ ros2 launch dlio_ros2 dlio.launch.py \
 
 ### Option B: Pure C++17 Library Integration (`libdlio`)
 
-:::{tip}
+:::tip
 Because `libdlio.so` isolates all SYCL and PCL dependencies behind a Pimpl ABI, downstream C++17 and ROS 2 projects compile and link with standard GNU `g++`—no `icpx` or `-fsycl` compiler flags are required.
 :::
 
@@ -303,22 +309,30 @@ Expected output includes an `ext_oneapi_level_zero:gpu` entry for your Intel int
 
 ## 6. Performance Best Practices
 
-::::{grid} 1 2 2 2
-:gutter: 3
+<Grid columns="1 2 2 2">
 
-:::{grid-item-card} **Enable Persistent SYCL Kernel Caching**
+<GridCard title="Enable Persistent SYCL Kernel Caching">
+
 Set `SYCL_CACHE_PERSISTENT=1` in production robot deployments and containers. Although `OdomOneAPI::init()` pre-warms GPU kernels before live callbacks start, persistent caching eliminates cold SPIR-V JIT startup time on subsequent launches.
-:::
 
-:::{grid-item-card} **Keep Host CPU Threads Bounded (`num_threads: 2`)**
+</GridCard>
+
+<GridCard title="Keep Host CPU Threads Bounded (`num_threads: 2`)">
+
 When co-scheduling DLIO alongside Nav2, ADBScan costmaps, and perception nodes, setting `num_threads: 2` keeps host CPU consumption low while GPU offload sustains high-rate 3D scan alignment.
-:::
 
-:::{grid-item-card} **Leverage Lazy Point Cloud Publishing**
+</GridCard>
+
+<GridCard title="Leverage Lazy Point Cloud Publishing">
+
 Leave `/dlio/deskewed_points` and `/dlio/submap` unsubscribed in headless deployments. `dlio_odom_node` checks subscriber counts before requesting GPU-to-host readbacks, avoiding unnecessary device-to-host transfers.
-:::
 
-:::{grid-item-card} **Match IMU Lookahead to Your Sensor**
+</GridCard>
+
+<GridCard title="Match IMU Lookahead to Your Sensor">
+
 Keep `enable_imu_lookahead: true` for sweep-start-stamped rotating LiDARs (Ouster, Velodyne, Hesai). For instantaneous simulated clouds without per-point timestamps (e.g., Gazebo `gpu_lidar`), set `sensor_type: "unknown"`, `deskew: false`, and `enable_imu_lookahead: false`.
-:::
-::::
+
+</GridCard>
+
+</Grid>

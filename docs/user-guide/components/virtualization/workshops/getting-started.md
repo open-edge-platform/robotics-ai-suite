@@ -1,8 +1,6 @@
-<!--
-Copyright (C) 2026 Intel Corporation
+{/* Copyright (C) 2026 Intel Corporation
 
-SPDX-License-Identifier: Apache-2.0
--->
+SPDX-License-Identifier: Apache-2.0 */}
 
 # Getting Started with Workshops
 
@@ -160,7 +158,7 @@ Continue with the [Object Detection](object-detection.md) tutorial, which also c
 | `workshop remove <name>` | Deletes the workshop |
 | `workshop warnings` | Shows Workshop's warnings; `workshop okay` acknowledges them |
 
-:::{note}
+:::note
 Stop an action with Ctrl+C in its terminal. Closing the terminal or killing only the host-side `workshop run` leaves the processes running in the container; see [Troubleshooting](troubleshooting.md#ros-processes-keep-running-after-workshop-run-is-killed).
 :::
 

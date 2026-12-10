@@ -25,20 +25,3 @@ For Humanoid workflows, complete the [platform getting-started guide](../../../p
   When following these tutorials for model conversion, ensure that the OpenVINO™ toolkit version used for model conversion is the same as the runtime version used for inference. Otherwise, unexpected errors may occur, especially if the model is converted using a newer version and the runtime is an older version. See details in [Troubleshooting](../../../resources/troubleshooting.md).
 
 Please also find information for the models of imitation learning, grasp generation, simultaneous localization and mapping (SLAM) and bird's-eye view (BEV):
-
-
-:::{toctree}
-:maxdepth: 1
-
-model_act
-model_cns
-model_dp
-model_idp3
-model_superpoint
-model_lightglue
-model_fastbev
-model_depthanythingv2
-model_rdt
-model_gr00t_n1d7
-:::
-

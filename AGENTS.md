@@ -11,36 +11,24 @@ follow the conventions in that part of the tree instead.
 
 ## Project overview
 
-The site is built from two static generators that are stitched together and
-deployed as one:
+The site is built with **Docusaurus** as a single unified static site:
 
-- **Docusaurus app** in `docs/website/` — the landing pages, React components, the
-  models catalogue, navbar, site search, and client modules. Served at the site root.
-- **Sphinx user-guide** in `docs/user-guide/` — the long-form documentation. Served under
-  `/development-stack/`.
-
-A change usually lives in one of these two; figure out which before you start.
+- **Docusaurus app** in `docs/website/` — landing pages, React components, the
+  AI models and skills catalogs, navbar, version switcher, site search, and
+  client modules. Served at the site root (`/`).
+- **Documentation content** in `docs/user-guide/` — Markdown/MDX guides mounted
+  by Docusaurus at `/development-stack/` via `docs/website/sidebars.js`.
 
 ## Dev environment
 
-Prerequisites: **Node.js 22.x** (CI uses 22.12) and **Python 3.12+** (for the
-Sphinx docs). Work from the `docs/website/` directory for anything Docusaurus:
+Prerequisites: **Node.js 22.x** (CI uses 22.12). Work from the `docs/website/`
+directory:
 
 ```bash
 cd docs/website
 npm install          # first time; CI uses `npm ci`
 npm start            # dev server with hot reload at http://localhost:3000/
 ```
-
-To work on the Sphinx docs, build them so the Docusaurus dev server can stage the
-HTML (the `/development-stack/` section is empty until you do):
-
-```bash
-cd docs
-make build           # builds the Sphinx site into docs/out/
-```
-
-Then (re)start `npm start` so the staged docs are picked up.
 
 > Platform note: the production build (`npm run build`) and some tooling assume a
 > Unix-like environment, matching CI. On Windows, prefer the dev server
@@ -51,17 +39,15 @@ Then (re)start `npm start` so the staged docs are picked up.
 
 ```
 docs/
-  Makefile           # build / lint / clean targets
-  user-guide/        # Sphinx user-guide sources and assets
-    _static/
-    _templates/
-    conf.py
-  website/           # Docusaurus app (landing pages, models catalogue, search)
+  common-includes/   # shared consent bootstrap & Intel footer assets
+  user-guide/        # Markdown/MDX user-guide sources and images (/development-stack/)
+  website/           # Docusaurus app (landing pages, catalogs, docs, search)
     src/             # React components, pages, theme swizzles, client modules
     static/          # static assets served at the site root
-    plugins/         # build-time plugins (Sphinx staging, site search, models)
+    plugins/         # build-time plugins (legacy redirects, site search, models, llms-text)
     docusaurus.config.js
-.github/workflows/   # CI: deploy.yaml builds PR previews + production
+    sidebars.js
+.github/workflows/   # CI: deploy-website.yaml builds PR previews + production
 ```
 
 ## Build, preview, and test
@@ -69,14 +55,13 @@ docs/
 From `docs/website/`:
 
 - `npm start` — dev server with hot reload (primary local preview).
-- `npm run build` — production build (runs `make build` in `docs/` first, then
-  `docusaurus build`). Matches CI.
+- `npm run build` — production build (`docusaurus build`). Matches CI.
 - `npm run serve` — serve a completed production build locally.
-- `npm run test:mobile` — mobile viewport checks.
+- `npm run test:website` — Playwright regression and mobile viewport checks.
 
-**Verify before you call it done:** build or preview the generator you touched and
-look at the actual rendered page. Run the relevant check above and fix failures
-before opening a PR.
+**Verify before you call it done:** build or preview your change and look at the
+actual rendered page. Run `npm run build` and `npm run test:website` and fix
+failures before opening a PR.
 
 ## Content and code conventions
 

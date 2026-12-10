@@ -10,20 +10,20 @@ To achieve real-time determinism and utilize the available Intel silicon feature
 
 2. Modify the BIOS configuration as listed in the following table.
 
-  :::{note}
+  :::note
   The available configurations depend on the platform, BIOS in use, or both.
   Modify as many configurations as possible.
   :::
 
-   ::::{tab-set}
-   :::{tab-item} Real-time Optimization
+   <Tabs>
+   <TabItem value="real-time-optimization" label="Real-time Optimization">
 
    | Setting Name | Option | Setting Menu |
    |---|---|---|
    | Hyper-Threading | Disabled | Intel Advanced Menu ⟶ CPU Configuration |
    | Intel (VMX) Virtualization | Enabled | Intel Advanced Menu ⟶ CPU Configuration |
    | X2APIC | Enabled | Intel Advanced Menu ⟶ CPU Configuration |
-   | Active SOC-North Efficient-cores | 0 (Intel® Core™ Ultra Series 2 Processors)<br>All (Intel® Core™ Ultra Series 3 Processors)<sup>*</sup> | Intel Advanced Menu ⟶ CPU Configuration |
+   | Active SOC-North Efficient-cores | 0 (Intel® Core™ Ultra Series 2 Processors)<br />All (Intel® Core™ Ultra Series 3 Processors)<sup>*</sup> | Intel Advanced Menu ⟶ CPU Configuration |
    | Intel(R) SpeedStep | Enabled | Intel Advanced Menu ⟶ Power & Performance ⟶ CPU - Power Management Control |
    | Intel(R) Shift Technology | Enabled | Intel Advanced Menu ⟶ Power & Performance ⟶ CPU - Power Management Control |
    | Intel(R) Turbo Mode | Enabled | Intel Advanced Menu ⟶ Power & Performance ⟶ CPU - Power Management Control |
@@ -42,8 +42,8 @@ To achieve real-time determinism and utilize the available Intel silicon feature
    | Native ASPM | Disabled | Intel Advanced Menu ⟶ ACPI Settings |
    | Legacy IO Low Latency | Enabled | Intel Advanced Menu ⟶ PCH-IO Configuration |
 
-   :::
-   :::{tab-item} Generic (non-real-time)
+   </TabItem>
+   <TabItem value="generic-non-real-time" label="Generic (non-real-time)">
 
    | Setting Name | Option | Setting Menu |
    |---|---|---|
@@ -69,8 +69,8 @@ To achieve real-time determinism and utilize the available Intel silicon feature
    | Native ASPM | Auto | Intel Advanced Menu ⟶ ACPI Settings |
    | Legacy IO Low Latency | Disabled | Intel Advanced Menu ⟶ PCH-IO Configuration |
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
    **Note<sup>*</sup>**: Active SOC-North Efficient-cores can be enabled **all** on Intel® Core™ Ultra Series 3 Processors, while still **0** on Intel® Core™ Ultra Series 2 Processors under Real-time Optimization.
 
@@ -78,13 +78,12 @@ To achieve real-time determinism and utilize the available Intel silicon feature
 
 To modify default boot parameters, edit `/etc/grub.d/10_eci_experimental`.
 
-:::{note}
+:::note
 Modify `eci_cmdline_exp` in `/etc/grub.d/10_eci_experimental` for a better real-time performance and power consumption:
 :::
 
-::::{tab-set}
-:::{tab-item} **Ubuntu 24.04**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Ubuntu 24.04">
 
 ```bash
 # Modify default cmdline parameters to enable cstate/pstate
@@ -105,9 +104,8 @@ sudo sed -i '/^eci_cmdline_exp=/ s/"$/ iommu=pt "/' /etc/grub.d/10_eci_experimen
 sudo update-grub
 ```
 
-:::
-:::{tab-item} **Ubuntu 22.04**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Ubuntu 22.04">
 
 ```bash
 # Modify default cmdline parameters to enable cstate/pstate
@@ -123,8 +121,8 @@ sudo sed -i '/^eci_cmdline_exp=/ s/"$/ iommu=pt"/' /etc/grub.d/10_eci_experiment
 sudo update-grub
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 The following command line parameters are used for real-time optimization. You can modify them according to your requirements:
 
@@ -135,20 +133,18 @@ The following command line parameters are used for real-time optimization. You c
 
 To achieve optimum real-time performance on a target system, specific runtime configurations and optimizations are recommended. This section provides a foundation for enabling real-time capable workloads.
 
-::::{tab-set}
-:::{tab-item} **Ubuntu 24.04**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Ubuntu 24.04">
 
 ![Intel® Core™ Ultra Series 3 Processors RT setup diagram](../../ai_resources/developer_tools/assets/images/ptl_rt_setup.png)
 
-:::
-:::{tab-item} **Ubuntu 22.04**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Ubuntu 22.04">
 
 ![ARL RT setup diagram](../../ai_resources/developer_tools/assets/images/arl_rt_setup.png)
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ## Use Cache Allocation Technology
 
@@ -164,9 +160,8 @@ For more information about CAT, refer to the following resources:
 
 Below is an example script to partition the Last Level Cache (LLC) and L2 Cache, assigning an exclusive portion to real-time tasks. Ensure you have installed the Linux `msr-tools` to test it according to your configuration:
 
-::::{tab-set}
-:::{tab-item} **Ubuntu 24.04**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Ubuntu 24.04">
 
 (e.g. core 11 as isolated core)
 
@@ -187,9 +182,8 @@ wrmsr -p11 0xd11 0xff00   # real-time mask
 wrmsr -p11 0xc8f 0x100000000
 ```
 
-:::
-:::{tab-item} **Ubuntu 22.04**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Ubuntu 22.04">
 
 (e.g. core 13 as isolated core)
 
@@ -210,8 +204,8 @@ wrmsr -p13 0xd11 0xff00   # real-time mask
 wrmsr -p13 0xc8f 0x100000000
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ## Use Dynamic Voltage and Frequency
 
@@ -223,7 +217,7 @@ Boost the frequency of the real-time core to a value within the turbo frequency 
 
 For more information on accessing HWP MSRs directly instead of using the `sysfs` entries of the `intel_pstate` driver, refer to the [[TCC User Guide]](https://cdrdv2.intel.com/v1/dl/getContent/831067) and the Intel® 64 and the Intel® 64 and IA-32 Architectures Software Developer's Manual Vol3 section "Power and Thermal Management-Hardware Controlled Performance States - [RDC #[671200]](https://cdrdv2.intel.com/v1/dl/getContent/671200).
 
-:::{attention}
+:::warning[Attention]
 Setting even just a few cores to a higher, fixed frequency does not come without
 a cost. Due to higher internal frequency, voltages, and subsequent higher
 temperature and power, such settings negatively affect the reliability
@@ -232,9 +226,8 @@ expectations of the CPU and should be used with careful consideration.
 
 Below is an example to boost the real-time core to 3GHz, with the Energy Performance Preference (EPP) set to performance to ensure Quality of Service (QoS) in case of power limit throttling:
 
-::::{tab-set}
-:::{tab-item} **Ubuntu 24.04**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Ubuntu 24.04">
 
 (e.g. core 11 as isolated core on Intel® Core™ Ultra Processors 358H)
 
@@ -272,9 +265,8 @@ Below is an example to boost the real-time core to 3GHz, with the Energy Perform
   wrmsr 0x774 -p 15 0x80002101
   ```
 
-:::
-:::{tab-item} **Ubuntu 22.04**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Ubuntu 22.04">
 
 (e.g. core 13 as isolated core on Intel® Core™ Ultra Processors 255H)
 
@@ -310,10 +302,10 @@ Below is an example to boost the real-time core to 3GHz, with the Energy Perform
   wrmsr 0x774 -p 13 0x00002a2a
   ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
-:::{attention}
+:::warning[Attention]
 On current Intel platforms, the P-state of performance (P) cores can be selected
 independently per core. Efficiency (E) cores are typically grouped in sets of
 four cores per module and the P-state can be selected per module.
@@ -348,7 +340,7 @@ for (( i=cpu_start; i<=cpu_end; i++ )); do
 done
 ```
 
-:::{note}
+:::note
 Combine the adjustment of P-states, C-states, and Turbo Boost. Use the
 `cpupower` tool (manually build `cpupower` from kernel source code; see
 [Real-Time Linux](realtime_linux.md#build-cpupower-from-kernel-source)) to configure isolated cores:
@@ -391,12 +383,12 @@ On Linux, by default, many services run in the background. Stopping services may
 systemctl -t service
 ```
 
-To stop a service, run the following command (where \<service\> is the name a service):
+To stop a service, run the following command (where \&lt;service\&gt; is the name a service):
 
-> [!WARNING]
-> Stopping system services can be detrimental to Linux system stability. Be sure
-> you understand the implications before stopping a service.
-
+:::warning
+Stopping system services can be detrimental to Linux system stability. Be sure
+you understand the implications before stopping a service.
+:::
 
 ```bash
 #systemctl stop <service>
@@ -409,8 +401,8 @@ The Intel integrated graphics engine manages power and frequency, which impacts 
 
 Intel® Graphics Render Standby Technology (Intel® GRST), RC6, or RC6+ adjusts the integrated graphics engine's voltage very low, or close to zero, when the system is asleep. In some cases, RC6 has caused latency spikes in real-time workloads. Therefore, RC6 should be disabled to improve real-time performance.
 
-::::{tab-set}
-:::{tab-item} **i915**
+<Tabs>
+<TabItem value="i915" label="i915">
 
 Because of the way the Linux i915 graphics driver handles RC6, this feature must be disabled in both the BIOS and in the i915 Linux graphics driver. Refer to Table 5, which describes RC6 disabling in the BIOS. The Linux command-line interface command used to disable RC6 are shown below:
 
@@ -423,8 +415,8 @@ i915.enable_rc6=0
 echo 0 > /sys/class/drm/card0/gt_rc6_enable
 ```
 
-:::
-:::{tab-item}  **Xe**
+</TabItem>
+<TabItem value="xe" label="Xe">
 
 As the Xe driver does not support disabling RC6, there is no parameter for it. Try below methods to hold forcewake so that GT will always ON. Keep the debugfs file descriptor by letting a long‑lived shell process hold it open. Either method works as follows (replace PATH with the real forcewake_all path, e.g., /sys/kernel/debug/dri/0/forcewake_all):
 
@@ -444,8 +436,8 @@ As the Xe driver does not support disabling RC6, there is no parameter for it. T
    kill -9 pid
    ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ## Verify Benchmark Performance
 
@@ -461,7 +453,7 @@ cd rt-tests-2.6
 make
 ```
 
-:::{note}
+:::note
 Install `libnuma-dev` before compilation.
 :::
 

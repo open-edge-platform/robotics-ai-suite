@@ -42,10 +42,7 @@ Depth Anything V2, is an active powerful foundation model for monocular depth es
 - supporting extensive applications with varied model sizes (from 25M to 1.3B parameters),
 - being easily fine-tuned to downstream tasks as a promising model initialization.
 
-```{image} ../../developer_tools/assets/images/depthanythingv2.png
-:align: center
-:width: 85%
-```
+<img src={require("../../developer_tools/assets/images/depthanythingv2.png").default} alt="" style={{ width: "85%", display: "block", margin: "0 auto" }} />
 
 **Model Architecture:**
 
@@ -55,14 +52,13 @@ Depth Anything V2, is an active powerful foundation model for monocular depth es
 
 **More Information:**
 
-- Full paper: <https://arxiv.org/html/2406.09414v1>
-- Github link: <https://github.com/DepthAnything/Depth-Anything-V2>
+- Full paper: [https://arxiv.org/html/2406.09414v1](https://arxiv.org/html/2406.09414v1)
+- Github link: [https://github.com/DepthAnything/Depth-Anything-V2](https://github.com/DepthAnything/Depth-Anything-V2)
 
 ## Model Conversion
 
 The Depth-Anything-V2 model is trained using PyTorch but can achieve optimized inference performance on Intel devices using OpenVINO™.
 To enable this, the PyTorch model must first be converted to the OpenVINO™ IR format.
-
 
 ### Export Depth-Anything-V2 to ONNX
 
@@ -96,9 +92,10 @@ python dynamo.py export --encoder vitb --output weights/vitb.onnx --use-dynamo -
 
 #### Ensure OpenVINO™ is Installed
 
-> [!NOTE]
-> Make sure OpenVINO™ is installed by following the guide:
-> [Install OpenVINO™ via pip](../index.md)
+:::note
+Make sure OpenVINO™ is installed by following the guide:
+[Install OpenVINO™ via pip](../index.md)
+:::
 
 Once the model is in ONNX format, it can be converted to OpenVINO™'s Intermediate Representation (IR) format using OpenVINO™'s command-line model conversion tool, `ovc`.
 

@@ -2,13 +2,14 @@
 @import "./fonts/intel-one-display/intel-one-display.css";
 @import "./fonts/intel-one-text/intel-one-text.css";
 @import "./fonts/intel-one-mono/intel-one-mono.css";
+@import "katex/dist/katex.min.css";
+@import "./theme/dark.css";
+@import "./theme/light.css";
+@import "./footer.css";
 
 html {
   scroll-behavior: smooth;
 }
-@import "./theme/dark.css";
-@import "./theme/light.css";
-@import "./footer.css";
 
 :root {
   --geti-font-heading:
@@ -39,8 +40,8 @@ html {
   --ifm-tabs-color-active: var(--ifm-link-color);
   --ifm-heading-margin-bottom: 0.75rem;
 
-  --ifm-navbar-height: 90px;
-  --ifm-navbar-padding-vertical: 8px;
+  --ifm-navbar-height: 70px;
+  --ifm-navbar-padding-vertical: 6px;
   --ifm-navbar-padding-horizontal: 16px;
   --ifm-navbar-background-color: #1c223b;
   --ifm-navbar-link-hover-color: var(--geti-navbar-link-active-color);
@@ -150,9 +151,9 @@ samp {
 /* ── Unified Top Bar (aligned with Sphinx developer docs) ── */
 .navbar {
   width: 100%;
-  height: 90px;
+  height: 70px;
   background-color: #1c223b !important;
-  border-top: 10px solid !important;
+  border-top: 6px solid !important;
   border-image: linear-gradient(
     90deg,
     #5400c0 5%,
@@ -174,9 +175,9 @@ div#kapa-widget-container {
 }
 
 .navbar__inner {
-  height: 80px;
+  height: 64px;
   max-width: 100%;
-  padding: 8px 16px;
+  padding: 6px 16px;
   display: flex;
   align-items: center;
 }
@@ -252,7 +253,7 @@ div#kapa-widget-container {
 .navbar-sidebar {
   background-color: #1c223b;
   border-right: 1px solid rgba(255, 255, 255, 0.1);
-  border-top: 10px solid;
+  border-top: 6px solid;
   border-image: linear-gradient(
     90deg,
     #5400c0 5%,
@@ -351,6 +352,475 @@ div#kapa-widget-container {
 .hardware-catalogue-image {
   background: #2d2d2d;
   padding: 1rem;
+}
+
+/* Sphinx pydata-theme light/dark image visibility parity */
+html[data-theme="dark"] .only-light {
+  display: none !important;
+}
+
+html[data-theme="light"] .only-dark {
+  display: none !important;
+}
+
+/* ============================================================================
+   Docs (/development-stack/) Theme & Editorial Typography
+   Scoped to .docs-wrapper so landing/models/skills pages remain unaffected.
+   ============================================================================ */
+html.docs-wrapper[data-theme="dark"] {
+  --ifm-background-color: #020316;
+  --ifm-background-surface-color: #0d132b;
+  --ifm-font-color-base: #cbd5e1;
+  --ifm-heading-color: #f8fafc;
+  --ifm-link-color: #38bdf8;
+  --ifm-link-hover-color: #7dd3fc;
+  --ifm-menu-color: #94a3b8;
+  --ifm-menu-color-active: #38bdf8;
+  --ifm-menu-color-background-active: rgba(56, 189, 248, 0.12);
+  --ifm-menu-color-background-hover: rgba(255, 255, 255, 0.05);
+  --ifm-toc-border-color: #1a2542;
+  --ifm-hr-border-color: #1a2542;
+  --ifm-table-border-color: #1e2a4a;
+  --ifm-table-stripe-background: rgba(13, 19, 43, 0.65);
+  --ifm-code-background: rgba(56, 189, 248, 0.12);
+  --ifm-code-padding-horizontal: 0.35rem;
+  --ifm-code-padding-vertical: 0.12rem;
+  --ifm-code-border-radius: 5px;
+  --prism-background-color: #0b1126;
+}
+
+/* Unify active navbar link color with docs cyan accent */
+html.docs-wrapper .navbar__link.navbar__link--active {
+  color: #38bdf8;
+  font-weight: 500;
+}
+
+/* Sidebar surface, hierarchy, and sleek dark scrollbar */
+html.docs-wrapper[data-theme="dark"] .theme-doc-sidebar-container {
+  background-color: #080d20;
+  border-right: 1px solid #1a2542;
+}
+
+html.docs-wrapper[data-theme="dark"] .theme-doc-sidebar-menu,
+html.docs-wrapper[data-theme="dark"] .menu {
+  padding: 0.75rem 0.65rem 2rem;
+  scrollbar-width: thin;
+  scrollbar-color: #24345c transparent;
+}
+
+html.docs-wrapper[data-theme="dark"] .menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+html.docs-wrapper[data-theme="dark"] .menu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html.docs-wrapper[data-theme="dark"] .menu::-webkit-scrollbar-thumb {
+  background-color: #24345c;
+  border-radius: 3px;
+}
+
+html.docs-wrapper[data-theme="dark"] .menu::-webkit-scrollbar-thumb:hover {
+  background-color: #334a80;
+}
+
+html.docs-wrapper .menu__link {
+  font-size: 0.86rem;
+  line-height: 1.4;
+  padding: 0.38rem 0.7rem;
+  border-radius: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+html.docs-wrapper .theme-doc-sidebar-menu > .theme-doc-sidebar-item-category {
+  margin-top: 0.65rem;
+}
+
+html.docs-wrapper .theme-doc-sidebar-menu > .theme-doc-sidebar-item-category > .menu__list-item-collapsible > .menu__link {
+  font-weight: 600;
+  color: #e2e8f0;
+  font-size: 0.875rem;
+}
+
+html.docs-wrapper .menu__link--active:not(.menu__link--sublist) {
+  font-weight: 500;
+}
+
+/* Main content container: centered & paired cleanly with the right TOC on wide screens */
+html.docs-wrapper main > .container {
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 997px) {
+  html.docs-wrapper main > .container {
+    padding: 1.75rem 2.75rem 4rem !important;
+  }
+}
+
+html.docs-wrapper article {
+  max-width: 58rem;
+}
+
+/* Breadcrumbs */
+html.docs-wrapper .theme-doc-breadcrumbs {
+  margin-bottom: 0.65rem;
+}
+
+html.docs-wrapper .breadcrumbs__link {
+  font-size: 0.8rem;
+  color: #8b95b0;
+  padding: 0.15rem 0.35rem;
+}
+
+html.docs-wrapper .breadcrumbs__item--active .breadcrumbs__link {
+  color: #38bdf8;
+}
+
+/* Editorial typography & vertical rhythm (restoring margins after global reset) */
+html.docs-wrapper .theme-doc-markdown {
+  position: relative;
+  font-size: 0.975rem;
+  line-height: 1.72;
+  color: #cbd5e1;
+}
+
+html.docs-wrapper .theme-doc-markdown h1 {
+  font-size: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #f8fafc;
+  margin: 0.15rem 0 1.25rem;
+}
+
+@media (min-width: 768px) {
+  html.docs-wrapper .theme-doc-markdown > header {
+    padding-right: 11.5rem;
+  }
+
+  html.docs-wrapper .theme-doc-markdown > [class*="toolbar_"] {
+    position: absolute;
+    top: 0.35rem;
+    right: 0;
+    margin: 0;
+  }
+}
+
+html.docs-wrapper .theme-doc-markdown h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: #f1f5f9;
+  margin: 2.5rem 0 1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid #1a2542;
+}
+
+html.docs-wrapper .theme-doc-markdown h3 {
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #e2e8f0;
+  margin: 1.85rem 0 0.7rem;
+}
+
+html.docs-wrapper .theme-doc-markdown h4 {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin: 1.35rem 0 0.5rem;
+}
+
+html.docs-wrapper .theme-doc-markdown p {
+  margin: 0 0 1.15rem;
+  max-width: 76ch;
+}
+
+html.docs-wrapper .theme-doc-markdown ul,
+html.docs-wrapper .theme-doc-markdown ol {
+  margin: 0 0 1.25rem;
+  padding-left: 1.5rem;
+}
+
+html.docs-wrapper .theme-doc-markdown li {
+  margin-bottom: 0.5rem;
+}
+
+html.docs-wrapper .theme-doc-markdown li > p {
+  margin-bottom: 0.5rem;
+}
+
+html.docs-wrapper .theme-doc-markdown strong {
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
+html.docs-wrapper .theme-doc-markdown img {
+  margin: 1.25rem 0;
+  border-radius: 8px;
+}
+
+/* Inline code contrast */
+html.docs-wrapper[data-theme="dark"] .theme-doc-markdown :not(pre) > code {
+  background-color: rgba(56, 189, 248, 0.11);
+  color: #e2e8f0;
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  font-size: 0.875em;
+}
+
+/* Keep AiActions toolbar visually aligned with the navy palette */
+html.docs-wrapper[data-theme="dark"] [class*="toolbar_"] {
+  margin: 0.25rem 0 1.25rem;
+}
+
+html.docs-wrapper[data-theme="dark"] [class*="split_"] {
+  border-color: #1e2a4a;
+  background: #0d132b;
+}
+
+/* Right TOC polish with "ON THIS PAGE" header and active rail indicator */
+html.docs-wrapper .table-of-contents {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  border-left: 1px solid #1a2542;
+  padding-left: 0;
+}
+
+html.docs-wrapper .table-of-contents::before {
+  content: "ON THIS PAGE";
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  padding: 0 0 0.55rem 0.85rem;
+}
+
+html.docs-wrapper .table-of-contents > li {
+  margin: 0.15rem 0;
+}
+
+html.docs-wrapper .table-of-contents__link {
+  display: block;
+  color: #8b95b0;
+  padding: 0.25rem 0.5rem 0.25rem 0.85rem;
+  border-left: 2px solid transparent;
+  margin-left: -1px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+html.docs-wrapper .table-of-contents__link:hover {
+  color: #e2e8f0;
+}
+
+html.docs-wrapper .table-of-contents__link--active {
+  color: #38bdf8;
+  border-left-color: #38bdf8;
+  font-weight: 500;
+}
+
+/* Code blocks with crisp navy surface and border */
+html.docs-wrapper[data-theme="dark"] .theme-code-block {
+  border: 1px solid #1e2a4a;
+  border-radius: 8px;
+  margin: 1.15rem 0 1.35rem;
+  background-color: #0b1126;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+html.docs-wrapper[data-theme="dark"] .theme-code-block pre {
+  background-color: #0b1126 !important;
+}
+
+/* Tabs spacing & crisp pill/underline active state */
+html.docs-wrapper .tabs-container {
+  margin: 1.15rem 0 1.35rem;
+}
+
+html.docs-wrapper .tabs {
+  border-bottom: 1px solid #1a2542;
+  gap: 0.25rem;
+}
+
+html.docs-wrapper .tabs__item {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.88rem;
+  color: #94a3b8;
+  border-radius: 6px 6px 0 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+html.docs-wrapper .tabs__item:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+}
+
+html.docs-wrapper .tabs__item--active {
+  background-color: rgba(56, 189, 248, 0.1);
+  color: #38bdf8;
+  border-bottom-color: #38bdf8;
+  font-weight: 600;
+}
+
+/* Prev / Next pagination cards matching GridCard aesthetic */
+html.docs-wrapper[data-theme="dark"] .pagination-nav {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #1a2542;
+  gap: 1rem;
+}
+
+html.docs-wrapper[data-theme="dark"] .pagination-nav__link {
+  background: #0d132b;
+  border: 1px solid #1e2a4a;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  transition:
+    border-color 0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease;
+}
+
+html.docs-wrapper[data-theme="dark"] .pagination-nav__link:hover {
+  border-color: #38bdf8;
+  background: #111938;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 174, 239, 0.12);
+}
+
+html.docs-wrapper[data-theme="dark"] .pagination-nav__sublabel {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8b95b0;
+  margin-bottom: 0.25rem;
+}
+
+html.docs-wrapper[data-theme="dark"] .pagination-nav__label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+/* Semantic admonitions with clear accent tints & readable inline code */
+html.docs-wrapper[data-theme="dark"] .theme-admonition {
+  border-radius: 8px;
+  border-width: 1px;
+  border-left-width: 4px;
+  margin: 1.25rem 0;
+}
+
+html.docs-wrapper[data-theme="dark"] .theme-admonition p {
+  max-width: none;
+}
+
+html.docs-wrapper[data-theme="dark"] .theme-admonition-note {
+  background-color: rgba(56, 189, 248, 0.08);
+  border-color: rgba(56, 189, 248, 0.24);
+  border-left-color: #38bdf8;
+}
+
+html.docs-wrapper[data-theme="dark"] .theme-admonition-tip {
+  background-color: rgba(22, 207, 177, 0.08);
+  border-color: rgba(22, 207, 177, 0.24);
+  border-left-color: #16cfb1;
+}
+
+html.docs-wrapper[data-theme="dark"] .theme-admonition-info {
+  background-color: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.28);
+  border-left-color: #3b82f6;
+}
+
+html.docs-wrapper[data-theme="dark"] .theme-admonition-warning {
+  background-color: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.28);
+  border-left-color: #f59e0b;
+}
+
+html.docs-wrapper[data-theme="dark"] .theme-admonition-danger {
+  background-color: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.28);
+  border-left-color: #ef4444;
+}
+
+html.docs-wrapper[data-theme="dark"] .theme-admonition code {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Modern spec tables: rounded shell, horizontal-only dividers, subtle hover */
+html.docs-wrapper[data-theme="dark"] .theme-doc-markdown table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid #1e2a4a;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 1.25rem 0 1.5rem;
+  background-color: rgba(13, 19, 43, 0.35);
+}
+
+html.docs-wrapper[data-theme="dark"] .theme-doc-markdown table thead tr {
+  background-color: #0d132b;
+}
+
+html.docs-wrapper[data-theme="dark"] .theme-doc-markdown table th {
+  border: 0;
+  border-bottom: 1px solid #24345c;
+  padding: 0.7rem 0.95rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  text-align: left;
+}
+
+html.docs-wrapper[data-theme="dark"] .theme-doc-markdown table td {
+  border: 0;
+  border-bottom: 1px solid #16203d;
+  padding: 0.7rem 0.95rem;
+  vertical-align: top;
+}
+
+html.docs-wrapper[data-theme="dark"] .theme-doc-markdown table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+html.docs-wrapper[data-theme="dark"] .theme-doc-markdown table tbody tr:nth-child(2n) {
+  background-color: rgba(13, 19, 43, 0.45);
+}
+
+html.docs-wrapper[data-theme="dark"] .theme-doc-markdown table tbody tr:hover {
+  background-color: rgba(56, 189, 248, 0.05);
+}
+
+/* Badge row breathing room */
+html.docs-wrapper .theme-doc-markdown p:has(> [class*="badge_"]) {
+  margin-bottom: 1.25rem;
+}
+
+/* Wide Mermaid diagram horizontal scroll (from Sphinx customstyle.css) */
+.flann-diagram .docusaurus-mermaid-container {
+  overflow-x: auto;
+}
+
+.flann-diagram .docusaurus-mermaid-container svg {
+  min-width: 1100px;
+}
+
+/* Supported OS cards with dark logos need light image backdrop */
+.supported-os-card img {
+  background-color: #ffffff;
+  padding: 0.75rem;
+  border-radius: 6px;
 }
 
 .hardware-catalogue-image img {

@@ -34,9 +34,9 @@ It achieves \<0.3° and sub-millimeter precision in real-world experiments (mean
 
 **More Information:**
 
-- Full paper: <https://arxiv.org/abs/2309.09047>
-- Homepage: <https://hhcaz.github.io/CNS-home>
-- Github link: <https://github.com/hhcaz/CNS>
+- Full paper: [https://arxiv.org/abs/2309.09047](https://arxiv.org/abs/2309.09047)
+- Homepage: [https://hhcaz.github.io/CNS-home](https://hhcaz.github.io/CNS-home)
+- Github link: [https://github.com/hhcaz/CNS](https://github.com/hhcaz/CNS)
 
 ## Model Conversion
 

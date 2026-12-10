@@ -6,12 +6,11 @@ The Robotics AI Suite standardizes on Nav2 for **ROS 2 Jazzy Jalisco** and **ROS
 
 For general runtime fundamentals, see [ROS 2 Runtime](../runtime/index.md). For end-to-end simulation and deployment examples, see [Simulated Robotics with Gazebo](../../software_references/amr/simulation/basic_sim.md) and [Autonomous Mobile Robot Software Solutions](../../software_references/amr/index.md).
 
-
 ## Architecture & Core Modules
 
 Nav2 decouples high-level task logic from low-level trajectory generation using action servers, behavior trees, and lifecycle-managed nodes.
 
-```{mermaid}
+```mermaid
 flowchart TD
     subgraph Client["Application & Task Layer"]
         Goal["Navigation Goal\n(PoseStamped / Action Client)"]
@@ -73,7 +72,6 @@ flowchart TD
 - **Behavior Server (`behavior_server`)**: Executes recovery behaviors such as spinning in place, backing up, or waiting when the robot encounters unexpected obstacles or plan invalidations.
 - **Lifecycle Manager (`nav2_lifecycle_manager`)**: Deterministically controls the state transitions of all Nav2 nodes (`unconfigured` $\rightarrow$ `inactive` $\rightarrow$ `active`), ensuring sensors, costmaps, and planners are fully initialized before motion commands can be issued.
 
-
 ## Costmap Layer Pipeline
 
 Nav2 uses a modular plugin architecture to construct costmaps by stacking individual layers:
@@ -89,7 +87,6 @@ $$
 $$
 
 where $d$ is distance to the nearest obstacle, $r_{\text{inscribed}}$ is the inscribed radius of the robot footprint, and $\zeta$ is the cost scaling factor.
-
 
 ## Configuring Nav2
 
@@ -210,7 +207,6 @@ local_costmap:
         inflation_radius: 0.55
 ```
 
-
 ## Behavior Trees in Nav2
 
 Nav2 relies on BehaviorTree.CPP to structure navigation workflows. A standard navigation behavior tree cycles through checking the goal, computing a path, smoothing the path, and following the path, with fallback branches to execute recoveries when deviations occur:
@@ -244,16 +240,14 @@ Nav2 relies on BehaviorTree.CPP to structure navigation workflows. A standard na
 </root>
 ```
 
-
 ## Launching and Verification
 
 ### Bringing Up Nav2 in Simulation
 
 Launch Nav2 bringup alongside a simulated differential-drive robot in Gazebo:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 source /opt/ros/jazzy/setup.bash
@@ -261,9 +255,8 @@ export TURTLEBOT3_MODEL=waffle
 ros2 launch nav2_bringup tb3_simulation_launch.py headless:=false
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 source /opt/ros/humble/setup.bash
@@ -271,15 +264,14 @@ export TURTLEBOT3_MODEL=waffle
 ros2 launch nav2_bringup tb3_simulation_launch.py headless:=false
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ### Setting an Initial Pose and Dispatching Goals
 
 1. In RViz2, select **2D Pose Estimate** on the top toolbar. Click and drag on the map at the robot's simulated position to establish the initial transformation between `/map` and `/odom`.
 2. Select **Nav2 Goal** (or **Navigation2 Goal**), click on an unoccupied target location, and orient the direction arrow.
 3. The BT Navigator initiates path generation through the planner server and streams `/cmd_vel` motor commands through the controller server until the destination is reached.
-
 
 ## Related Navigation Solutions
 
