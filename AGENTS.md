@@ -47,7 +47,7 @@ docs/
     plugins/         # build-time plugins (legacy redirects, site search, models, llms-text)
     docusaurus.config.js
     sidebars.js
-.github/workflows/   # CI: deploy-website.yaml builds PR previews + production
+.github/workflows/   # CI: build-website.yaml builds & tests; deploy-website.yaml publishes
 ```
 
 ## Build, preview, and test
