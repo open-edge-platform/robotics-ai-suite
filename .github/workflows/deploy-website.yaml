@@ -10,7 +10,7 @@
 # maintainer approves them ("Approve and run workflows"), which gates fork
 # previews.
 
-name: Deploy Website
+name: Publish Website
 
 on:  # yamllint disable-line rule:truthy
   # No PR or release code is checked out or executed; see header comment.

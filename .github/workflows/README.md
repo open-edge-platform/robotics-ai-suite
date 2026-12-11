@@ -12,7 +12,7 @@ This directory contains the GitHub Actions workflows for continuous integration,
 | Workflow | File | Triggers | Description |
 | --- | --- | --- | --- |
 | Build Website | [.github/workflows/build-website.yaml](build-website.yaml) | `pull_request`, `push` (`main`, `release-*`) on `docs/**`, `Makefile`, or the workflow file; `workflow_dispatch` | Builds the Docusaurus website and user guide, validates routes, runs Playwright browser tests, and uploads the built site as an artifact (read-only; no AWS credentials). |
-| Deploy Website | [.github/workflows/deploy-website.yaml](deploy-website.yaml) | `workflow_run` (`Build Website`, legacy `Deploy Website` completed) | Runs from `main` to deploy production sites (`main` at `/dev/`, `release-X.Y[.Z]` at `/X.Y/`), update `switcher.json`, deploy PR preview sites (including approved fork PRs), and trigger preview cleanup when PRs close. |
+| Publish Website | [.github/workflows/deploy-website.yaml](deploy-website.yaml) | `workflow_run` (`Build Website`, legacy `Deploy Website` completed) | Runs from `main` to deploy production sites (`main` at `/dev/`, `release-X.Y[.Z]` at `/X.Y/`), update `switcher.json`, deploy PR preview sites (including approved fork PRs), and trigger preview cleanup when PRs close. |
 | Cleanup PR Previews | [.github/workflows/cleanup-pr-previews.yaml](cleanup-pr-previews.yaml) | `workflow_call`, `schedule` (nightly), `workflow_dispatch` | Deletes PR preview sites from AWS S3/CloudFront for one closed PR, or sweeps all previews of closed PRs. |
 | Backport | [.github/workflows/backport.yaml](backport.yaml) | `pull_request_target` (`closed`, `labeled` on `main`), `issue_comment`, `workflow_dispatch` | Cherry-picks merged `main` pull requests onto the latest `release-X.Y[.Z]` branch (or an explicitly named release branch) and opens a backport PR. |
 | [Robotics] CI | [.github/workflows/robotics-workflow.yaml](robotics-workflow.yaml) | `pull_request`, `push` (`main`, `release-*`), `workflow_dispatch` | Top-level dispatcher for component CI. Triggers on changes under [src/components/README.md](../../src/components/README.md) or workflow definitions, delegating to the component orchestrator. |
@@ -60,7 +60,7 @@ This directory contains the GitHub Actions workflows for continuous integration,
 
 #### [.github/workflows/deploy-website.yaml](deploy-website.yaml)
 
-- **Name**: `Deploy Website`
+- **Name**: `Publish Website`
 - **Trigger Events**:
   - `workflow_run`: When a `Build Website` run (or a legacy `Deploy Website` build on older release branches such as `release-2026.3.0`) completes. Runs strictly from `main` without checking out or executing PR or release code, so every deploy uses `main`'s OIDC identity.
 - **Fork approval**: No environment is used. Fork PR builds only run after a write-access maintainer clicks **Approve and run workflows** (repository Actions setting requiring approval for outside contributors), so every fork preview comes from an approved build. Same-repo PRs deploy automatically. If that repository setting is relaxed, fork previews deploy without approval.
@@ -86,7 +86,7 @@ This directory contains the GitHub Actions workflows for continuous integration,
 
 - **Name**: `Cleanup PR Previews`
 - **Trigger Events**:
-  - `workflow_call`: From `Deploy Website` with a `pr-number` input when a PR closes.
+  - `workflow_call`: From `Publish Website` with a `pr-number` input when a PR closes.
   - `schedule`: Nightly at 03:17 UTC, sweeping all previews.
   - `workflow_dispatch`: Manual, with an optional `pr-number` (empty sweeps all previews).
 - **Behavior**:
