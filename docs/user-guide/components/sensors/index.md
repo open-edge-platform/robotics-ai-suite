@@ -85,6 +85,14 @@ Accelerate 3D KD-Tree nearest-neighbor and radius spatial indexing with Intel on
 
 Extract Visual SLAM keypoints and descriptors with Intel GPU acceleration.
 :::
+
+:::{grid-item-card} **GPU SIFT Extractor**
+:link: sift-extractor
+:link-type: doc
+:link-alt: clickable cards
+
+Extract float L2 SIFT keypoints and descriptors with GPU acceleration.
+:::
 ::::
 
 
