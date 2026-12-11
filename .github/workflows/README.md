@@ -50,7 +50,7 @@ This directory contains the GitHub Actions workflows for continuous integration,
 - **Key Jobs**:
   1. `build`:
      - Checks out the triggering ref directly.
-     - Sets up Node.js 22.12.0 with npm caching via [docs/website/package-lock.json](../../docs/website/package-lock.json).
+     - Sets up Node.js 22.12.0 with npm caching disabled (`package-manager-cache: false`) to prevent cache poisoning of published artifacts.
      - Builds the Docusaurus static site into the build output directory with the appropriate `BASE_URL` and `DOCS_VERSION`.
      - Installs Chromium, Firefox, and WebKit via Playwright and executes website integration tests (`make test-website`).
      - Verifies route generation, asset paths, and sitemaps for pull request previews.
