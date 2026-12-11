@@ -165,7 +165,7 @@ The following steps will add the OpenVINO™ APT repository to your package mana
    <TabItem value="humble" label="Humble">
 
    ```bash
-   echo "deb [signed-by=/usr/share/keyrings/openvino-archive-keyring.gpg] https://apt.repos.intel.com/openvino/2025 ubuntu22 main" | sudo tee /etc/apt/sources.list.d/intel-openvino-2025.list
+   echo "deb [signed-by=/usr/share/keyrings/openvino-archive-keyring.gpg] https://apt.repos.intel.com/openvino ubuntu22 main" | sudo tee /etc/apt/sources.list.d/intel-openvino.list
    ```
 
    </TabItem>
@@ -179,20 +179,20 @@ The following steps will add the OpenVINO™ APT repository to your package mana
    <TabItem value="jazzy" label="Jazzy">
 
    ```bash
-   echo -e "\nPackage: openvino-libraries-dev\nPin: version 2026.4.0*\nPin-Priority: 1001" | sudo tee /etc/apt/preferences.d/intel-openvino
-   echo -e "\nPackage: openvino\nPin: version 2026.4.0*\nPin-Priority: 1001" | sudo tee -a /etc/apt/preferences.d/intel-openvino
-   echo -e "\nPackage: ros-jazzy-openvino-wrapper-lib\nPin: version 2026.4.0*\nPin-Priority: 1002" | sudo tee -a /etc/apt/preferences.d/intel-openvino
-   echo -e "\nPackage: ros-jazzy-openvino-node\nPin: version 2026.4.0*\nPin-Priority: 1002" | sudo tee -a /etc/apt/preferences.d/intel-openvino
+   echo -e "\nPackage: openvino-libraries-dev\nPin: version 2026.5.0*\nPin-Priority: 1001" | sudo tee /etc/apt/preferences.d/intel-openvino
+   echo -e "\nPackage: openvino\nPin: version 2026.5.0*\nPin-Priority: 1001" | sudo tee -a /etc/apt/preferences.d/intel-openvino
+   echo -e "\nPackage: ros-jazzy-openvino-wrapper-lib\nPin: version 2026.5.0*\nPin-Priority: 1002" | sudo tee -a /etc/apt/preferences.d/intel-openvino
+   echo -e "\nPackage: ros-jazzy-openvino-node\nPin: version 2026.5.0*\nPin-Priority: 1002" | sudo tee -a /etc/apt/preferences.d/intel-openvino
    ```
 
    </TabItem>
    <TabItem value="humble" label="Humble">
 
    ```bash
-   echo -e "\nPackage: openvino-libraries-dev\nPin: version 2025.3.0*\nPin-Priority: 1001" | sudo tee /etc/apt/preferences.d/intel-openvino
-   echo -e "\nPackage: openvino\nPin: version 2025.3.0*\nPin-Priority: 1001" | sudo tee -a /etc/apt/preferences.d/intel-openvino
-   echo -e "\nPackage: ros-humble-openvino-wrapper-lib\nPin: version 2025.3.0*\nPin-Priority: 1002" | sudo tee -a /etc/apt/preferences.d/intel-openvino
-   echo -e "\nPackage: ros-humble-openvino-node\nPin: version 2025.3.0*\nPin-Priority: 1002" | sudo tee -a /etc/apt/preferences.d/intel-openvino
+   echo -e "\nPackage: openvino-libraries-dev\nPin: version 2026.5.0*\nPin-Priority: 1001" | sudo tee /etc/apt/preferences.d/intel-openvino
+   echo -e "\nPackage: openvino\nPin: version 2026.5.0*\nPin-Priority: 1001" | sudo tee -a /etc/apt/preferences.d/intel-openvino
+   echo -e "\nPackage: ros-humble-openvino-wrapper-lib\nPin: version 2026.5.0*\nPin-Priority: 1002" | sudo tee -a /etc/apt/preferences.d/intel-openvino
+   echo -e "\nPackage: ros-humble-openvino-node\nPin: version 2026.5.0*\nPin-Priority: 1002" | sudo tee -a /etc/apt/preferences.d/intel-openvino
    ```
 
    </TabItem>
