@@ -56,6 +56,7 @@ export function GridCard({
   className,
   children,
 }: GridCardProps) {
+  const bodyId = React.useId();
   const renderImgTop = () => {
     if (!imgTop) return null;
     if (typeof imgTop === "function") {
@@ -81,7 +82,7 @@ export function GridCard({
     <>
       {renderImgTop()}
       {title && <div className={styles.cardTitle}>{renderInlineCode(title)}</div>}
-      {children && <div className={styles.cardBody}>{children}</div>}
+      {children && <div id={bodyId} className={styles.cardBody}>{children}</div>}
     </>
   );
 
@@ -99,7 +100,8 @@ export function GridCard({
           to={to}
           href={href}
           className={styles.stretchedLink}
-          aria-label={title || "View details"}
+            aria-label={title}
+            aria-labelledby={!title && children ? bodyId : undefined}
         />
       )}
       {content}

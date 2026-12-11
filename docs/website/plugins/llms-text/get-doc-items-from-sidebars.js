@@ -98,6 +98,7 @@ function getDocItemsFromSidebars(routes, baseUrl) {
         {
           type: "category",
           label: item.label,
+          href: item.href,
           link: item.link,
           description: item.description,
           file,

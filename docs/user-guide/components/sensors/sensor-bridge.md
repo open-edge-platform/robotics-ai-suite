@@ -37,7 +37,7 @@ Applications can use the streams directly, publish them to ROS 2, or run inferen
 Sensor Bridge provides one end-to-end control and data path from heterogeneous sensors to Physical AI applications on Intel compute.
 
 <figure>
-<img src={require("./images/sensor_bridge_architecture.svg").default} alt="Sensor Bridge end-to-end architecture" />
+![Sensor Bridge end-to-end architecture](./images/sensor_bridge_architecture.svg)
 <figcaption>Sensor Bridge architecture connecting heterogeneous sensors to Intel compute over standard Ethernet.</figcaption>
 </figure>
 

@@ -362,10 +362,10 @@ in the configuration file below for the `Ackermann ITS planner`:
 /opt/ros/humble/share/its_planner/nav2_params_dubins_humble.yaml
 ```
 
+</TabItem>
+</Tabs>
+
 ## Troubleshooting
 
 For general robot issues, refer to
 the [troubleshooting guide](../../resources/troubleshooting.md).
-
-</TabItem>
-</Tabs>

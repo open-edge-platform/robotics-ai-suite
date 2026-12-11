@@ -177,6 +177,6 @@ When substituting the Robotiq 2F-85 with a custom pneumatic or electric gripper:
 3. Compute the new Tool Center Point (TCP) z-offset (distance from `tool0` to the grasping point) and update `ee_link` in the MoveIt 2 configuration.
 
 <figure>
-<img src={require("../images/tftree.svg").default} alt="TF Tree of Composite Robot Model" style={{ width: "100%" }} />
+![TF Tree of Composite Robot Model](../images/tftree.svg)
 <figcaption>ROS 2 TF transformation hierarchy for the composite manipulator and gripper</figcaption>
 </figure>

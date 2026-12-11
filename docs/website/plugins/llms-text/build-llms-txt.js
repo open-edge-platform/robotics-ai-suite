@@ -1,7 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { normalizeUrl } = require("@docusaurus/utils");
-const { stripFrontMatter } = require("../../src/utils/markdown");
+const { readMarkdown } = require("./read-markdown");
 
 function formatDocEntry(item, options, full = false) {
   const { siteDir, siteUrl, baseUrl, shouldExportFile } = options;
@@ -15,7 +15,7 @@ function formatDocEntry(item, options, full = false) {
     if (!item.file) return [];
     const absolute = item.absolutePath || path.join(siteDir, item.file);
     if (!fs.existsSync(absolute)) return [];
-    return [stripFrontMatter(fs.readFileSync(absolute, "utf8"))];
+    return [readMarkdown(absolute)];
   }
 
   if (!item.href) return [];

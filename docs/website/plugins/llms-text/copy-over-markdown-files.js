@@ -1,6 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
-const { stripFrontMatter } = require("../../src/utils/markdown");
+const { readMarkdown } = require("./read-markdown");
 
 async function copyOverMarkdownFiles(docItems, options) {
   const { siteDir, outDir, shouldExportFile } = options;
@@ -11,7 +11,7 @@ async function copyOverMarkdownFiles(docItems, options) {
       try {
         const source = item.absolutePath || path.join(siteDir, item.file);
         if (fs.existsSync(source)) {
-          const content = stripFrontMatter(fs.readFileSync(source, "utf8"));
+          const content = readMarkdown(source);
           const destination = path.join(outDir, item.webFile);
           await fs.promises.mkdir(path.dirname(destination), { recursive: true });
           fs.writeFileSync(destination, content, { encoding: "utf8" });
