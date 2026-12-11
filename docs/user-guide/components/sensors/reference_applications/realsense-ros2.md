@@ -1,8 +1,6 @@
-```{eval-rst}
-.. meta::
-   :description: Deploy and validate RealSense camera integration with ROS 2, resulting in camera data publication and image visualization through RViz2.
-```
-
+---
+description: "Deploy and validate RealSense camera integration with ROS 2, resulting in camera data publication and image visualization through RViz2."
+---
 
 # RealSense Cameras with ROS 2
 
@@ -22,36 +20,34 @@ explained further in this section:
 - A RealSense camera connected through USB, for example, the RealSense D435i.
 - A [RealSense Depth Camera D457](https://www.realsenseai.com/products/d457-gmsl-fakra/).
 
-
-> [!NOTE]
-> Currently USB cameras are the only supported cameras.
+:::note
+Currently USB cameras are the only supported cameras.
+:::
 
 ## Prerequisites
 
-Complete the [Getting Started guide](../../../platform_foundation/getting_started) before continuing.
+Complete the [Getting Started guide](../../../platform_foundation/getting_started.md) before continuing.
 
 ## Install the RealSense ROS 2 Sample Application
 
 1. Download and install the RealSense camera with ROS 2 sample application:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    sudo apt-get install -y ros-jazzy-realsense2-tutorial-demo
    ```
 
-   :::
-   :::{tab-item} **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    sudo apt-get install -y ros-humble-realsense2-tutorial-demo
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
 2. Run `find_cameras.sh` to detect the connected camera type:
 
@@ -83,10 +79,11 @@ Complete the [Getting Started guide](../../../platform_foundation/getting_starte
 
 Connect the RealSense Depth Camera D457 to a GMSL-enabled platform, then power on the target.
 
-> [!NOTE]
-> Select the "MIPI" mode of the RealSense Depth Camera D457
-> by moving the select switch on the camera to "M", as shown in the picture below:
-> ![MIPI_USB_Switch_in_D457](../../../hardware_blueprints/amr/images/MIPI_USB_Switch_in_D457.jpeg)
+:::note
+Select the "MIPI" mode of the RealSense Depth Camera D457
+by moving the select switch on the camera to "M", as shown in the picture below:
+![MIPI_USB_Switch_in_D457](../../../hardware_blueprints/amr/images/MIPI_USB_Switch_in_D457.jpeg)
+:::
 
 Follow the [GMSL Cameras guide](../cameras/gmsl/index.md) to configure the BIOS,
 install the GMSL driver, and bind the RealSense D457 camera (the **RealSense**

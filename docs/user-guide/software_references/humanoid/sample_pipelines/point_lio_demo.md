@@ -14,9 +14,10 @@ In Robotics AI Suite, the upstream tree is a pristine git submodule and Intel
 changes ship as patches on top, so Point-LIO can be evaluated as an
 alternative LIO backend without forking the reference navigation stack.
 
-> [!NOTE]
-> Point-LIO's [LICENSE](https://github.com/hku-mars/Point-LIO/blob/point-lio-with-grid-map/LICENSE) is **BSD-3-Clause**, and its
-> `package.xml` correctly declares this. No compliance caveat is needed here.
+:::note
+Point-LIO's [LICENSE](https://github.com/hku-mars/Point-LIO/blob/point-lio-with-grid-map/LICENSE) is **BSD-3-Clause**, and its
+`package.xml` correctly declares this. No compliance caveat is needed here.
+:::
 
 ## Changes to 3rd party source
 
@@ -293,8 +294,8 @@ from section "2. Hong Kong Dataset" in the
 the mirrors it lists (Google Drive is often unreachable from corporate
 networks, even with an account, so these are the reliable options):
 
-- Dropbox: <https://www.dropbox.com/scl/fo/zrsmoddbq96t4go1wbxwp/AJw_DGVXng06DmLx9j9iQMs?rlkey=rk11n8tt62ejbg8mbixrm6quz&e=1&st=j7sy3izj&dl=0>
-- Baidu Netdisk (百度网盘): <https://pan.baidu.com/s/1-5d8xM1tzfsSSueTiU6-MQ?pwd=sufc>
+- Dropbox: [https://www.dropbox.com/scl/fo/zrsmoddbq96t4go1wbxwp/AJw_DGVXng06DmLx9j9iQMs?rlkey=rk11n8tt62ejbg8mbixrm6quz&e=1&st=j7sy3izj&dl=0](https://www.dropbox.com/scl/fo/zrsmoddbq96t4go1wbxwp/AJw_DGVXng06DmLx9j9iQMs?rlkey=rk11n8tt62ejbg8mbixrm6quz&e=1&st=j7sy3izj&dl=0)
+- Baidu Netdisk (百度网盘): [https://pan.baidu.com/s/1-5d8xM1tzfsSSueTiU6-MQ?pwd=sufc](https://pan.baidu.com/s/1-5d8xM1tzfsSSueTiU6-MQ?pwd=sufc)
 
 This shared folder contains every Hong Kong sequence; open the
 `HK-Data20190117` entry inside it. Place the downloaded ROS1 bag at:

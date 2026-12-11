@@ -11,8 +11,8 @@ This directory contains the GitHub Actions workflows for continuous integration,
 
 | Workflow | File | Triggers | Description |
 | --- | --- | --- | --- |
-| Deploy Website | [.github/workflows/deploy-website.yaml](deploy-website.yaml) | `pull_request`, `push` (`main`) on `docs/**`, `Makefile`, or the workflow file; `workflow_dispatch`; `workflow_call` | Builds Sphinx and Docusaurus documentation, validates routes, runs Playwright browser tests, uploads the built site, and publishes the production documentation site (including versioned release snapshots). |
-| Deploy PR Preview | [.github/workflows/deploy-pr-preview.yaml](deploy-pr-preview.yaml) | `workflow_run` (`Deploy Website` completed) | Deploys pull request preview sites (including fork PRs, whose builds require maintainer approval) to AWS S3/CloudFront, comments the preview link, calls the cleanup workflow when PRs close, and triggers versioned docs redeployment when docs PRs merge into `release-*` branches. |
+| Build Website | [.github/workflows/build-website.yaml](build-website.yaml) | `pull_request`, `push` (`main`, `release-*`) on `docs/**`, `Makefile`, or the workflow file; `workflow_dispatch` | Builds the Docusaurus website and user guide, validates routes, runs Playwright browser tests, and uploads the built site as an artifact (read-only; no AWS credentials). |
+| Publish Website | [.github/workflows/deploy-website.yaml](deploy-website.yaml) | `workflow_run` (`Build Website`, legacy `Deploy Website` completed) | Runs from `main` to deploy production sites (`main` at `/dev/`, `release-X.Y[.Z]` at `/X.Y/`), update `switcher.json`, deploy PR preview sites (including approved fork PRs), and trigger preview cleanup when PRs close. |
 | Cleanup PR Previews | [.github/workflows/cleanup-pr-previews.yaml](cleanup-pr-previews.yaml) | `workflow_call`, `schedule` (nightly), `workflow_dispatch` | Deletes PR preview sites from AWS S3/CloudFront for one closed PR, or sweeps all previews of closed PRs. |
 | Backport | [.github/workflows/backport.yaml](backport.yaml) | `pull_request_target` (`closed`, `labeled` on `main`), `issue_comment`, `workflow_dispatch` | Cherry-picks merged `main` pull requests onto the latest `release-X.Y[.Z]` branch (or an explicitly named release branch) and opens a backport PR. |
 | [Robotics] CI | [.github/workflows/robotics-workflow.yaml](robotics-workflow.yaml) | `pull_request`, `push` (`main`, `release-*`), `workflow_dispatch` | Top-level dispatcher for component CI. Triggers on changes under [src/components/README.md](../../src/components/README.md) or workflow definitions, delegating to the component orchestrator. |
@@ -36,60 +36,57 @@ This directory contains the GitHub Actions workflows for continuous integration,
 
 ### Documentation & Website Deployment
 
-#### [.github/workflows/deploy-website.yaml](deploy-website.yaml)
+#### [.github/workflows/build-website.yaml](build-website.yaml)
 
-- **Name**: `Deploy Website`
+- **Name**: `Build Website`
 - **Trigger Events**:
   - `pull_request`: On `opened`, `synchronize`, `reopened`, and `closed` events.
-  - `push`: Direct pushes to the `main` branch.
-  - `workflow_dispatch`: Manual execution (unfiltered; use it to force a rebuild). Set the optional `release_branch` input (e.g. `release-2026.3.0`) to publish that branch as a versioned snapshot; run it from `main` so OIDC credentials match production deploys.
+  - `push`: Direct pushes and merged PRs on `main` and `release-*` branches.
+  - `workflow_dispatch`: Manual execution on `main` or a `release-X.Y[.Z]` branch to force a rebuild.
   - `pull_request` and `push` only run when `docs/**`, the root `Makefile`, or this workflow file change. Changes only under `src/` do not rebuild or deploy the site.
-- **Concurrency**: Grouped by workflow name and PR number, release branch, or git ref (`cancel-in-progress: true`). The `deploy` job shares a non-cancelling group so `switcher.json` updates never race.
-- **Versioning**: The Development Stack (Sphinx) shows a version drop-down populated from `/switcher.json`. `main` is published as `dev` at `/dev/`; a release branch `release-X.Y[.Z]` is published as `X.Y` at `/X.Y/`. Each deploy adds or refreshes its own entry in the switcher (`dev` first, then releases newest first). Only release branches containing `docs/website` can be published.
+- **Concurrency**: Grouped by workflow name and PR number or git ref (`cancel-in-progress: true`).
+- **Permissions**: Read-only (`contents: read`). Never accesses AWS credentials or checks out another branch.
+- **Versioning**: The Development Stack shows a version drop-down populated from `/switcher.json`. `main` is built as `dev` at `/dev/`; a release branch `release-X.Y[.Z]` is built as `X.Y` at `/X.Y/`; PR previews are built at `/pr/<number>/`.
 - **Key Jobs**:
   1. `build`:
-     - Checks out the repository.
-    - Sets up Node.js 22.12.0 with npm caching via [docs/website/package.json](../../docs/website/package.json).
-     - Builds the Sphinx documentation and Docusaurus static site into the build output directory with the appropriate `BASE_URL` (`/pr/<number>/` for PRs, `/X.Y/` for release branches, or `/dev/` for `main`), with the version switcher enabled.
-     - Installs Chromium via Playwright and executes website integration tests (`make test-website`).
+     - Checks out the triggering ref directly.
+     - Sets up Node.js 22.12.0 with npm caching disabled (`package-manager-cache: false`) to prevent cache poisoning of published artifacts.
+     - Builds the Docusaurus static site into the build output directory with the appropriate `BASE_URL` and `DOCS_VERSION`.
+     - Installs Chromium, Firefox, and WebKit via Playwright and executes website integration tests (`make test-website`).
      - Verifies route generation, asset paths, and sitemaps for pull request previews.
-     - Uploads the built website as an artifact.
+     - Uploads the built website as the `website` artifact.
   2. `pr-closed`:
-     - Runs when a pull request is `closed`. Performs no privileged work; its completion triggers preview cleanup in [deploy-pr-preview.yaml](deploy-pr-preview.yaml).
-  3. `deploy`:
-     - Runs only for `push` and `workflow_dispatch` on `main`.
-     - Deploys the built site artifact to AWS S3 using OIDC role assumption. Syncs to the version's prefix (`dev/` or `X.Y/`) and invalidates that path in CloudFront.
-     - Merges the deployed version into `switcher.json`.
+     - Runs when a pull request is `closed`. Performs no privileged work; its completion triggers preview cleanup in [deploy-website.yaml](deploy-website.yaml).
 
-#### [.github/workflows/deploy-pr-preview.yaml](deploy-pr-preview.yaml)
+#### [.github/workflows/deploy-website.yaml](deploy-website.yaml)
 
-- **Name**: `Deploy PR Preview`
+- **Name**: `Publish Website`
 - **Trigger Events**:
-  - `workflow_run`: When a `Deploy Website` run triggered by `pull_request` completes. Runs from `main`, so fork PRs get OIDC credentials with the same identity as production deploys.
+  - `workflow_run`: When a `Build Website` run (or a legacy `Deploy Website` build on older release branches such as `release-2026.3.0`) completes. Runs strictly from `main` without checking out or executing PR or release code, so every deploy uses `main`'s OIDC identity.
 - **Fork approval**: No environment is used. Fork PR builds only run after a write-access maintainer clicks **Approve and run workflows** (repository Actions setting requiring approval for outside contributors), so every fork preview comes from an approved build. Same-repo PRs deploy automatically. If that repository setting is relaxed, fork previews deploy without approval.
-- **Concurrency**: Per PR at job level. `deploy` and `cleanup` share a non-cancelling group so cleanup always runs. `deploy` re-checks that the PR is still open at the built commit before uploading.
+- **Concurrency**: Per PR at job level for previews and cleanup (`deploy-preview` and `cleanup` share a non-cancelling group so cleanup always runs); `deploy-site` uses a single non-cancelling group (`deploy-website-prod`) so `switcher.json` updates never race.
 - **Key Jobs**:
   1. `resolve`:
-     - Looks up the PR through the GitHub API using the run's head repository, branch, and SHA (the build artifact is not trusted for metadata). Stale builds are ignored.
+     - Runs for `pull_request` completions. Looks up the PR through the GitHub API using the run's head repository, branch, and SHA (the build artifact is not trusted for metadata). Stale builds are ignored.
      - Selects `cleanup` for closed PRs, `deploy` for open PRs with a successful build, otherwise does nothing.
      - For `deploy`, sets a pending `PR preview` commit status on the PR.
-  2. `deploy`:
+  2. `deploy-preview`:
      - Confirms the PR is still open at the built commit.
      - Downloads the `website` artifact from the triggering run, syncs it to `pr/<number>` in S3, invalidates the CloudFront path, and posts or updates a PR comment with the preview link and direct links to changed or added pages.
   3. `report`:
      - Finalizes the `PR preview` status: success linking to the preview, or failure when the deploy fails.
   4. `cleanup`:
-     - Triggered by any closed PR, merged or not: the `closed` run of `Deploy Website` completes, and `resolve` sees the PR is closed. If a fork's `closed` run is left awaiting approval, the nightly sweep removes the preview instead.
+     - Triggered by any closed PR, merged or not: the `closed` run of `Build Website` completes, and `resolve` sees the PR is closed. If a fork's `closed` run is left awaiting approval, the nightly sweep removes the preview instead.
      - Calls [cleanup-pr-previews.yaml](cleanup-pr-previews.yaml) with the PR number.
-  5. `deploy-release`:
-     - Triggered when a closed PR was **merged** into a `release-X.Y[.Z]` branch (affecting `docs/**`, `Makefile`, or the workflow file).
-     - Calls [deploy-website.yaml](deploy-website.yaml) from `main` with `release_branch` set to the PR's base branch so only that versioned documentation snapshot (e.g. `/2026.3/`) is rebuilt and redeployed using `main`'s OIDC role.
+  5. `deploy-site`:
+     - Triggered when a build completes successfully for a `push` or `workflow_dispatch` event on same-repo `main` or `release-X.Y[.Z]` branches.
+     - Verifies via the GitHub API that the built commit belongs to that branch, downloads its static `website` artifact, syncs it to `/dev/` or `/X.Y/` using `main`'s OIDC role, invalidates CloudFront, and updates `switcher.json`.
 
 #### [.github/workflows/cleanup-pr-previews.yaml](cleanup-pr-previews.yaml)
 
 - **Name**: `Cleanup PR Previews`
 - **Trigger Events**:
-  - `workflow_call`: From `Deploy PR Preview` with a `pr-number` input when a PR closes.
+  - `workflow_call`: From `Publish Website` with a `pr-number` input when a PR closes.
   - `schedule`: Nightly at 03:17 UTC, sweeping all previews.
   - `workflow_dispatch`: Manual, with an optional `pr-number` (empty sweeps all previews).
 - **Behavior**:

@@ -122,9 +122,9 @@ The per-collection reference application architectures — which zoom into a rep
 
 ## Website
 
-The documentation website combines two tools:
-- **Docusaurus (`docs/website/`)** serves as the root site (`/`), providing the landing pages, models catalog, navigation, and theme.
-- **Sphinx (`docs/user-guide/`)** builds the in-depth user guide and technical documentation, mounted and served under `/development-stack/`.
+The documentation website is built with **Docusaurus**:
+- **`docs/website/`** hosts the Docusaurus application (landing pages, AI models and skills catalogs, navigation, search, and theme).
+- **`docs/user-guide/`** contains the technical documentation and hardware blueprints in Markdown/MDX, mounted under `/development-stack/`.
 
 Build and serve the complete site locally with:
 
@@ -140,7 +140,7 @@ BASE_URL=/pr/2/ make serve
 
 To serve both versions at once, set a different port for the preview: `BASE_URL=/pr/2/ PORT=3002 make serve`. Each server keeps its own build snapshot, so rebuilding one does not change assets served by the other.
 
-For editing Sphinx documentation directly with live reloading, you can also run `make -C docs serve`.
+For live reloading while editing documentation or website components, run `npm start --prefix docs/website`.
 
 ## Build Targets
 

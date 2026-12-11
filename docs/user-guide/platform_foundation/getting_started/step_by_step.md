@@ -1,3 +1,6 @@
+import FragmentConditional1 from "./fragment_conditional.md";
+import FragmentTroubleshooting2 from "./fragment_troubleshooting.md";
+
 # Step-by-step Setup
 
 If you want to manually setup Robotics AI Suite on your system, this step-by-step guide will configure and install the necessary content on your system. If you prefer to perform the steps automatically, use the [Express Setup](express.md) guide.
@@ -35,35 +38,33 @@ Install ROS 2 from the official Open Robotics Debian repository before adding th
 
 3. Update APT caches, upgrade system packages, and install ROS 2 Desktop and development tools:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
-   > [!NOTE]
-   > On minimal Ubuntu 24.04 installations, verify `/etc/apt/sources.list.d/ubuntu.sources` includes `noble-updates` and `noble-backports` on the `Suites:` line before installing `ros-dev-tools`.
+   :::note
+   On minimal Ubuntu 24.04 installations, verify `/etc/apt/sources.list.d/ubuntu.sources` includes `noble-updates` and `noble-backports` on the `Suites:` line before installing `ros-dev-tools`.
+   :::
 
    ```bash
    sudo apt update && sudo apt upgrade -y
    sudo apt install -y ros-jazzy-desktop ros-dev-tools
    ```
 
-   :::
-   :::{tab-item} **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    sudo apt update && sudo apt upgrade -y
    sudo apt install -y ros-humble-desktop ros-dev-tools
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
 4. Source the ROS 2 environment and configure `~/.bashrc` with a unique `ROS_DOMAIN_ID` (integer `0`–`101`) to isolate DDS traffic on shared networks:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    source /opt/ros/jazzy/setup.bash
@@ -72,9 +73,8 @@ Install ROS 2 from the official Open Robotics Debian repository before adding th
    export ROS_DOMAIN_ID=42
    ```
 
-   :::
-   :::{tab-item} **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    source /opt/ros/humble/setup.bash
@@ -83,8 +83,8 @@ Install ROS 2 from the official Open Robotics Debian repository before adding th
    export ROS_DOMAIN_ID=42
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
    To verify your ROS 2 installation (`ros2 doctor` and publisher/subscriber check) or learn more about runtime configuration, see [ROS 2 Runtime](../../components/runtime/index.md#verifying-the-runtime).
 
@@ -125,22 +125,22 @@ This section explains the procedure to configure the APT package manager to use 
 
 6. For the latest Intel graphics support, add the ``kobuk`` PPA. For Ubuntu 22, `kisak` is used:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    sudo -E add-apt-repository -y ppa:kobuk-team/intel-graphics
    ```
 
-   :::
-   :::{tab-item}  **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
+
    ```bash
    sudo -E add-apt-repository -y ppa:kisak/kisak-mesa
    ```
-   :::
-   ::::
+
+   </TabItem>
+   </Tabs>
 
 ## 4. Install OpenVINO™ Packages
 
@@ -154,32 +154,29 @@ The following steps will add the OpenVINO™ APT repository to your package mana
 
 2. Add the APT package sources for OpenVINO™:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    echo "deb [signed-by=/usr/share/keyrings/openvino-archive-keyring.gpg] https://apt.repos.intel.com/openvino ubuntu24 main" | sudo tee /etc/apt/sources.list.d/intel-openvino.list
    ```
 
-   :::
-   :::{tab-item}  **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    echo "deb [signed-by=/usr/share/keyrings/openvino-archive-keyring.gpg] https://apt.repos.intel.com/openvino ubuntu22 main" | sudo tee /etc/apt/sources.list.d/intel-openvino.list
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
 3. Run the following commands to create the file ``/etc/apt/preferences.d/intel-openvino``.
 
    This will pin the OpenVINO™ version to a validated configuration.
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    echo -e "\nPackage: openvino-libraries-dev\nPin: version 2026.5.0*\nPin-Priority: 1001" | sudo tee /etc/apt/preferences.d/intel-openvino
@@ -188,9 +185,8 @@ The following steps will add the OpenVINO™ APT repository to your package mana
    echo -e "\nPackage: ros-jazzy-openvino-node\nPin: version 2026.5.0*\nPin-Priority: 1002" | sudo tee -a /etc/apt/preferences.d/intel-openvino
    ```
 
-   :::
-   :::{tab-item}  **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    echo -e "\nPackage: openvino-libraries-dev\nPin: version 2026.5.0*\nPin-Priority: 1001" | sudo tee /etc/apt/preferences.d/intel-openvino
@@ -199,8 +195,8 @@ The following steps will add the OpenVINO™ APT repository to your package mana
    echo -e "\nPackage: ros-humble-openvino-node\nPin: version 2026.5.0*\nPin-Priority: 1002" | sudo tee -a /etc/apt/preferences.d/intel-openvino
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
    If you decide to use a different OpenVINO™ version, ensure that all four packages
    (``openvino-libraries-dev``, ``openvino``, ``ros-jazzy-openvino-wrapper-lib``,
@@ -230,9 +226,8 @@ The following steps will install the OpenVINO™ packages:
 
 4. Clear any previous installation configurations:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    sudo apt purge ros-jazzy-openvino-node
@@ -240,9 +235,8 @@ The following steps will install the OpenVINO™ packages:
    echo PURGE | sudo debconf-communicate ros-jazzy-openvino-node
    ```
 
-   :::
-   :::{tab-item}  **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    sudo apt purge ros-humble-openvino-node
@@ -250,8 +244,8 @@ The following steps will install the OpenVINO™ packages:
    echo PURGE | sudo debconf-communicate ros-humble-openvino-node
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
 5. Install the OpenVINO™ Runtime:
 
@@ -261,24 +255,22 @@ The following steps will install the OpenVINO™ packages:
 
 6. Install the ROS 2 OpenVINO™ Node:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    sudo -E apt install ros-jazzy-openvino-node
    ```
 
-   :::
-   :::{tab-item}  **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    sudo -E apt install ros-humble-openvino-node
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
    During the installation of the "openvino-node" package,
    you will be prompted to decide whether to install the OpenVINO™ IR
@@ -291,9 +283,8 @@ The following steps will install the OpenVINO™ packages:
 If you need to reinstall OpenVINO™ or clean your system after a failed
 installation, run the following commands:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 sudo apt purge ros-jazzy-openvino-node
@@ -302,9 +293,8 @@ echo PURGE | sudo debconf-communicate ros-jazzy-openvino-node
 sudo apt install ros-jazzy-openvino-node
 ```
 
-:::
-:::{tab-item}  **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 sudo apt purge ros-humble-openvino-node
@@ -313,8 +303,8 @@ echo PURGE | sudo debconf-communicate ros-humble-openvino-node
 sudo -E apt install ros-humble-openvino-node
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ## 5. Install RealSense Camera SDK
 
@@ -348,9 +338,8 @@ access to commonly used robotic functionality with ease.
 
 4. Install the RealSense drivers and libraries:
 
-   :::::{tab-set}
-   ::::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    sudo apt-get install -y --allow-downgrades ros-jazzy-librealsense2
@@ -358,9 +347,8 @@ access to commonly used robotic functionality with ease.
    sudo apt install librealsense2
    ```
 
-   ::::
-   ::::{tab-item} **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    sudo apt-get install -y --allow-downgrades ros-humble-librealsense2
@@ -368,8 +356,8 @@ access to commonly used robotic functionality with ease.
    sudo apt install librealsense2
    ```
 
-   ::::
-   :::::
+   </TabItem>
+   </Tabs>
 
 ## 6. Install Robotics AI Suite Deb packages
 
@@ -387,9 +375,8 @@ This section details steps to install Robotics AI Suite Deb packages.
 
 2. Follow the instructions to install Gazebo:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    sudo apt-get update
@@ -401,9 +388,8 @@ This section details steps to install Robotics AI Suite Deb packages.
    sudo apt-get install gz-harmonic
    ```
 
-   :::
-   :::{tab-item}  **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    sudo apt-get update
@@ -415,14 +401,13 @@ This section details steps to install Robotics AI Suite Deb packages.
    sudo apt-get update
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
 3. Choose the Robotics AI Suite Deb package to install.
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    **ros-jazzy-robotics-sdk**
       The standard version of the Robotics AI Suite. This package includes almost everything except for a handful of tutorials and bag files.
@@ -430,9 +415,8 @@ This section details steps to install Robotics AI Suite Deb packages.
    **ros-jazzy-robotics-sdk-complete**
       The complete version of the Robotics AI Suite. It includes everything in the standard package plus the excluded items. The complete SDK downloads approximately 20 GB of additional files.
 
-   :::
-   :::{tab-item} **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    **ros-humble-robotics-sdk**
       The standard version of the Robotics AI Suite. This package includes almost everything except for a handful of tutorials and bag files.
@@ -440,24 +424,22 @@ This section details steps to install Robotics AI Suite Deb packages.
    **ros-humble-robotics-sdk-complete**
       The complete version of the Robotics AI Suite. It includes everything in the standard package plus the excluded items. The complete SDK downloads approximately 20 GB of additional files.
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
 4. Install the Robotics AI Suite Deb package
 
    Install command example:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    sudo apt install ros-jazzy-robotics-sdk
    ```
 
-   :::
-   :::{tab-item} **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    Intel oneAPI requires GCC >= 12:
 
@@ -467,8 +449,8 @@ This section details steps to install Robotics AI Suite Deb packages.
    sudo apt install ros-humble-robotics-sdk
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
    Your installation time will vary based on network speed and chosen packages.
 
@@ -478,72 +460,66 @@ This section details steps to install Robotics AI Suite Deb packages.
 
    - Intel SSE-only CPU instruction accelerated package for Collaborative SLAM (installed by default):
 
-     :::::{tab-set}
-     ::::{tab-item} **Jazzy**
-     :sync: jazzy
+     <Tabs groupId="humble-jazzy">
+     <TabItem value="jazzy" label="Jazzy">
 
      ```bash
      # Required for Intel Atom® processor-based systems
      sudo apt-get install ros-jazzy-collab-slam-sse
      ```
 
-     ::::
-     ::::{tab-item} **Humble**
-     :sync: humble
+     </TabItem>
+     <TabItem value="humble" label="Humble">
 
      ```bash
      # Required for Intel Atom® processor-based systems
      sudo apt-get install ros-humble-collab-slam-sse
      ```
 
-     ::::
-     :::::
+     </TabItem>
+     </Tabs>
 
    - Intel AVX2 CPU instruction accelerated package for Collaborative SLAM:
 
-     :::::{tab-set}
-     ::::{tab-item} **Jazzy**
-     :sync: jazzy
+     <Tabs groupId="humble-jazzy">
+     <TabItem value="jazzy" label="Jazzy">
 
      ```bash
      # Works only on Intel® Core™ processor-based systems
      sudo apt-get install ros-jazzy-collab-slam-avx2
      ```
 
-     ::::
-     ::::{tab-item} **Humble**
-     :sync: humble
+     </TabItem>
+     <TabItem value="humble" label="Humble">
 
      ```bash
      # Works only on Intel® Core™ processor-based systems
      sudo apt-get install ros-humble-collab-slam-avx2
      ```
 
-     ::::
-     :::::
+     </TabItem>
+     </Tabs>
 
    - Intel GPU Level-Zero accelerated package for Collaborative SLAM:
 
-     :::::{tab-set}
-     ::::{tab-item} **Jazzy**
-     :sync: jazzy
+     <Tabs groupId="humble-jazzy">
+     <TabItem value="jazzy" label="Jazzy">
 
      ```bash
      # Works only on Intel® Core™ processors with Intel® Xe Integrated Graphics or Intel® UHD Graphics
      sudo apt-get install ros-jazzy-collab-slam-lze
      ```
 
-     ::::
-     ::::{tab-item} **Humble**
-     :sync: humble
+     </TabItem>
+     <TabItem value="humble" label="Humble">
 
      ```bash
      # Works only on Intel® Core™ processors with Intel® Xe Integrated Graphics or Intel® UHD Graphics
      sudo apt-get install ros-humble-collab-slam-lze
      ```
 
-     ::::
-     :::::
+     </TabItem>
+     </Tabs>
 
      During the installation of the above packages, you will see a dialogue
      asking you for the GPU generation of your system:
@@ -556,7 +532,7 @@ This section details steps to install Robotics AI Suite Deb packages.
 
      |GPU Generation|Processors|
      |-|-|
-     |``genXe``|Intel® Core™ Ultra Processors<br>11-13th Generation Intel® Core™ Processors<br>Intel® Processor N-series (products formerly Alder Lake-N)|
+     |``genXe``|Intel® Core™ Ultra Processors<br />11-13th Generation Intel® Core™ Processors<br />Intel® Processor N-series (products formerly Alder Lake-N)|
      |``gen11``|Products formerly Ice Lake|
      |``gen9``|Products formerly Skylake|
 
@@ -581,12 +557,13 @@ website. The driver consists of the following packages:
   this library implements the Level Zero API to interact with the NPU
   hardware.
 
-> [!NOTE]
-> The installation instructions on the
-> [Linux NPU Driver](https://github.com/intel/linux-npu-driver/releases)
-> website download the ``*.deb`` files for these components,
-> and install the packages from the downloaded files. Installation through this method
-> will not include automatic updating through `apt-get`.
+:::note
+The installation instructions on the
+[Linux NPU Driver](https://github.com/intel/linux-npu-driver/releases)
+website download the ``*.deb`` files for these components,
+and install the packages from the downloaded files. Installation through this method
+will not include automatic updating through `apt-get`.
+:::
 
 To install the Intel NPU driver, complete the following steps:
 
@@ -645,9 +622,6 @@ sudo reboot
 
 Setup is complete! For next steps, explore the [Software Index](../../resources/index.md) for ready-to-use applications and examples.
 
+<FragmentConditional1 />
 
-```{include} fragment_conditional.md
-```
-
-```{include} fragment_troubleshooting.md
-```
+<FragmentTroubleshooting2 />

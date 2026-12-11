@@ -1,7 +1,8 @@
 # KVM Hypervisor (Optional)
 This document demonstrates the steps for setting up an environment that implements the Robotics KVM virtualization solution. The examples below are provided in both QEMU command-line format and libvirt XML parameter format.
-> [!NOTE]
-> The parameter values in the examples below are not fixed. Please modify them based on your hardware resources, firmware/image paths, and business requirements.
+:::note
+The parameter values in the examples below are not fixed. Please modify them based on your hardware resources, firmware/image paths, and business requirements.
+:::
 
 ## Scenario
 
@@ -55,15 +56,15 @@ The following sections provide examples for configuring device parameters using 
 
 ### CPU
 
-::::{tab-set}
-:::{tab-item} **QEMU**
+<Tabs>
+<TabItem value="qemu" label="QEMU">
 
 ```bash
 -cpu host -smp cores=12,threads=1,sockets=1
 ```
 
-:::
-:::{tab-item} **Libvirt**
+</TabItem>
+<TabItem value="libvirt" label="Libvirt">
 
 ```xml
 <vcpu placement='static'>12</vcpu>
@@ -72,13 +73,13 @@ The following sections provide examples for configuring device parameters using 
 </cpu>
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ### CPU Affinity
 
-::::{tab-set}
-:::{tab-item} **QEMU**
+<Tabs>
+<TabItem value="qemu" label="QEMU">
 
 Add the following QEMU parameter:
 
@@ -98,8 +99,8 @@ Then use `taskset` to pin CPUs. For example:
 taskset -pc "$pcpu" "$lwp"
 ```
 
-:::
-:::{tab-item} **Libvirt**
+</TabItem>
+<TabItem value="libvirt" label="Libvirt">
 
 ```xml
 <cputune>
@@ -117,8 +118,9 @@ taskset -pc "$pcpu" "$lwp"
   <vcpupin vcpu='11' cpuset='11'/>
 </cputune>
 ```
-:::
-::::
+
+</TabItem>
+</Tabs>
 
 ### Memory
 
@@ -128,8 +130,8 @@ Add the following host kernel parameters if you need 1 GiB hugepage size.
 default_hugepagesz=1G hugepagesz=1G hugepages=24
 ```
 
-::::{tab-set}
-:::{tab-item} **QEMU**
+<Tabs>
+<TabItem value="qemu" label="QEMU">
 
 ```bash
 -m 24G
@@ -141,8 +143,8 @@ Add the following if hugepages are required:
 -object memory-backend-memfd,hugetlb=on,hugetlbsize=1G,id=mem1,size=24G -machine memory-backend=mem1
 ```
 
-:::
-:::{tab-item} **Libvirt**
+</TabItem>
+<TabItem value="libvirt" label="Libvirt">
 
 ```xml
 <memory unit='GiB'>24</memory>
@@ -153,20 +155,21 @@ Add the following if hugepages are required:
   </hugepages>
 </memoryBacking>
 ```
-:::
-::::
+
+</TabItem>
+</Tabs>
 
 ### Disk
 
-::::{tab-set}
-:::{tab-item} **QEMU**
+<Tabs>
+<TabItem value="qemu" label="QEMU">
 
 ```bash
 -drive file=/var/lib/libvirt/images/ubuntu24.04.qcow2,format=qcow2,cache=none,if=virtio
 ```
 
-:::
-:::{tab-item} **Libvirt**
+</TabItem>
+<TabItem value="libvirt" label="Libvirt">
 
 ```xml
 <disk type='file' device='disk'>
@@ -177,8 +180,8 @@ Add the following if hugepages are required:
 </disk>
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ### Bridge Network
 
@@ -252,8 +255,8 @@ sudo ip addr flush dev enp2s0
 ```
 
 4. Add virtio-net parameters.
-::::{tab-set}
-:::{tab-item} **QEMU**
+<Tabs>
+<TabItem value="qemu" label="QEMU">
 
 ```bash
 VM_NET_MAC="52:54:00:8d:85:0d"
@@ -262,8 +265,8 @@ VM_NET_MAC="52:54:00:8d:85:0d"
 ```
 Suggest different VM uses different mac address to avoid mac address conflict when more VMs are deployed.
 
-:::
-:::{tab-item} **Libvirt**
+</TabItem>
+<TabItem value="libvirt" label="Libvirt">
 
 ```xml
 <interface type='bridge'>
@@ -274,13 +277,13 @@ Suggest different VM uses different mac address to avoid mac address conflict wh
 </interface>
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ### Passthrough PCI Device
 
-::::{tab-set}
-:::{tab-item} **QEMU**
+<Tabs>
+<TabItem value="qemu" label="QEMU">
 
 1. Bind the VFIO driver for the passthrough device.
 
@@ -297,8 +300,8 @@ echo 0000:00:0b.0 | sudo tee /sys/bus/pci/drivers/vfio-pci/bind
 -device vfio-pci,host=0000:00:0b.0
 ```
 
-:::
-:::{tab-item} **Libvirt**
+</TabItem>
+<TabItem value="libvirt" label="Libvirt">
 
 ```xml
 <hostdev mode='subsystem' type='pci' managed='yes'>
@@ -309,15 +312,16 @@ echo 0000:00:0b.0 | sudo tee /sys/bus/pci/drivers/vfio-pci/bind
 </hostdev>
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ### Passthrough Intel® iGPU
 
 Please refer to [Build Romfile](#build-the-ovmf-and-igpu-rom-file) for the iGPU ROM file(`iGPU_GOP.rom`).
 
-::::{tab-set}
-:::{tab-item} **QEMU**
+<Tabs>
+<TabItem value="qemu" label="QEMU">
+
 1. Bind the VFIO driver for the passthrough device.
 
 ```bash
@@ -331,8 +335,8 @@ echo 0000:00:02.0 | sudo tee /sys/bus/pci/drivers/vfio-pci/bind
 -device vfio-pci,host=00:02.0,x-igd-gms=2,id=hostdev0,x-igd-opregion=on,romfile=/var/lib/libvirt/roms/iGPU_GOP.rom,addr=0x2
 ```
 
-:::
-:::{tab-item} **Libvirt**
+</TabItem>
+<TabItem value="libvirt" label="Libvirt">
 
 ```xml
 <domain type='kvm' xmlns:qemu='http://libvirt.org/schemas/domain/qemu/1.0'>
@@ -355,23 +359,23 @@ echo 0000:00:02.0 | sudo tee /sys/bus/pci/drivers/vfio-pci/bind
 </domain>
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ### OVMF
 
 Refer to [Build OVMF Romfile](#build-the-ovmf-and-igpu-rom-file) to build custom OVMF files (`OVMF_CODE_iGPU.fd`, `OVMF_VARS_iGPU.fd`).
 
-::::{tab-set}
-:::{tab-item} **QEMU**
+<Tabs>
+<TabItem value="qemu" label="QEMU">
 
 ```bash
 -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_iGPU.fd \
 -drive if=pflash,format=raw,file=/usr/share/OVMF/OVMF_VARS_iGPU.fd
 ```
 
-:::
-:::{tab-item} **Libvirt**
+</TabItem>
+<TabItem value="libvirt" label="Libvirt">
 
 ```xml
 <os>
@@ -382,8 +386,8 @@ Refer to [Build OVMF Romfile](#build-the-ovmf-and-igpu-rom-file) to build custom
 </os>
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ## Launch Ubuntu Virtual Machines
 
@@ -432,8 +436,8 @@ You can launch the guest VM with either:
 - A direct QEMU command (good for quick iteration)
 - libvirt (`virsh`) domain management (good for lifecycle management)
 
-::::{tab-set}
-:::{tab-item} **QEMU**
+<Tabs>
+<TabItem value="qemu" label="QEMU">
 
 1. Bind the VFIO driver for the passthrough device.
 
@@ -498,8 +502,8 @@ sudo qemu-system-x86_64 \
   -vga none
 ```
 
-:::
-:::{tab-item} **Libvirt**
+</TabItem>
+<TabItem value="libvirt" label="Libvirt">
 
 1. Prepare the domain XML.
 
@@ -519,8 +523,9 @@ virsh list --all
 virsh reboot ubuntu24.04
 virsh destroy ubuntu24.04
 ```
-:::
-::::
+
+</TabItem>
+</Tabs>
 
 ## KVM Management Solutions
 

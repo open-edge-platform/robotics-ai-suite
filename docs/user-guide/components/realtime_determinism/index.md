@@ -2,41 +2,24 @@
 
 Real-time control documentation covers deterministic compute, motion, industrial communication, and performance guidance.
 
+<Grid columns="2">
 
-::::{grid} 2
-
-:::{grid-item-card} **Real-time Linux**
-:link: realtime_linux
-:link-type: doc
-:link-alt: clickable cards
+<GridCard title="Real-time Linux" to="/development-stack/components/realtime_determinism/realtime_linux/">
 
 Install and verify the real-time Linux kernel (PREEMPT_RT) for deterministic control.
-:::
 
-:::{grid-item-card} **Real-time Tuning Guide**
-:link: rt_tuning_guide
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="Real-time Tuning Guide" to="/development-stack/components/realtime_determinism/rt_tuning_guide/">
 
 Configure system settings, kernel parameters, and CPU isolation to minimize control-loop jitter.
-:::
 
-:::{grid-item-card} **IgH EtherCAT Master Stack**
-:link: ethercat
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="IgH EtherCAT Master Stack" to="/development-stack/components/realtime_determinism/ethercat/">
 
 Install and configure the IgH EtherCAT master stack for industrial communication and motion control.
-:::
-::::
 
+</GridCard>
 
-
-:::{toctree}
-:hidden:
-
-Real-time Linux <realtime_linux>
-Real-time Tuning Guide <rt_tuning_guide>
-IgH EtherCAT Master Stack <ethercat>
-:::
-
+</Grid>

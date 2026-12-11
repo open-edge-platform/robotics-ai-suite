@@ -27,10 +27,7 @@ Image ──► YOLOX (detection) ──► GDRN (pose estimation)
                               Optional: Depth Refine ──► Refined 6D Poses
 ```
 
-```{image} ../assets/images/gdrnpp-pose-estimation-pipeline.png
-:alt: GDRNPP pose estimation and depth refinement workflow
-:align: center
-```
+<img src={require("../assets/images/gdrnpp-pose-estimation-pipeline.png").default} alt="GDRNPP pose estimation and depth refinement workflow" style={{ display: "block", margin: "0 auto" }} />
 
 The pipeline supports:
 

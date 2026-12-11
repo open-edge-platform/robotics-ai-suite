@@ -13,12 +13,13 @@ In Robotics AI Suite, the upstream tree is a pristine git submodule and Intel
 changes ship as patches on top, so FAST-LIO2 can be evaluated as an
 alternative LIO backend without forking the reference navigation stack.
 
-> [!IMPORTANT]
-> FAST_LIO's [LICENSE](https://github.com/hku-mars/FAST_LIO/blob/a4743b095409588842a5b30ddfa27e29d2f99164/LICENSE) file is **GPLv2**. Its
-> `package.xml` incorrectly declares `<license>BSD</license>` — that is
-> upstream metadata, not the actual terms; treat this package as GPLv2 for
-> compliance purposes. For commercial use, contact the upstream authors for
-> an alternative license before shipping it in a product.
+:::info[Important]
+FAST_LIO's [LICENSE](https://github.com/hku-mars/FAST_LIO/blob/a4743b095409588842a5b30ddfa27e29d2f99164/LICENSE) file is **GPLv2**. Its
+`package.xml` incorrectly declares `<license>BSD</license>` — that is
+upstream metadata, not the actual terms; treat this package as GPLv2 for
+compliance purposes. For commercial use, contact the upstream authors for
+an alternative license before shipping it in a product.
+:::
 
 ## Changes to 3rd party source
 
@@ -303,8 +304,8 @@ from section "2. Hong Kong Dataset" in the
 the mirrors it lists (Google Drive is often unreachable from corporate
 networks, even with an account, so these are the reliable options):
 
-- Dropbox: <https://www.dropbox.com/scl/fo/zrsmoddbq96t4go1wbxwp/AJw_DGVXng06DmLx9j9iQMs?rlkey=rk11n8tt62ejbg8mbixrm6quz&e=1&st=j7sy3izj&dl=0>
-- Baidu Netdisk (百度网盘): <https://pan.baidu.com/s/1-5d8xM1tzfsSSueTiU6-MQ?pwd=sufc>
+- Dropbox: [https://www.dropbox.com/scl/fo/zrsmoddbq96t4go1wbxwp/AJw_DGVXng06DmLx9j9iQMs?rlkey=rk11n8tt62ejbg8mbixrm6quz&e=1&st=j7sy3izj&dl=0](https://www.dropbox.com/scl/fo/zrsmoddbq96t4go1wbxwp/AJw_DGVXng06DmLx9j9iQMs?rlkey=rk11n8tt62ejbg8mbixrm6quz&e=1&st=j7sy3izj&dl=0)
+- Baidu Netdisk (百度网盘): [https://pan.baidu.com/s/1-5d8xM1tzfsSSueTiU6-MQ?pwd=sufc](https://pan.baidu.com/s/1-5d8xM1tzfsSSueTiU6-MQ?pwd=sufc)
 
 This shared folder contains every Hong Kong sequence; open the
 `HK-Data20190117` entry inside it. Place the downloaded ROS1 bag at:
@@ -345,10 +346,11 @@ ros2 run fast_lio fastlio_mapping --ros-args \
   -p use_sim_time:=false
 ```
 
-> [!NOTE]
-> This uses the pristine upstream `velodyne.yaml` (not a new/patched
-> config) — see "Validate without hardware" above for why its defaults
-> already fit this dataset's sensor rig.
+:::note
+This uses the pristine upstream `velodyne.yaml` (not a new/patched
+config) — see "Validate without hardware" above for why its defaults
+already fit this dataset's sensor rig.
+:::
 
 **Terminal B — bag playback + trajectory recording** (start once Terminal A
 is up and printing):

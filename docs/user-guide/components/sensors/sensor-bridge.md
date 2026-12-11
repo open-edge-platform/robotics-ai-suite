@@ -1,8 +1,7 @@
-```{eval-rst}
-.. meta::
-   :description: Sensor Bridge connects heterogeneous sensors to Intel compute using an Altera Agilex 5E FPGA, 10 GbE Ethernet, IEEE 1588 PTP, and Intel Sensor SDK.
-   :keywords: Sensor Bridge, Altera Agilex 5E FPGA, Sensor SDK, Physical AI, IEEE 1588 PTP, 10 GbE, ROS 2, OpenVINO, sensor fusion
-```
+---
+description: "Sensor Bridge connects heterogeneous sensors to Intel compute using an Altera Agilex 5E FPGA, 10 GbE Ethernet, IEEE 1588 PTP, and Intel Sensor SDK."
+keywords: ["Sensor Bridge","Altera Agilex 5E FPGA","Sensor SDK","Physical AI","IEEE 1588 PTP","10 GbE","ROS 2","OpenVINO","sensor fusion"]
+---
 
 # Sensor Bridge
 
@@ -37,11 +36,10 @@ Applications can use the streams directly, publish them to ROS 2, or run inferen
 
 Sensor Bridge provides one end-to-end control and data path from heterogeneous sensors to Physical AI applications on Intel compute.
 
-:::{figure} images/sensor_bridge_architecture.svg
-:alt: Sensor Bridge end-to-end architecture
-
-Sensor Bridge architecture connecting heterogeneous sensors to Intel compute over standard Ethernet.
-:::
+<figure>
+![Sensor Bridge end-to-end architecture](./images/sensor_bridge_architecture.svg)
+<figcaption>Sensor Bridge architecture connecting heterogeneous sensors to Intel compute over standard Ethernet.</figcaption>
+</figure>
 
 Altera FPGA technology provides flexible sensor-side aggregation, timing and processing. Intel provides the compute, Ethernet, host software, AI acceleration and application integration. Together they form an extensible Physical AI sensor infrastructure that evolves with new sensors, FPGA implementations and workloads, with a consistent developer experience.
 

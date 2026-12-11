@@ -1,5 +1,4 @@
-(asus-nuc-16-devkit)=
-# ASUS NUC 16 Development Kit
+# ASUS NUC 16 Development Kit {#asus-nuc-16-devkit}
 
 ## Product Link
 
@@ -15,13 +14,15 @@ and an integrated NPU to deliver up to 40 total platform TOPS. It ships as an
 ultra-compact, tool-less, upgradeable unit with up to 64 GB of DDR5-6400 memory
 and support for up to three 4K displays.
 
-> [!NOTE]
-> This kit does not include GMSL or MIPI CSI camera connectivity. Connect
-> cameras over USB — see the [USB Cameras](../../../components/sensors/cameras/usb/index.md)
-> guide.
+:::note
+This kit does not include GMSL or MIPI CSI camera connectivity. Connect
+cameras over USB — see the [USB Cameras](../../../components/sensors/cameras/usb/index.md)
+guide.
+:::
 
-> [!NOTE]
-> This development kit is intended for research and development purposes only.
+:::note
+This development kit is intended for research and development purposes only.
+:::
 
 ## What you'll need
 
@@ -44,9 +45,10 @@ Set the kit on an anti-static surface and confirm the box contains the unit and 
 DC power adapter. Refer to the packing list included with your unit for the complete
 contents.
 
-> [!WARNING]
-> The kit can be damaged if it is not placed on an anti-static surface. If any
-> item is missing or the kit is damaged, contact Intel before proceeding.
+:::warning
+The kit can be damaged if it is not placed on an anti-static surface. If any
+item is missing or the kit is damaged, contact Intel before proceeding.
+:::
 
 ### Step 2: Connect peripherals
 
@@ -77,10 +79,3 @@ The system reboots and is ready for you to install an operating system.
   systems validated for this kit before installing your OS.
 
 For product details, see the [manufacturer website](https://www.asus.com/displays-desktops/nucs/nuc-mini-pcs/asus-nuc-16/).
-
-:::{toctree}
-:caption: Components
-:hidden:
-
-Supported Operating Systems <supported-operating-systems>
-:::

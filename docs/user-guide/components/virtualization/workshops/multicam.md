@@ -1,8 +1,6 @@
-<!--
-Copyright (C) 2026 Intel Corporation
+{/* Copyright (C) 2026 Intel Corporation
 
-SPDX-License-Identifier: Apache-2.0
--->
+SPDX-License-Identifier: Apache-2.0 */}
 
 # Multi-camera AI Demo Workshop
 
@@ -45,7 +43,7 @@ workshop run multicam install
 
 This takes a few minutes. It creates the demo's Python environment (reusing the suite's OpenVINO™, OpenCV, numpy and `pyrealsense2`), installs the demo's Python dependencies, builds its Cython extension, and converts YOLOv8n and YOLOv8n-seg to OpenVINO™ FP16. It is safe to run again.
 
-:::{important}
+:::info[Important]
 Run `install` once after every launch and every rebuild. The package installs only the demo's sources, not its Python environment or models, and a rebuild discards them.
 :::
 

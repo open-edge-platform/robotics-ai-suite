@@ -26,9 +26,7 @@ Humanoid Toolkit includes the following features:
 The following diagram shows the high-level Humanoid Toolkit software
 architecture:
 
-:::{image} assets/images/sdk_architecture.png
-:align: center
-:::
+<img src={require("./assets/images/sdk_architecture.png").default} alt="" style={{ display: "block", margin: "0 auto" }} />
 
 This software architecture is designed to power Humanoid Toolkit
 systems by integrating computer vision, AI-driven manipulation,

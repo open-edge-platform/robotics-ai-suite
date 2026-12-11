@@ -4,12 +4,11 @@ Dynamic and autonomous navigation is the core capability that enables mobile rob
 
 The Robotics AI Suite provides an end-to-end, hardware-accelerated navigation architecture based on **ROS 2 Nav2** (supporting ROS 2 Jazzy and Humble). This foundation is augmented by Intel-patented global path planners, adaptive spatial clustering algorithms, 3D volumetric voxel mapping, direct LiDAR-inertial-visual odometry pipelines, multi-robot collaborative SLAM, and automated re-localization.
 
-
 ## Navigation Architecture
 
 The navigation stack integrates sensor feeds, high-rate state estimation, multi-layer costmaps, global trajectory planners, dynamic local controllers, and autonomous recovery mechanisms:
 
-```{mermaid}
+```mermaid
 flowchart TD
     subgraph Sensors["Sensor Acquisition"]
         RS["RealSense Depth Cameras\n(D435i / D455 / D415)"]
@@ -62,95 +61,73 @@ flowchart TD
     Controller --> CmdVel
 ```
 
-
 ## Core Navigation Pillars
 
 Explore the guides below to learn how each navigation component is configured, optimized, and deployed across the Robotics AI Suite:
 
-::::{grid} 2
+<Grid columns="2">
 
-:::{grid-item-card} **ROS 2 Nav2 Core Integration**
-:link: nav2-integration
-:link-type: doc
-:link-alt: clickable cards
+<GridCard title="ROS 2 Nav2 Core Integration" to="/development-stack/components/navigation/nav2-integration/">
 
 Architecture, lifecycle management, action servers, behavior trees, and standard parameters for Nav2 on ROS 2 Jazzy.
-:::
 
-:::{grid-item-card} **ITS Global Path Planner**
-:link: its-path-planner-plugin
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="ITS Global Path Planner" to="/development-stack/components/navigation/its-path-planner-plugin/">
 
 Patented two-way search and intelligent sampling global planner providing 20–30x speedups over $A^*$.
-:::
 
-:::{grid-item-card} **Robot Re-localization**
-:link: navigation-relocalization
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="Robot Re-localization" to="/development-stack/components/navigation/navigation-relocalization/">
 
 Rapid, memory-efficient pose recovery for kidnapped robot events and sensor dropouts in Nav2.
-:::
 
-:::{grid-item-card} **Dynamic Obstacle Avoidance & 3D Costmaps**
-:link: dynamic-obstacle-avoidance
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="Dynamic Obstacle Avoidance & 3D Costmaps" to="/development-stack/components/navigation/dynamic-obstacle-avoidance/">
 
 Real-time spatial clustering with ADBScan, 3D voxel representation with FastMapping, and traversability ground plane segmentation.
-:::
 
-:::{grid-item-card} **LiDAR & Visual Odometry (LIO & LIVO)**
-:link: lio-livo-pipelines
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="LiDAR & Visual Odometry (LIO & LIVO)" to="/development-stack/components/navigation/lio-livo-pipelines/">
 
 Direct 6-DoF state estimation using FAST-LIO2, FAST-LIVO2, and Point-LIO on Intel platforms with CPU core pinning.
-:::
 
-:::{grid-item-card} **DLIO oneAPI Component**
-:link: dlio-oneapi
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="DLIO oneAPI Component" to="/development-stack/components/navigation/dlio-oneapi/">
 
 Intel oneAPI / SYCL GPU-accelerated Direct LiDAR-Inertial Odometry (`libdlio` & `dlio_ros2`) with a pure C++17 ABI and zero-PCL ROS 2 node.
-:::
 
-:::{grid-item-card} **Collaborative Visual SLAM**
-:link: collaborative-slam
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="Collaborative Visual SLAM" to="/development-stack/components/navigation/collaborative-slam/">
 
 Multi-robot mapping and map merging accelerated with AVX2 and Level-Zero compute kernels for Intel CPUs and GPUs.
-:::
 
-:::{grid-item-card} **FastMapping Algorithm**
-:link: run-fastmapping-algorithm
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="FastMapping Algorithm" to="/development-stack/components/navigation/run-fastmapping-algorithm/">
 
 Real-time 3D OctoMap voxel mapping from RealSense depth cameras for multi-level spatial awareness.
-:::
 
-:::{grid-item-card} **ADBSCAN Follow-me**
-:link: adbscan-follow-me
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="ADBSCAN Follow-me" to="/development-stack/components/navigation/adbscan-follow-me/">
 
 Detect and follow a person using adaptive DBSCAN clustering on LiDAR or RealSense point clouds.
-:::
 
-:::{grid-item-card} **Autonomous Frontier Exploration**
-:link: ../../software_references/amr/simulation/wandering_sim
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="Autonomous Frontier Exploration" to="/development-stack/software_references/amr/simulation/wandering_sim/">
 
 Simulate and deploy the autonomous Wandering pipeline combining RTAB-Map SLAM, ADBScan, and Nav2.
-:::
 
-::::
+</GridCard>
 
+</Grid>
 
 ## Dynamic & Autonomous Navigation Capabilities
 
@@ -175,7 +152,6 @@ When fleets of robots map an expansive facility simultaneously, **Collaborative 
 ### 7. Autonomous Frontier Exploration (`wandering`)
 For unknown environment exploration, the suite provides the **`wandering`** reference application. The robot autonomously discovers frontiers, builds occupancy maps using SLAM (e.g. RTAB-Map or Collaborative SLAM), marks dynamic objects with ADBScan, and navigates toward unexplored regions until full map coverage is achieved.
 
-
 ## Navigation Solutions and Reference Implementations
 
 The following table indexes navigation packages, tutorials, and end-to-end reference applications available in the suite:
@@ -197,19 +173,3 @@ The following table indexes navigation packages, tutorials, and end-to-end refer
 | **Point-LIO Sample Pipeline** | LIO Reference | Point-by-point high-frequency estimation for agile platforms | [LIO SLAM: Point-LIO](../../software_references/humanoid/sample_pipelines/point_lio_demo.md) |
 | **Simulating `wandering`** | AMR Simulation | Gazebo Harmonic digital twin, RTAB-Map, Nav2, ADBScan | [Simulating `wandering` in Gazebo](../../software_references/amr/simulation/wandering_sim.md) |
 | **Deploying `wandering`** | Physical Deployment | AMR bringup on Intel® Core™ Ultra Series 3 Processors, RealSense, Nav2 | [Deploying `wandering`](../../software_references/amr/deployment/wandering_deploy.md) |
-
-
-:::{toctree}
-:maxdepth: 1
-:hidden:
-
-nav2-integration
-its-path-planner-plugin
-navigation-relocalization
-dynamic-obstacle-avoidance
-lio-livo-pipelines
-DLIO oneAPI Component <dlio-oneapi>
-Collaborative Visual SLAM <collaborative-slam>
-FastMapping Algorithm <run-fastmapping-algorithm>
-ADBSCAN Follow-me <adbscan-follow-me>
-:::

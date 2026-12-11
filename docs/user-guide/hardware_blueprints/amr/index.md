@@ -1,17 +1,14 @@
-
-<div class="component_card_widget">
-   <a class="icon_github" href="https://github.com/open-edge-platform/robotics-ai-suite">
+<div className="component_card_widget">
+   <a className="icon_github" href="https://github.com/open-edge-platform/robotics-ai-suite">
      GitHub
   </a>
-   <a class="icon_document" href="../../resources/release-notes/">
+   <a className="icon_document" href="../../resources/release-notes/">
      Release Notes
   </a>
-   <a class="icon_document" href="https://github.com/open-edge-platform/robotics-ai-suite/blob/main/README.md">
+   <a className="icon_document" href="https://github.com/open-edge-platform/robotics-ai-suite/blob/main/README.md">
      Readme
   </a>
 </div>
-
-
 
 # Autonomous Mobile Robot
 
@@ -46,33 +43,20 @@ supports every hardware or middleware combination.
 | Reference platform with Intel® Core™ Ultra Series 3 Processors | Intel® Core™ Ultra Series 3 Processors-based platform with an Intel 358H processor and an integrated robot kit | Canonical Ubuntu 24.04 LTS | Jazzy Jalisco | RealSense camera; additional sensors are application dependent | Consult the platform integration guide. |
 | Clearpath Jackal | Clearpath Jackal onboard computer | Canonical Ubuntu 24.04 LTS | Jazzy Jalisco | RealSense D435i | [Clearpath Robotics Jackal](clearpath-jackal.md) |
 
-
 ## AMR Development Paths
 
+<Grid columns="2">
 
-::::{grid} 2
-
-:::{grid-item-card} **Simulation Learning Path**
-:link: ../../software_references/amr/simulation/index
-:link-type: doc
-:link-alt: clickable cards
+<GridCard title="Simulation Learning Path" to="/development-stack/software_references/amr/simulation/">
 
 Learn how to use the simulation-focused tools and components provided in the toolkit.
-:::
 
-:::{grid-item-card} **Deployment Learning Path**
-:link: ../../software_references/amr/deployment/index
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="Deployment Learning Path" to="/development-stack/software_references/amr/deployment/">
 
 Learn how to use the deployment-focused tools and components provided in the toolkit.
-:::
-::::
 
+</GridCard>
 
-```{toctree}
-:maxdepth: 1
-:hidden:
-
-clearpath-jackal
-```
+</Grid>

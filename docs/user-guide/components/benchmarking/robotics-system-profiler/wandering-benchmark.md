@@ -1,8 +1,6 @@
-<!--
-Copyright (C) 2026 Intel Corporation
+{/* Copyright (C) 2026 Intel Corporation
 
-SPDX-License-Identifier: Apache-2.0
--->
+SPDX-License-Identifier: Apache-2.0 */}
 
 # Wandering AMR Pipeline Benchmark
 
@@ -84,9 +82,10 @@ uv run python src/monitor_stack.py --remote-ip 10.0.0.1 --remote-user intel \
     --ros-domain-id 46 --gpu --npu --algorithm wandering --duration 180
 ```
 
-> [!NOTE]
-> DDS discovery on remote sessions typically takes 30–60 seconds.
-> Use `--duration 180` or longer to ensure meaningful data is captured.
+:::note
+DDS discovery on remote sessions typically takes 30–60 seconds.
+Use `--duration 180` or longer to ensure meaningful data is captured.
+:::
 
 For repeated remote runs:
 

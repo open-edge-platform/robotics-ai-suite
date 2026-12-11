@@ -16,10 +16,11 @@ In Robotics AI Suite, the upstream tree is a pristine git submodule and Intel
 changes ship as patches on top, so FAST-LIVO2 can be evaluated as an
 alternative SLAM backend without forking the reference navigation stack.
 
-> [!IMPORTANT]
-> FAST-LIVO2 is released under **GPLv2**. For commercial use, contact the
-> upstream authors (see [FAST-LIVO2/README.md](https://github.com/hku-mars/FAST-LIVO2/blob/0d2c0346107b75b59934975adec9a6eeeb913c64/README.md))
-> for an alternative license before shipping it in a product.
+:::info[Important]
+FAST-LIVO2 is released under **GPLv2**. For commercial use, contact the
+upstream authors (see [FAST-LIVO2/README.md](https://github.com/hku-mars/FAST-LIVO2/blob/0d2c0346107b75b59934975adec9a6eeeb913c64/README.md))
+for an alternative license before shipping it in a product.
+:::
 
 ## Changes to 3rd party source
 
@@ -151,7 +152,7 @@ back to the original build-time `ProcessorCount`-based default.
 
 Every process `run_ntu_viral.sh` launches — including the RT-prioritized
 ones — stays owned by the invoking user throughout, never root: `chrt -p
-<pid>` only changes an already-running process's scheduling class via
+&lt;pid&gt;` only changes an already-running process's scheduling class via
 `sudo`'s privilege, it never re-execs or changes that process's own UID.
 This matters beyond file ownership — it's required for correctness when
 `USE_DDS_SHM=true` (see below): a RouDi shared-memory daemon started by the

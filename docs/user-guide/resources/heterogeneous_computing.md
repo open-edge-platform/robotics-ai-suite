@@ -40,14 +40,15 @@ The Intel® Core™ Ultra 7 255H processor, part of Intel's Core™ Ultra proces
 
 - Advanced Hybrid **CPU** Architecture: the Core™ Ultra 7 255H utilizes a sophisticated hybrid architecture, combining different core types to optimize performance across various workloads.
 
-  > [!NOTE]
-  > **CPU Architecture**
-  >
-  > **Performance Cores (P-cores):** 6 Lion Cove cores, each capable of reaching up to 5.1 GHz. These cores are tailored for tasks demanding high single-threaded performance.
-  >
-  > **Efficient Cores (E-cores):** 8 Skymont cores, with a maximum frequency of 4.4 GHz, designed for multi-threaded tasks and energy efficiency.
-  >
-  > **Low Power Efficient Cores (LP E-cores):** 2 additional Skymont cores, operating up to 2.5 GHz, dedicated to handling low-power background tasks.
+  :::note
+  **CPU Architecture**
+
+  **Performance Cores (P-cores):** 6 Lion Cove cores, each capable of reaching up to 5.1 GHz. These cores are tailored for tasks demanding high single-threaded performance.
+
+  **Efficient Cores (E-cores):** 8 Skymont cores, with a maximum frequency of 4.4 GHz, designed for multi-threaded tasks and energy efficiency.
+
+  **Low Power Efficient Cores (LP E-cores):** 2 additional Skymont cores, operating up to 2.5 GHz, dedicated to handling low-power background tasks.
+  :::
 
   With this advanced hybrid CPU architecture, 255H achieved significant performance improvement on single-threaded computing and multi-threaded computing over its predecessor, the Core™ Ultra 7 155H, with PassMark test.
 

@@ -58,52 +58,47 @@ Complete the [Getting Started](../../platform_foundation/getting_started.md) gui
 
 Install dependencies required to run simulations:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 sudo apt install ros-jazzy-turtlebot3-gazebo
 ```
 
-:::
-:::{tab-item}  **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 sudo apt install ros-humble-turtlebot3-gazebo
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 Install the ITS Path Planner Deb package from the
 Intel Autonomous Mobile Robot APT repository
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 sudo apt install ros-jazzy-its-planner
 ```
 
-:::
-:::{tab-item}  **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 sudo apt install ros-humble-its-planner
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 Run the following script to set environment variables:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 source /opt/ros/jazzy/setup.bash
@@ -111,9 +106,8 @@ export TURTLEBOT3_MODEL=waffle
 export GZ_SIM_RESOURCE_PATH=$GZ_SIM_RESOURCE_PATH:/opt/ros/jazzy/share/turtlebot3_gazebo/models
 ```
 
-:::
-:::{tab-item}  **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 source /opt/ros/humble/setup.bash
@@ -121,59 +115,55 @@ export TURTLEBOT3_MODEL=waffle
 export GAZEBO_MODEL_PATH=$GAZEBO_MODEL_PATH:/opt/ros/humble/share/turtlebot3_gazebo/models
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 To launch the default ITS planner which is based on differential drive robot, run:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 ros2 launch its_planner its_differential_launch.py use_sim_time:=true
 ```
 
-:::
-:::{tab-item}  **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 ros2 launch its_planner its_differential_launch.py use_sim_time:=true
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ITS Planner also supports Ackermann steering; to launch the Ackermann
 ITS planner run:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 ros2 launch its_planner its_ackermann_launch.py use_sim_time:=true
 ```
 
-:::
-:::{tab-item}  **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 ros2 launch its_planner its_ackermann_launch.py use_sim_time:=true
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
-> [!NOTE]
->
-> The above command opens Gazebo\* and rviz2 applications. Gazebo\* takes a
-> longer time to open (up to a minute) depending on the host's capabilities.
-> Both applications contain the simulated waffle map, and a simulated robot.
-> Initially, the applications are opened in the background, but you can
-> bring them into the foreground, side-by-side, for a better visual.
+:::note
+The above command opens Gazebo\* and rviz2 applications. Gazebo\* takes a
+longer time to open (up to a minute) depending on the host's capabilities.
+Both applications contain the simulated waffle map, and a simulated robot.
+Initially, the applications are opened in the background, but you can
+bring them into the foreground, side-by-side, for a better visual.
+:::
 
 1. Set the robot **2D Pose Estimate** in rviz2:
 
@@ -206,9 +196,8 @@ ros2 launch its_planner its_ackermann_launch.py use_sim_time:=true
 
 ## ITS Path Planner Plugin Customization
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 The ROS 2 navigation bring-up application starts in the TurtleBot 3 Gazebo
 simulation and receives `nav2_params_jazzy.yaml` as an input parameter.
@@ -238,9 +227,8 @@ To use the ITS path planner plugin, add the following parameters to
 >       n: 2
 > ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 The ROS 2 navigation bring-up application starts in the TurtleBot 3 Gazebo
 simulation and receives `nav2_params_humble.yaml` as an input parameter.
@@ -269,8 +257,8 @@ To use the ITS path planner plugin, add the following parameters to
 >       n: 2
 > ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ## ITS Path Planner Plugin Parameters
 
@@ -338,47 +326,46 @@ The minimum number of samples that is required in an area defined by `w` and `h`
 You can modify plugin parameters by editing the `planner_server` section
 in the configuration file below for the `default ITS planner`:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 /opt/ros/jazzy/share/its_planner/nav2_params_jazzy.yaml
 ```
 
-:::
-:::{tab-item}  **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 /opt/ros/humble/share/its_planner/nav2_params_humble.yaml
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ### Ackermann ITS Planner
 
 You can modify plugin parameters by editing the `planner_server` section
 in the configuration file below for the `Ackermann ITS planner`:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 /opt/ros/jazzy/share/its_planner/nav2_params_dubins_jazzy.yaml
 ```
 
-:::
-:::{tab-item}  **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 /opt/ros/humble/share/its_planner/nav2_params_dubins_humble.yaml
 ```
 
+</TabItem>
+</Tabs>
+
 ## Troubleshooting
 
 For general robot issues, refer to
-the [troubleshooting guide](../../resources/troubleshooting).
+the [troubleshooting guide](../../resources/troubleshooting.md).

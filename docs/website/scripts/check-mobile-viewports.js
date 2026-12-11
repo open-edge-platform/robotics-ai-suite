@@ -20,7 +20,9 @@ const ROUTES = [
   { path: "/", hydrated: true },
   { path: "/models/", hydrated: true },
   { path: "/skills/", hydrated: true },
-  { path: "/development-stack/ai-suite-robotics/", hydrated: false },
+  { path: "/development-stack/ai-suite-robotics/", hydrated: true },
+  { path: "/development-stack/hardware_blueprints/", hydrated: true },
+  { path: "/development-stack/platform_foundation/getting_started/step_by_step/", hydrated: true },
 ];
 
 const BROWSERS = [
@@ -165,6 +167,35 @@ async function checkSite(browser, testUrl, origin) {
       // Client navigation remounts the footer; the previous page's global loaded flag stays true.
       await page.waitForSelector("#footer-custom-content #recode50footer", { state: "attached", timeout: 15000 });
       console.log("  ✓ /models/act-fp16-ov/ resolved through client navigation");
+    }
+    if (route === "/development-stack/ai-suite-robotics/") {
+      // Verify raw markdown export for AiActions resolves cleanly
+      const mdUrl = new URL("user-guide/ai-suite-robotics.md", `${testUrl.replace(/\/?$/, "/")}`).href;
+      const mdStatus = await page.evaluate(async (u) => (await fetch(u)).status, mdUrl);
+      if (mdStatus !== 200) {
+        failures.push(`Expected 200 for raw markdown ${mdUrl}, got ${mdStatus}`);
+      } else {
+        console.log("  ✓ user-guide/ai-suite-robotics.md raw markdown export returned 200");
+      }
+
+      // Verify external <html> classes (e.g., Intel IGHF `rwd`/`headerfooter-menu3`)
+      // survive SPA navigation between doc pages
+      await page.evaluate(() => {
+        document.documentElement.classList.add("rwd", "headerfooter-menu3");
+      });
+      await page.click('a.menu__link[href*="system_requirements"]');
+      await page.waitForFunction(() => location.pathname.includes("system_requirements"), null, { timeout: 15000 });
+      await page.waitForTimeout(200);
+      const preserved = await page.evaluate(() => ({
+        hasRwd: document.documentElement.classList.contains("rwd"),
+        hasHeaderFooter: document.documentElement.classList.contains("headerfooter-menu3"),
+        hasRecodeFooter: Boolean(document.querySelector("#footer-custom-content #recode50footer")),
+      }));
+      if (!preserved.hasRwd || !preserved.hasHeaderFooter || !preserved.hasRecodeFooter) {
+        failures.push(`Footer/IGHF state lost on doc SPA navigation: ${JSON.stringify(preserved)}`);
+      } else {
+        console.log("  ✓ IGHF <html> classes and shared footer preserved across doc SPA navigation");
+      }
     }
     console.log("");
   }

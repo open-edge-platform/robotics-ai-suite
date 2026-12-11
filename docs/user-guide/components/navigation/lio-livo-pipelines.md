@@ -6,10 +6,9 @@ The Robotics AI Suite integrates high-performance **LiDAR-Inertial Odometry (LIO
 
 For detailed deployment tutorials and pipeline source code, refer to [LIO SLAM: FAST-LIO2](../../software_references/humanoid/sample_pipelines/fast_lio2_demo.md), [LIVO SLAM: FAST-LIVO2](../../software_references/humanoid/sample_pipelines/fast_livo2_demo.md), and [LIO SLAM: Point-LIO](../../software_references/humanoid/sample_pipelines/point_lio_demo.md). For Intel GPU-accelerated Direct LiDAR-Inertial Odometry via a reusable C++17 library and zero-PCL ROS 2 node, see the [DLIO oneAPI Component](dlio-oneapi.md).
 
-
 ## Architecture Overview
 
-```{mermaid}
+```mermaid
 flowchart TD
     subgraph Sensors["Hardware Sensors"]
         LiDAR["LiDAR Scanner\n(Livox Mid-360 / Ouster / Velodyne)"]
@@ -57,7 +56,6 @@ flowchart TD
     Costmap --> Planner
 ```
 
-
 ## Supported Odometry Pipelines
 
 The Robotics AI Suite integrates three complementary odometry engines ported to ROS 2 (validated on Jazzy and Humble):
@@ -84,7 +82,6 @@ The Robotics AI Suite integrates three complementary odometry engines ported to 
 
 - **Extreme Motion Bandwidth**: Designed for highly agile robotic platforms—such as bipedal humanoids and quadrupedal robots—experiencing aggressive rotations, shocks, and high-frequency vibrations.
 - **Sub-Millisecond State Updates**: Provides immediate odometry updates with near-zero latency, enabling high-rate predictive stabilization for balance controllers.
-
 
 ## Integration with ROS 2 Nav2
 
@@ -127,7 +124,6 @@ local_costmap:
           data_type: "PointCloud2"
 ```
 
-
 ## Intel Hardware Optimization & Core Pinning
 
 To prevent odometry estimation loops from stalling when the system executes heavy parallel workloads (such as OpenVINO™ neural network inference or Gazebo 3D simulation), the Robotics AI Suite utilizes thread isolation and CPU affinity on Intel hybrid architectures:
@@ -138,7 +134,6 @@ To prevent odometry estimation loops from stalling when the system executes heav
    ```
 2. **DDS Shared-Memory Transport**: High-throughput LiDAR point clouds (e.g. 200,000 points/sec) leverage Cyclone DDS or Fast DDS zero-copy shared memory (`iceoryx`) to eliminate inter-process socket serialization bottlenecks.
 
-
 ## Comparison Matrix
 
 | Pipeline | Modalities | Algorithmic Core | Ideal Robot Form Factors | Best Suited Environments |
@@ -146,7 +141,6 @@ To prevent odometry estimation loops from stalling when the system executes heav
 | **FAST-LIO2** | LiDAR + IMU | Iterated ESIKF + ikd-Tree | AMRs, Forklifts, Quadrupeds | Warehouses, industrial plants, open outdoor spaces |
 | **FAST-LIVO2** | LiDAR + IMU + Camera | Direct photometric + geometric ESIKF | Humanoids, AMRs, Inspection robots | Tunnels, long corridors, complex indoor/outdoor facilities |
 | **Point-LIO** | LiDAR + IMU | Point-by-point ESIKF | Dynamic humanoids, quadrupeds, agile drones | High-vibration, shock, and extreme angular velocity scenarios |
-
 
 ## Related Documentation
 

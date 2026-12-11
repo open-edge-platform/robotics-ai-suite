@@ -6,13 +6,13 @@ https://developer.robotics.intel.com/common-includes/kapa-consent-fallback.v1.js
 
 ## Analytics and consent
 
-Both Sphinx and Docusaurus pages load `head-bootstrap.v1.js`. It sets the Intel
-WAP microsite profile, `us-en` locale, `dev-robotics-intel` section, and production
+All Docusaurus pages load `head-bootstrap.v1.js`. It sets the Intel WAP
+microsite profile, `us-en` locale, `dev-robotics-intel` section, and production
 environment before loading the WAP consent/tag manager. Docusaurus sets
-`wapSinglePage` because its client-side navigation is a single-page application;
-Sphinx pages do not. Intel's generated footer provides the Cookies and Privacy
-links. The optional WAP performance configuration is queued for analytics consent
-on both sites.
+`wapSinglePage` because its client-side navigation is a single-page application.
+Intel's generated footer provides the Cookies and Privacy links. The optional
+WAP performance configuration is queued for analytics consent. Older published
+versions on S3 that were built with Sphinx also share this bootstrap file.
 
 Site-owned storage and consent categories:
 

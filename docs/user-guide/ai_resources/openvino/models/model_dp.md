@@ -11,9 +11,9 @@ Similar to the Action Chunking Transformer (ACT), the Diffusion Policy is anothe
 
 **More Information:**
 
-- Full paper: <https://arxiv.org/abs/2303.04137v5>
-- Homepage: <https://diffusion-policy.cs.columbia.edu/>
-- Github link: <https://github.com/real-stanford/diffusion_policy>
+- Full paper: [https://arxiv.org/abs/2303.04137v5](https://arxiv.org/abs/2303.04137v5)
+- Homepage: [https://diffusion-policy.cs.columbia.edu/](https://diffusion-policy.cs.columbia.edu/)
+- Github link: [https://github.com/real-stanford/diffusion_policy](https://github.com/real-stanford/diffusion_policy)
 
 ## Model Conversion
 
@@ -120,9 +120,10 @@ convert_model.export_onnx(output_dir, ckpt_name)
 
 #### 5. Ensure OpenVINO™ is Installed
 
-> [!NOTE]
-> Make sure OpenVINO™ is installed by following the official guide:
-> [Install OpenVINO™ via pip](../index.md)
+:::note
+Make sure OpenVINO™ is installed by following the official guide:
+[Install OpenVINO™ via pip](../index.md)
+:::
 
 #### 6. Convert ONNX to OpenVINO™ IR Format
 
@@ -218,7 +219,6 @@ def export_onnx(self, output_dir, ckpt_name):
     )
     print(f"[===] Obs Encoder exported to {export_name_obs_encoder}")
 
-
     trajectory = torch.rand(1, 10, 2)
     cond = torch.rand(1, 2, 66)
     t = torch.tensor([10], dtype=torch.float32)
@@ -247,9 +247,10 @@ convert_model.export_onnx(output_dir, ckpt_name)
 
 ### 5. Install OpenVINO™
 
-> [!NOTE]
-> Ensure that OpenVINO™ is installed. Follow the official installation guide:
-> [Install OpenVINO™ via pip](https://docs.openvino.ai/canonical/get-started/install-openvino/install-openvino-pip.html)
+:::note
+Ensure that OpenVINO™ is installed. Follow the official installation guide:
+[Install OpenVINO™ via pip](https://docs.openvino.ai/canonical/get-started/install-openvino/install-openvino-pip.html)
+:::
 
 ### 6. Convert ONNX to OpenVINO™ IR
 

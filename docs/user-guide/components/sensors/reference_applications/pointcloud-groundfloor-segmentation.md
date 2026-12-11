@@ -28,9 +28,8 @@ Complete the [Getting Started](../../../platform_foundation/getting_started.md) 
 
 Install the `pointcloud-groundfloor-segmentation` Deb package from Intel® Autonomous Mobile Robot APT repository
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 
@@ -38,9 +37,8 @@ sudo apt update
 sudo apt install ros-jazzy-pointcloud-groundfloor-segmentation
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 
@@ -48,16 +46,15 @@ sudo apt update
 sudo apt install ros-humble-pointcloud-groundfloor-segmentation
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ## Run the Segmentation with RealSense Camera Input
 
 Execute the following command to run the demo using a RealSense camera input, after starting the RealSense ROS 2 node.
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 
@@ -65,9 +62,8 @@ source /opt/ros/jazzy/setup.bash
 ros2 launch pointcloud_groundfloor_segmentation realsense_groundfloor_segmentation_launch.py
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 
@@ -75,8 +71,8 @@ source /opt/ros/humble/setup.bash
 ros2 launch pointcloud_groundfloor_segmentation realsense_groundfloor_segmentation_launch.py
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 One can view the list of running ROS 2 topics by typing ``ros2 topic list`` in a terminal.
 
@@ -91,15 +87,15 @@ One can view the list of running ROS 2 topics by typing ``ros2 topic list`` in a
 /tf_static
 ```
 
-> [!NOTE]
-> Your topic list may differ, if you use additional ROS 2 nodes or other camera settings.
+:::note
+Your topic list may differ, if you use additional ROS 2 nodes or other camera settings.
+:::
 
 The ROS 2 launch file provides additional arguments, for example to run the ROS 2 node only together with a camera,
 or with RViz. These can be activated as follows:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 Terminal 1:
 
@@ -115,9 +111,8 @@ source /opt/ros/jazzy/setup.bash
 ros2 launch pointcloud_groundfloor_segmentation realsense_groundfloor_segmentation_launch.py with_rviz:=True standalone:=True
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 Terminal 1:
 
@@ -133,8 +128,8 @@ source /opt/ros/humble/setup.bash
 ros2 launch pointcloud_groundfloor_segmentation realsense_groundfloor_segmentation_launch.py with_rviz:=True standalone:=True
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 The commandline option '-s' will show all available flags.
 
@@ -150,26 +145,24 @@ In case of the standalone execution, the RViz view for the filtered pointcloud s
 
 Execute the following script to run the demo if a given pointcloud, for example from a 3D LiDAR sensor should be segmented.
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 source /opt/ros/jazzy/setup.bash
 ros2 launch pointcloud_groundfloor_segmentation pointcloud_groundfloor_segmentation_launch.py
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 source /opt/ros/humble/setup.bash
 ros2 launch pointcloud_groundfloor_segmentation pointcloud_groundfloor_segmentation_launch.py
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 One can view the list of running ROS 2 topics by typing ``ros2 topic list`` in a terminal.
 
@@ -185,8 +178,9 @@ One can view the list of running ROS 2 topics by typing ``ros2 topic list`` in a
 /tf_static
 ```
 
-> [!NOTE]
-> Your topic list may differ, if you use additional ROS 2 nodes or other camera settings.
+:::note
+Your topic list may differ, if you use additional ROS 2 nodes or other camera settings.
+:::
 
 The LiDAR node, that needs to be started in parallel, has to provide the topic ``/input/points`` otherwise the topic has to be remapped.
 
@@ -200,9 +194,8 @@ Prepare the robot according to the relevant platform integration guide.
 
 Afterwards open three terminal sessions:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 Terminal 1: Run the following commands to establish a TF link between robot and camera:
 
@@ -225,9 +218,8 @@ source /opt/ros/jazzy/setup.bash
 ros2 launch pointcloud_groundfloor_segmentation realsense_groundfloor_segmentation_launch.py with_rviz:=True
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 Terminal 1: Run the following commands to establish a TF link between robot and camera:
 
@@ -250,31 +242,29 @@ source /opt/ros/humble/setup.bash
 ros2 launch pointcloud_groundfloor_segmentation realsense_groundfloor_segmentation_launch.py with_rviz:=True
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ## Adjusting Application Parameters
 
 The ROS 2 node supports a set of parameters, that can be found under:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 /opt/ros/jazzy/share/pointcloud_groundfloor_segmentation/params/
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 /opt/ros/humble/share/pointcloud_groundfloor_segmentation/params/
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 There is one example configuration how the application's output can be used for the ROS 2 nav2 application,
 and a second file providing parameter values for the segmentation task. These include:
@@ -323,6 +313,6 @@ To achieve optimal output quality, it is essential to fulfill following requirem
 - Failed to install Deb package: Please make sure to run ``sudo apt update`` before installing the necessary Deb packages.
 - You can stop the demo anytime by pressing ``ctrl-C``.
 - For general robot issues, refer to
-  the [troubleshooting guide](../../../resources/troubleshooting).
+  the [troubleshooting guide](../../../resources/troubleshooting.md).
 - The quality of the segmentation and labeling depends on the quality of the input data. Noisy data, especially major outliers
   could result in wrong labels. If this is the case, the input data should be pre-processed to reduce noise.

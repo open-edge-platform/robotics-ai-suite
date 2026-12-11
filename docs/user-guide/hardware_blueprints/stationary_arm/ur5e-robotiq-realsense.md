@@ -37,29 +37,26 @@ The `external_control.urcap` enables the ROS 2 UR driver (`ur_robot_driver`) to 
    * Set the **Custom port** to `50002`.
    * Set **Host name** to your preferred host identifier.
 
-:::{figure} images/URExternalControl.png
-:alt: UR External Control Configuration Screen
-:width: 600px
-
-Configuring External Control URCap on the UR teach pendant
-:::
+<figure>
+<img src={require("./images/URExternalControl.png").default} alt="UR External Control Configuration Screen" style={{ width: "600px" }} />
+<figcaption>Configuring External Control URCap on the UR teach pendant</figcaption>
+</figure>
 
 ### 2. Robotiq Gripper URCap
 1. Download the Robotiq 2F-85/2F-140 URCap package from Robotiq support.
 2. Install the URCap via **Settings** > **System** > **URCaps** on the teach pendant and restart the robot.
 3. Verify gripper activation under the **Installation** > **URCaps** > **Gripper** tab.
 
-:::{figure} images/URRobotiqGripper.png
-:alt: UR Robotiq Gripper URCap Screen
-:width: 600px
-
-Robotiq Gripper setup on the UR teach pendant
-:::
+<figure>
+<img src={require("./images/URRobotiqGripper.png").default} alt="UR Robotiq Gripper URCap Screen" style={{ width: "600px" }} />
+<figcaption>Robotiq Gripper setup on the UR teach pendant</figcaption>
+</figure>
 
 ### 3. Operational Safety and Speed Limits
 
-> [!WARNING]
-> During initial commissioning and calibration, set the physical teach pendant **Speed Slider** and the RViz2 motion scaling to $\le 70\%$. Operating unvalidated motion trajectories at maximum velocity can cause excessive torque and stress on workstation mounting bolts and work cell fixtures.
+:::warning
+During initial commissioning and calibration, set the physical teach pendant **Speed Slider** and the RViz2 motion scaling to $\le 70\%$. Operating unvalidated motion trajectories at maximum velocity can cause excessive torque and stress on workstation mounting bolts and work cell fixtures.
+:::
 
 ## Kinematics Calibration Extraction
 
@@ -110,12 +107,10 @@ $$\Delta z = 0.174\text{ m}\quad (17.4\text{ cm})$$
 
 Configure this offset in the robot URDF/SRDF and the teach pendant TCP settings to ensure accurate approach calculations.
 
-:::{figure} images/TCPOffset.png
-:alt: Tool Center Point Offset configuration
-:width: 500px
-
-TCP offset configuration for the Robotiq 2F-85 gripper
-:::
+<figure>
+<img src={require("./images/TCPOffset.png").default} alt="Tool Center Point Offset configuration" style={{ width: "500px" }} />
+<figcaption>TCP offset configuration for the Robotiq 2F-85 gripper</figcaption>
+</figure>
 
 ## Next Steps
 

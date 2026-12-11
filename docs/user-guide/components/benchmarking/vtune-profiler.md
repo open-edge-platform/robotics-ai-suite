@@ -114,24 +114,22 @@ The CPU Hotspots Analysis is carried out with the following parameters:
 
 2. Run the following command to source the ROS 2 setup files.
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    source /opt/ros/jazzy/setup.bash
    ```
 
-   :::
-   :::{tab-item}  **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    source /opt/ros/humble/setup.bash
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
 3. Run the following command to set `ROS_DOMAIN_ID`.
 
@@ -151,32 +149,30 @@ The CPU Hotspots Analysis is carried out with the following parameters:
    [Collaborative Visual SLAM](../navigation/collaborative-slam.md)
    tutorial.
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    vtune -collect hotspots -knob sampling-mode=hw -knob sampling-interval=5 -knob enable-stack-collection=true -knob stack-size=2048 -duration=30 -result-dir ./vtune_results_hotspots /opt/ros/jazzy/share/collab-slam/tutorial-fastmapping/cslam-fastmapping.sh
    ```
 
-   :::
-   :::{tab-item}  **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    vtune -collect hotspots -knob sampling-mode=hw -knob sampling-interval=5 -knob enable-stack-collection=true -knob stack-size=2048 -duration=30 -result-dir ./vtune_results_hotspots /opt/ros/humble/share/collab-slam/tutorial-fastmapping/cslam-fastmapping.sh
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
 The results are collected in `vtune_results_hotspots` directory.
 
-> [!NOTE]
->
-> The sampling interval and the duration can be changed by adapting the
-> value of the parameters `-sampling-interval` and `-duration`
-> respectively.
+:::note
+The sampling interval and the duration can be changed by adapting the
+value of the parameters `-sampling-interval` and `-duration`
+respectively.
+:::
 
 ##### Analysis of the CPU Hotspots Results
 
@@ -262,24 +258,22 @@ parameters:
 
 2. Run the following command to source the ROS 2 setup files.
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    source /opt/ros/jazzy/setup.bash
    ```
 
-   :::
-   :::{tab-item}  **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    source /opt/ros/humble/setup.bash
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
 3. Run the following command to set `ROS_DOMAIN_ID`.
 
@@ -299,32 +293,30 @@ parameters:
    [Collaborative Visual SLAM](../navigation/collaborative-slam.md)
    tutorial.
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    vtune -collect uarch-exploration -knob sampling-interval=5 -duration=30 -result-dir=./vtune_results_uarch /opt/ros/jazzy/share/collab-slam/tutorial-fastmapping/cslam-fastmapping.sh
    ```
 
-   :::
-   :::{tab-item}  **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    vtune -collect uarch-exploration -knob sampling-interval=5 -duration=30 -result-dir=./vtune_results_uarch /opt/ros/humble/share/collab-slam/tutorial-fastmapping/cslam-fastmapping.sh
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
 The results are collected in `vtune_results_uarch` directory.
 
-> [!NOTE]
->
-> The sampling interval and the duration can be changed by adapting the
-> value of the parameters `sampling-interval` and `-duration`
-> respectively.
+:::note
+The sampling interval and the duration can be changed by adapting the
+value of the parameters `sampling-interval` and `-duration`
+respectively.
+:::
 
 ##### Analysis of the CPU Microarchitecture Exploration results
 

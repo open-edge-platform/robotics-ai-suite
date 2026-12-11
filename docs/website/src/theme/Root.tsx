@@ -33,6 +33,40 @@ export default function Root({ children }: RootProps): React.JSX.Element {
     }
   }, [pathname]);
 
+  // Preserve external classes added to <html> (e.g., Intel IGHF's `rwd` and
+  // `headerfooter-menu3`) when Docusaurus/react-helmet-async rewrites
+  // document.documentElement.className on SPA route transitions.
+  useEffect(() => {
+    const htmlEl = document.documentElement;
+    const isDocusaurusClass = (cls: string) =>
+      /^(?:docs-|plugin-|navigation-|blog-|pages-|theme-)/.test(cls);
+    const preserved = new Set<string>();
+
+    const captureExternalClasses = () => {
+      for (const cls of htmlEl.classList) {
+        if (!isDocusaurusClass(cls)) preserved.add(cls);
+      }
+    };
+
+    const restoreExternalClasses = () => {
+      for (const cls of preserved) {
+        if (!htmlEl.classList.contains(cls)) {
+          htmlEl.classList.add(cls);
+        }
+      }
+    };
+
+    captureExternalClasses();
+
+    const observer = new MutationObserver(() => {
+      captureExternalClasses();
+      restoreExternalClasses();
+    });
+    observer.observe(htmlEl, { attributes: true, attributeFilter: ["class"] });
+
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     const updateLinks = () => {
       for (const link of document.querySelectorAll<HTMLAnchorElement>("a[href]")) {

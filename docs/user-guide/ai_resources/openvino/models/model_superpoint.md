@@ -30,14 +30,13 @@ homography estimation results comparing the traditional feature extraction algor
 
 **More Information:**
 
-- Full paper: <https://arxiv.org/pdf/1712.07629>
-- Github link: <https://github.com/rpautrat/SuperPoint>
+- Full paper: [https://arxiv.org/pdf/1712.07629](https://arxiv.org/pdf/1712.07629)
+- Github link: [https://github.com/rpautrat/SuperPoint](https://github.com/rpautrat/SuperPoint)
 
 ## Model Conversion
 
 The SuperPoint model is trained using TensorFlow but can achieve optimized inference performance on Intel devices using OpenVINO™.
 To enable this, the TensorFlow model can be directly converted to the OpenVINO™ IR format.
-
 
 ### Download the Pretrained Model
 
@@ -54,9 +53,10 @@ tar -xvzf sp_v6.tgz
 
 #### Ensure OpenVINO™ is Installed
 
-> [!NOTE]
-> Make sure OpenVINO™ is installed by following the guide:
-> [Install OpenVINO™ via pip](../index.md)
+:::note
+Make sure OpenVINO™ is installed by following the guide:
+[Install OpenVINO™ via pip](../index.md)
+:::
 
 #### Convert the Model using OpenVINO™ Conversion Tool
 

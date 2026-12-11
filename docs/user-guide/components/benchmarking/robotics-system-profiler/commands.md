@@ -1,8 +1,6 @@
-<!--
-Copyright (C) 2026 Intel Corporation
+{/* Copyright (C) 2026 Intel Corporation
 
-SPDX-License-Identifier: Apache-2.0
--->
+SPDX-License-Identifier: Apache-2.0 */}
 
 # Command Reference
 
@@ -117,10 +115,11 @@ uv run python src/visualize_resources.py resource.log --summary
 | `--output-dir DIR` | Save plots as PNG |
 | `--summary` | Print statistics only, no plots |
 
-> [!NOTE]
-> `pidstat` reports CPU% where 100% = 1 full core. On a 20-core
-> system the maximum is 2000%. Use the **Avg Cores** column in `--summary`
-> output for a human-readable reading.
+:::note
+`pidstat` reports CPU% where 100% = 1 full core. On a 20-core
+system the maximum is 2000%. Use the **Avg Cores** column in `--summary`
+output for a human-readable reading.
+:::
 
 ## visualize_graph.py
 
@@ -134,15 +133,13 @@ uv run python src/visualize_graph.py monitoring_sessions/<name> --no-show --outp
 uv run python src/visualize_graph.py monitoring_sessions/<name> --show
 ```
 
-
-
 ## Grafana Dashboard Commands
 
 | Command | Description |
 |---------|-------------|
 | `make grafana-start` | Start Grafana + Prometheus (Docker) |
 | `make grafana-stop` | Stop the stack |
-| `make grafana-status` | Check services — shows URL <http://localhost:30000> |
+| `make grafana-status` | Check services — shows URL [http://localhost:30000](http://localhost:30000) |
 | `make grafana-export SESSION=<name>` | Export session metrics to Prometheus |
 | `make grafana-export-live` | Continuously export live monitoring data |
 | `make grafana-open` | Open dashboard in browser |

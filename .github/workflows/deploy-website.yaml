@@ -2,184 +2,133 @@
 # SPDX-FileCopyrightText: (C) 2026 Intel Corporation
 # SPDX-License-Identifier: Apache-2.0
 
-name: Deploy Website
+# Deploys production sites (main and release-* branches) and PR preview sites
+# built by "Build Website" (and legacy "Deploy Website" runs on older release
+# branches). Runs from main via workflow_run so all deploys share main's OIDC
+# credentials. Built artifacts are untrusted: they are only synced as static
+# files, never executed. Fork PR builds only run after a write-access
+# maintainer approves them ("Approve and run workflows"), which gates fork
+# previews.
+
+name: Publish Website
 
 on:  # yamllint disable-line rule:truthy
-  # The site build only reads these paths; src/-only changes skip the workflow.
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    paths: &website-paths
-      - docs/**
-      - Makefile
-      - .github/workflows/deploy-website.yaml
-  push:
-    branches: [main]
-    paths: *website-paths
-  workflow_dispatch:
-    inputs:
-      release_branch:
-        description: >-
-          Release branch to publish as a selectable documentation version
-          (e.g. release-2026.3.0). Leave empty to publish main.
-        required: false
-        default: ''
-        type: string
-  workflow_call:
-    inputs:
-      release_branch:
-        description: >-
-          Release branch to publish as a selectable documentation version
-          (e.g. release-2026.3.0).
-        required: true
-        type: string
+  # No PR or release code is checked out or executed; see header comment.
+  # "Deploy Website" is included for older release branches (e.g. release-2026.3.0)
+  # whose build workflow is still named "Deploy Website".
+  workflow_run:  # zizmor: ignore[dangerous-triggers]
+    workflows: [Build Website, Deploy Website]
+    types: [completed]
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || inputs.release_branch || github.ref }}
-  cancel-in-progress: true
+# Concurrency is scoped at job level: per PR for previews/cleanup, and a shared
+# non-cancelling group for production deploys so switcher.json updates never race.
 
 env:
   PROD_ROLE: arn:aws:iam::153402917730:role/robotics-ai-suite
   PROD_BUCKET: s3://intel-robotics-documentation
   CF_DISTRO: E2MELGJBQJ2G04
-  DOCS_URL: https://developer.robotics.intel.com
+  SITE_URL: https://developer.robotics.intel.com
   SWITCHER_PATH: switcher.json
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
-  build:
-    if: github.event_name != 'pull_request' || github.event.action != 'closed'
+  resolve:
+    if: github.event.workflow_run.event == 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read  # look up the PR for the triggering run
+      statuses: write  # show preview progress on the PR
     outputs:
-      version: ${{ steps.version.outputs.version }}
-      base_url: ${{ steps.version.outputs.base_url }}
+      action: ${{ steps.pr.outputs.action }}
+      number: ${{ steps.pr.outputs.number }}
+      head_sha: ${{ steps.pr.outputs.head_sha }}
     steps:
-      - name: Resolve documentation version
-        id: version
-        env:
-          RELEASE_BRANCH: ${{ inputs.release_branch }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: |
-          if [[ -n "$RELEASE_BRANCH" ]]; then
-            if [[ ! "$RELEASE_BRANCH" =~ ^release-([0-9]+\.[0-9]+)(\.[0-9]+)?$ ]]; then
-              echo "::error::Invalid release branch: $RELEASE_BRANCH (expected release-X.Y[.Z])"
-              exit 1
-            fi
-            version="${BASH_REMATCH[1]}"
-            base_url="/${version}/"
-          else
-            version=dev
-            base_url="${PR_NUMBER:+/pr/${PR_NUMBER}}/"
-            [[ "$base_url" != / ]] || base_url=/dev/
-          fi
-          echo "version=${version}" >> "$GITHUB_OUTPUT"
-          echo "base_url=${base_url}" >> "$GITHUB_OUTPUT"
-
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Resolve pull request
+        id: pr
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0
         with:
-          ref: ${{ inputs.release_branch }}
-          fetch-depth: 0
-          persist-credentials: false
+          script: |
+            // Resolve the PR from the API rather than trusting the fork's artifact.
+            const run = context.payload.workflow_run;
+            core.setOutput('action', 'none');
+            if (!run.head_repository) {
+              core.info('Head repository no longer exists; nothing to do.');
+              return;
+            }
+            const pulls = await github.paginate(github.rest.pulls.list, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'all',
+              head: `${run.head_repository.owner.login}:${run.head_branch}`,
+              per_page: 100,
+            });
+            const pr = pulls.find(p =>
+              p.head.sha === run.head_sha &&
+              p.head.repo?.full_name === run.head_repository.full_name);
+            if (!pr) {
+              core.info(`No PR with head ${run.head_sha} (stale build or unknown PR); nothing to do.`);
+              return;
+            }
+            let action = 'none';
+            if (pr.state === 'closed') {
+              action = 'cleanup';
+            } else if (run.conclusion === 'success') {
+              action = 'deploy';
+            }
+            core.info(`PR #${pr.number} (${pr.state}), build ${run.conclusion}: ${action}`);
+            core.setOutput('action', action);
+            core.setOutput('number', String(pr.number));
+            core.setOutput('head_sha', pr.head.sha);
+            if (action === 'deploy') {
+              await github.rest.repos.createCommitStatus({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                sha: pr.head.sha,
+                state: 'pending',
+                context: 'PR preview',
+                description: 'Deploying preview',
+                target_url: `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+              });
+            }
 
-      - name: Enable version switcher
-        env:
-          DOCS_VERSION: ${{ steps.version.outputs.version }}
-        run: printf '%s\n%s\n' "$DOCS_URL" "$DOCS_VERSION" > docs/user-guide/switcher_data.txt
-
-      - name: Set up Node.js
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020  # v7.0.0
-        with:
-          node-version: 22.12.0
-          cache: npm
-          cache-dependency-path: docs/website/package-lock.json
-
-      - name: Install dependencies
-        working-directory: docs/website
-        run: npm ci
-
-      - name: Build Sphinx and Docusaurus
-        working-directory: docs/website
-        env:
-          BASE_URL: ${{ steps.version.outputs.base_url }}
-          HF_ORG: ${{ vars.HF_ORG }}
-        run: npm run build
-
-      # Release branches may hardcode a different switcher URL in conf.py.
-      - name: Point version switcher at site
-        working-directory: docs/website/build
-        run: |
-          key='DOCUMENTATION_OPTIONS.theme_switcher_json_url ='
-          grep -rlZF "$key" development-stack \
-            | xargs -0 -r sed -i "s|${key}.*;\$|${key} '${DOCS_URL}/${SWITCHER_PATH}';|"
-
-      - name: Install browsers for website tests
-        working-directory: docs/website
-        run: npx playwright install --with-deps chromium firefox webkit
-
-      - name: Test website
-        env:
-          BASE_URL: ${{ steps.version.outputs.base_url }}
-          REQUIRE_WEBKIT: '1'
-        run: make test-website
-
-      - name: Check PR preview routes
-        if: github.event_name == 'pull_request'
-        working-directory: docs/website
-        env:
-          PREVIEW_BASE: /pr/${{ github.event.number }}/
-        run: |
-          test -s build/index.html
-          test -s build/models/index.html
-          test ! -e 'build/models/:slug'
-          ! grep -Fq '/models/:slug/' build/sitemap.xml
-          test -s build/development-stack/ai-suite-robotics/index.html
-          test -s build/development-stack/_static/styles/pydata-sphinx-theme.css
-          test -s build/search-index.json
-          grep -Fq 'href="../_static/styles/pydata-sphinx-theme.css?digest=' build/development-stack/ai-suite-robotics/index.html
-          grep -Fq 'href="../_static/css/style_home_section_tiles.css"' build/development-stack/ai-suite-robotics/index.html
-          grep -Fq "href=\"${PREVIEW_BASE}models/\"" build/development-stack/ai-suite-robotics/index.html
-          grep -Fq "href=\"${PREVIEW_BASE}development-stack/ai-suite-robotics/\"" build/development-stack/ai-suite-robotics/index.html
-
-      - name: Upload website
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
-        with:
-          name: website
-          path: docs/website/build/
-          if-no-files-found: error
-
-  # PR runs (including forks) have no OIDC or write token. Preview deploy and
-  # cleanup run from main in deploy-pr-preview.yaml via workflow_run.
-  pr-closed:
-    if: github.event_name == 'pull_request' && github.event.action == 'closed'
+  deploy-preview:
+    needs: resolve
+    if: needs.resolve.outputs.action == 'deploy'
     runs-on: ubuntu-latest
-    steps:
-      - name: Hand off preview cleanup
-        env:
-          PR_NUMBER: ${{ github.event.number }}
-        run: |
-          echo "PR #${PR_NUMBER} closed; starting deploy cleanup."
-
-  deploy:
-    needs: build
-    if: >-
-      (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') &&
-      github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    # Serialize read-modify-write of the shared switcher.json across versions.
     concurrency:
-      group: deploy-website-prod
+      group: pr-preview-s3-${{ needs.resolve.outputs.number }}
       cancel-in-progress: false
     permissions:
-      id-token: write
+      actions: read  # download the artifact from the triggering run
+      id-token: write  # OIDC role assumption for S3/CloudFront
       contents: read
+      pull-requests: write  # post the preview link comment
+    env:
+      PR_NUMBER: ${{ needs.resolve.outputs.number }}
+      HEAD_SHA: ${{ needs.resolve.outputs.head_sha }}
     steps:
+      - name: Confirm PR is still open
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0
+        with:
+          script: |
+            // The PR may have closed or moved on since the build finished.
+            const { data: pr } = await github.rest.pulls.get({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: Number(process.env.PR_NUMBER),
+            });
+            if (pr.state !== 'open' || pr.head.sha !== process.env.HEAD_SHA) {
+              core.setFailed(`PR #${pr.number} is ${pr.state} at ${pr.head.sha}; not deploying.`);
+            }
+
       - name: Download website
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c  # v8.0.1
         with:
           name: website
           path: site-build
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd  # v6.3.0
@@ -188,25 +137,277 @@ jobs:
           role-session-name: Github
           aws-region: us-east-1
 
-      - name: Deploy website
-        env:
-          BASE_URL: ${{ needs.build.outputs.base_url }}
+      - name: Deploy PR preview
         run: |
+          [[ "$PR_NUMBER" =~ ^[0-9]+$ ]]
+          aws s3 sync site-build/ "${PROD_BUCKET}/pr/${PR_NUMBER}" --delete
+          aws cloudfront create-invalidation --distribution-id "$CF_DISTRO" --paths "/pr/${PR_NUMBER}/*"
+
+      - name: Comment PR with preview link
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0
+        with:
+          script: |
+            const fs = require('node:fs');
+            const path = require('node:path');
+            const { PR_NUMBER, HEAD_SHA, SITE_URL } = process.env;
+            const issue_number = Number(PR_NUMBER);
+            const baseUrl = `${SITE_URL}/pr/${issue_number}`;
+            const url = `${baseUrl}/index.html`;
+
+            const siteRoot = fs.realpathSync(path.resolve('site-build'));
+            const resolveBuiltPage = (route) => {
+              const relHtml = route ? `${route}index.html` : 'index.html';
+              const candidate = path.resolve(siteRoot, relHtml);
+              if (!candidate.startsWith(siteRoot + path.sep) || !fs.existsSync(candidate)) {
+                return null;
+              }
+              const realCandidate = fs.realpathSync(candidate);
+              if (!realCandidate.startsWith(siteRoot + path.sep) || !fs.statSync(realCandidate).isFile()) {
+                return null;
+              }
+              return relHtml;
+            };
+
+            const mapFileToRoute = (filename) => {
+              if (filename.startsWith('docs/user-guide/')) {
+                const rel = filename.slice('docs/user-guide/'.length);
+                const match = rel.match(/^(.+)\.(?:md|rst_?)$/);
+                if (!match) return null;
+                const docPath = match[1];
+                if (docPath === 'index') return 'development-stack/ai-suite-robotics/';
+                const trimmed = docPath.endsWith('/index')
+                  ? docPath.slice(0, -'/index'.length)
+                  : docPath;
+                return `development-stack/${trimmed}/`;
+              }
+              if (filename.startsWith('docs/website/src/pages/')) {
+                const rel = filename.slice('docs/website/src/pages/'.length);
+                if (rel.startsWith('index.')) return '';
+                const [first] = rel.split('/');
+                if (!first || first.startsWith('_')) return null;
+                if (rel.includes('/')) return `${first}/`;
+                const match = first.match(/^(.+?)\.(?:tsx|jsx|ts|js|mdx?)$/);
+                return match ? `${match[1]}/` : null;
+              }
+              return null;
+            };
+
+            const prFiles = await github.paginate(github.rest.pulls.listFiles, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: issue_number,
+              per_page: 100,
+            });
+
+            const pageMap = new Map();
+            for (const file of prFiles) {
+              if (file.status === 'removed') continue;
+              const route = mapFileToRoute(file.filename);
+              if (route === null) continue;
+              const relHtml = resolveBuiltPage(route);
+              if (!relHtml) continue;
+              const prev = pageMap.get(route);
+              const isAddedPage = file.status === 'added' && (
+                !file.filename.startsWith('docs/website/src/pages/') ||
+                /^docs\/website\/src\/pages\/(?:[^/]+|[^/]+\/index)\.(?:tsx|jsx|ts|js|mdx?)$/.test(file.filename)
+              );
+              const status = isAddedPage ? 'added' : (file.status === 'renamed' ? 'renamed' : 'modified');
+              if (!prev || status === 'added') {
+                pageMap.set(route, { route, relHtml, status });
+              }
+            }
+
+            const pages = [...pageMap.values()].sort((a, b) => a.route.localeCompare(b.route));
+            const encodeUrlPath = (p) =>
+              p.split('/').map(encodeURIComponent).join('/')
+                .replace(/[()]/g, c => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
+            const sanitizeLabel = (s) => s.replace(/[\r\n`[\]]/g, '');
+
+            const MAX_LINKS = 25;
+            const lines = [
+              `Preview deployed for commit \`${HEAD_SHA}\``,
+              '',
+              url,
+            ];
+            if (pages.length > 0) {
+              const items = pages.slice(0, MAX_LINKS).map(({ route, relHtml, status }) => {
+                const label = sanitizeLabel(route || '/');
+                const href = `${baseUrl}/${encodeUrlPath(relHtml)}`;
+                return `- [\`${label}\`](${href}) (${status})`;
+              });
+              if (pages.length > MAX_LINKS) {
+                items.push(`- …and ${pages.length - MAX_LINKS} more changed page(s)`);
+              }
+              lines.push('');
+              if (pages.length > 10) {
+                lines.push(`<details><summary>Changed pages (${pages.length})</summary>`, '', ...items, '', '</details>');
+              } else {
+                lines.push('### Changed pages', '', ...items);
+              }
+            }
+
+            const body = lines.join('\n');
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number,
+              per_page: 100,
+            });
+            const existing = comments.find(c => c.user.type === 'Bot' && c.body.startsWith('Preview deployed for commit'));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number,
+                body,
+              });
+            }
+
+  report:
+    needs: [resolve, deploy-preview]
+    if: always() && needs.resolve.outputs.action == 'deploy'
+    runs-on: ubuntu-latest
+    permissions:
+      statuses: write  # finalize the PR preview status
+    steps:
+      - name: Update PR preview status
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0
+        env:
+          PR_NUMBER: ${{ needs.resolve.outputs.number }}
+          HEAD_SHA: ${{ needs.resolve.outputs.head_sha }}
+          DEPLOY_RESULT: ${{ needs.deploy-preview.result }}
+        with:
+          script: |
+            const { PR_NUMBER, HEAD_SHA, DEPLOY_RESULT, SITE_URL } = process.env;
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const ok = DEPLOY_RESULT === 'success';
+            const description = ok ? 'Preview deployed' : `Preview deploy ${DEPLOY_RESULT}`;
+            await github.rest.repos.createCommitStatus({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              sha: HEAD_SHA,
+              state: ok ? 'success' : 'failure',
+              context: 'PR preview',
+              description,
+              target_url: ok ? `${SITE_URL}/pr/${Number(PR_NUMBER)}/index.html` : runUrl,
+            });
+
+  cleanup:
+    needs: resolve
+    if: needs.resolve.outputs.action == 'cleanup'
+    concurrency:
+      group: pr-preview-s3-${{ needs.resolve.outputs.number }}
+      cancel-in-progress: false
+    permissions:
+      id-token: write  # OIDC role assumption for S3/CloudFront
+      contents: read
+      pull-requests: read  # confirm the PR is closed before deleting
+    uses: ./.github/workflows/cleanup-pr-previews.yaml
+    with:
+      pr-number: ${{ needs.resolve.outputs.number }}
+
+  deploy-site:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch') &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      (github.event.workflow_run.head_branch == 'main' || startsWith(github.event.workflow_run.head_branch, 'release-'))
+    runs-on: ubuntu-latest
+    # Serialize read-modify-write of the shared switcher.json across versions.
+    concurrency:
+      group: deploy-website-prod
+      cancel-in-progress: false
+    permissions:
+      actions: read  # download the artifact from the triggering run
+      id-token: write  # OIDC role assumption for S3/CloudFront
+      contents: read  # verify commit ancestry via GitHub API
+    steps:
+      - name: Validate production run
+        id: target
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0
+        with:
+          script: |
+            const run = context.payload.workflow_run;
+            const branch = run.head_branch || '';
+            core.setOutput('should_deploy', 'false');
+            let version = '';
+            if (branch === 'main') {
+              version = 'dev';
+            } else {
+              const match = branch.match(/^release-([0-9]+\.[0-9]+)(\.[0-9]+)?$/);
+              if (!match) {
+                core.info(`Branch "${branch}" is not main or release-X.Y[.Z]; skipping.`);
+                return;
+              }
+              version = match[1];
+            }
+            const expectedRepo = `${context.repo.owner}/${context.repo.repo}`;
+            if (run.head_repository?.full_name !== expectedRepo) {
+              core.setFailed(`Unexpected head repository: ${run.head_repository?.full_name}`);
+              return;
+            }
+            const { data: comparison } = await github.rest.repos.compareCommitsWithBasehead({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              basehead: `${run.head_sha}...heads/${branch}`,
+            });
+            if (comparison.status !== 'identical' && comparison.status !== 'ahead') {
+              core.info(`Commit ${run.head_sha} is ${comparison.status} relative to ${branch}; skipping.`);
+              return;
+            }
+            core.info(`Deploying version ${version} from ${branch} (${run.head_sha}).`);
+            core.setOutput('should_deploy', 'true');
+            core.setOutput('version', version);
+            core.setOutput('base_url', `/${version}/`);
+
+      - name: Download website
+        if: steps.target.outputs.should_deploy == 'true'
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c  # v8.0.1
+        with:
+          name: website
+          path: site-build
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Configure AWS credentials
+        if: steps.target.outputs.should_deploy == 'true'
+        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd  # v6.3.0
+        with:
+          role-to-assume: ${{ env.PROD_ROLE }}
+          role-session-name: Github
+          aws-region: us-east-1
+
+      - name: Deploy website
+        if: steps.target.outputs.should_deploy == 'true'
+        env:
+          BASE_URL: ${{ steps.target.outputs.base_url }}
+        run: |
+          [[ "$BASE_URL" =~ ^/(dev|[0-9]+\.[0-9]+)/$ ]]
           aws s3 sync site-build/ "${PROD_BUCKET}${BASE_URL}" --delete
           aws cloudfront create-invalidation --distribution-id "$CF_DISTRO" --paths "${BASE_URL}*"
 
       - name: Update version switcher
+        if: steps.target.outputs.should_deploy == 'true'
         env:
-          DOCS_VERSION: ${{ needs.build.outputs.version }}
-          BASE_URL: ${{ needs.build.outputs.base_url }}
+          DOCS_VERSION: ${{ steps.target.outputs.version }}
+          BASE_URL: ${{ steps.target.outputs.base_url }}
         run: |
+          [[ "$DOCS_VERSION" =~ ^(dev|[0-9]+\.[0-9]+)$ ]]
+          [[ "$BASE_URL" == "/${DOCS_VERSION}/" ]]
           if aws s3 ls "${PROD_BUCKET}/${SWITCHER_PATH}" > /dev/null; then
             aws s3 cp "${PROD_BUCKET}/${SWITCHER_PATH}" switcher.json
           else
             echo '[]' > switcher.json
           fi
           # Replace this version's entry; order: dev first, then releases newest first.
-          jq --arg v "$DOCS_VERSION" --arg url "${DOCS_URL}${BASE_URL}development-stack/" '
+          jq --arg v "$DOCS_VERSION" --arg url "${SITE_URL}${BASE_URL}development-stack/" '
             map(select(.version != $v)) + [{name: $v, version: $v, url: $url}]
             | sort_by(if .version == "dev" then [infinite] else .version | split(".") | map(tonumber) end)
             | reverse

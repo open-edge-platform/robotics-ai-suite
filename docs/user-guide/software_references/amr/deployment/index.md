@@ -1,8 +1,7 @@
-```{eval-rst}
-.. meta::
-   :description: Software references for deploying robot teleoperation and autonomous navigation.
-   :keywords: AMR, deployment, teleoperation, wandering
-```
+---
+description: "Software references for deploying robot teleoperation and autonomous navigation."
+keywords: ["AMR","deployment","teleoperation","wandering"]
+---
 
 # Deployable Robot Software Solutions
 
@@ -40,13 +39,3 @@ software.
 Check out [Navigation & SLAM](../../../components/navigation/index.md), [Sensors & Perception](../../../components/sensors/index.md), and the [Software Index](../../../resources/index.md) to
 explore AMR-specific ingredients, including components powered by OpenVINO™ and the
 OpenVINO™ Physical AI framework, to add AI accelerated by Intel to your software stack.
-
-:::{toctree}
-:maxdepth: 1
-:hidden:
-
-teleop_deploy
-wandering_deploy
-
-:::
-
