@@ -311,7 +311,7 @@ jobs:
       id-token: write  # OIDC role assumption for S3/CloudFront
       contents: read
       pull-requests: read  # confirm the PR is closed before deleting
-    uses: $/.github/workflows/cleanup-pr-previews.yaml
+    uses: ./.github/workflows/cleanup-pr-previews.yaml
     with:
       pr-number: ${{ needs.resolve.outputs.number }}
 
@@ -324,6 +324,6 @@ jobs:
     permissions:
       id-token: write  # OIDC role assumption for S3/CloudFront
       contents: read
-    uses: $/.github/workflows/deploy-website.yaml
+    uses: ./.github/workflows/deploy-website.yaml
     with:
       release_branch: ${{ needs.resolve.outputs.release_branch }}

@@ -16,9 +16,15 @@ on:  # yamllint disable-line rule:truthy
     branches: [main]
     paths: *website-paths
   workflow_dispatch: {}
+  workflow_call:
+    inputs:
+      release_branch:
+        description: Merged release branch to publish from main
+        required: true
+        type: string
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || inputs.release_branch || github.ref }}
   cancel-in-progress: true
 
 env:
@@ -43,15 +49,22 @@ jobs:
         id: version
         env:
           REF_NAME: ${{ github.ref_name }}
+          RELEASE_BRANCH: ${{ inputs.release_branch }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_run ]]; then
+            REF_NAME="$RELEASE_BRANCH"
+          fi
           if [[ -n "$PR_NUMBER" ]]; then
             version=dev
             base_url="/pr/${PR_NUMBER}/"
           elif [[ "$REF_NAME" =~ ^release-([0-9]+\.[0-9]+)(\.[0-9]+)?$ ]]; then
             version="${BASH_REMATCH[1]}"
             base_url="/${version}/"
-          elif [[ "$REF_NAME" == "main" ]]; then
+            if [[ "$GITHUB_EVENT_NAME" == workflow_run ]]; then
+              echo "checkout_ref=refs/heads/release-${version}${BASH_REMATCH[2]}" >> "$GITHUB_OUTPUT"
+            fi
+          elif [[ "$REF_NAME" == "main" && "$GITHUB_EVENT_NAME" != workflow_run ]]; then
             version=dev
             base_url="/dev/"
           else
@@ -64,6 +77,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
+          ref: ${{ steps.version.outputs.checkout_ref }}
           fetch-depth: 0
           persist-credentials: false
 
@@ -71,7 +85,8 @@ jobs:
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020  # v7.0.0
         with:
           node-version: 22.12.0
-          cache: npm
+          cache: ${{ github.event_name != 'workflow_run' && 'npm' || '' }}
+          package-manager-cache: false
           cache-dependency-path: docs/website/package-lock.json
 
       - name: Install dependencies
@@ -139,7 +154,8 @@ jobs:
     needs: build
     if: >-
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
-      (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/release-'))
+      (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/release-')) ||
+      (github.event_name == 'workflow_run' && github.ref == 'refs/heads/main' && inputs.release_branch != '')
     runs-on: ubuntu-latest
     # Serialize read-modify-write of the shared switcher.json across versions.
     concurrency:
