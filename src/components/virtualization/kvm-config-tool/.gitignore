@@ -1,0 +1,31 @@
+# Copyright (C) 2026 Intel Corporation
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Node.js
+node_modules/
+_build/
+dist/
+
+# Deb build artifacts
+*.deb
+*.buildinfo
+*.changes
+output/
+kvm-config-tool_*/
+
+# debhelper build files
+debian/.debhelper/
+debian/kvm-config-tool/
+debian/files
+debian/*.substvars
+debian/*.debhelper.log
+debian/debhelper-build-stamp
+
+# npm license report (npm run license:report)
+license-report-production.json
+
+# IDE and OS artifacts
+.DS_Store
+*~
+*.swp

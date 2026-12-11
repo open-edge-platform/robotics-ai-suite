@@ -1,0 +1,23 @@
+#!/bin/bash
+# Copyright (C) 2026 Intel Corporation
+#
+# SPDX-License-Identifier: Apache-2.0
+
+set -e
+
+#DEBHELPER#
+
+APP_DIR="/usr/share/kvm-config-tool"
+
+# Ensure all tuning scripts are executable
+find "$APP_DIR" -name "*.sh" -exec chmod +x {} \;
+
+# The tool is started with sudo, so no passwordless sudoers rule is needed.
+# Remove the rule that earlier builds of this package installed.
+rm -f /etc/sudoers.d/kvm-config-tool
+
+echo "KVM Config Tool installed successfully."
+echo "Launch it with: sudo kvm-config-tool"
+echo ""
+echo "Note: Root privileges are required for system-level operations"
+echo "(kernel parameter changes, cgroup management)."

@@ -1,0 +1,8 @@
+# Copyright (C) 2026 Intel Corporation
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Build outputs and dependencies are not part of the source package.
+tar-ignore = node_modules
+tar-ignore = _build
+tar-ignore = output

@@ -1,0 +1,30 @@
+{
+  "name": "kvm-config-tool",
+  "private": true,
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "license:check": "license-checker --production --onlyAllow 'MIT;ISC;Apache-2.0;BSD-2-Clause;BSD-3-Clause;CC0-1.0;Unlicense;0BSD;Python-2.0;BlueOak-1.0.0'",
+    "license:report": "license-checker --production --json --out license-report-production.json"
+  },
+  "dependencies": {
+    "vue": "^3.5.42",
+    "vue-router": "^4.5.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "license-checker": "^25.0.1",
+    "vite": "^6.4.5"
+  },
+  "overrides": {
+    "brace-expansion": "^1.1.21",
+    "minimatch": "^11.0.4",
+    "nanoid": "^3.3.20",
+    "postcss": "^8.5.32",
+    "source-map-js": "^1.2.2"
+  }
+}

@@ -1,0 +1,24 @@
+#!/bin/bash
+# Copyright (C) 2026 Intel Corporation
+#
+# SPDX-License-Identifier: Apache-2.0
+
+set -e
+
+#DEBHELPER#
+
+# Stop any running instance of the server
+pkill -f "/usr/share/kvm-config-tool/server/index.mjs" 2>/dev/null || true
+sleep 1
+
+# Remove the passwordless sudoers rule installed by earlier builds, if present
+rm -f /etc/sudoers.d/kvm-config-tool
+
+# Remove kvm-tool-managed slice unit files and their set-property drop-ins
+for SLICE in guest.slice robotics.slice; do
+    systemctl disable "$SLICE" 2>/dev/null || true
+    systemctl stop   "$SLICE" 2>/dev/null || true
+    rm -f  "/etc/systemd/system/$SLICE"
+    rm -rf "/etc/systemd/system.control/${SLICE}.d"
+done
+systemctl daemon-reload 2>/dev/null || true

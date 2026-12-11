@@ -1,0 +1,202 @@
+#!/bin/bash
+# Copyright (C) 2026 Intel Corporation
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+# KVM Config Tool launcher
+# Starts the backend server and opens the UI in an embedded WebKit2GTK window.
+# Must be run as root (sudo kvm-config-tool); the UI window is opened as the
+# invoking user.
+#
+
+if [ "$(id -u)" -ne 0 ]; then
+    echo "ERROR: kvm-config-tool must be run as root. Start it with:" >&2
+    echo "" >&2
+    echo "    sudo kvm-config-tool" >&2
+    echo "" >&2
+    exit 1
+fi
+
+APP_DIR="/usr/share/kvm-config-tool"
+PORT=4173
+URL="http://localhost:$PORT"
+
+# ---------------------------------------------------------------------------
+# Find a Node.js binary with version >= 18.
+# ---------------------------------------------------------------------------
+find_node() {
+    local candidates=()
+    local path_node
+    path_node=$(command -v node 2>/dev/null)
+    [ -n "$path_node" ] && candidates+=("$path_node")
+    candidates+=(
+        /usr/local/bin/node
+        /usr/bin/nodejs
+        /usr/bin/node
+    )
+    local check_homes=("$HOME")
+    [ -n "$SUDO_USER" ] && check_homes+=("$(getent passwd "$SUDO_USER" | cut -d: -f6)")
+    for home in "${check_homes[@]}"; do
+        local nvm_dir="$home/.nvm/versions/node"
+        [ -d "$nvm_dir" ] || continue
+        while IFS= read -r f; do
+            candidates+=("$f")
+        done < <(find "$nvm_dir" -name "node" -path "*/bin/node" 2>/dev/null | sort -rV)
+    done
+    for c in "${candidates[@]}"; do
+        [ -x "$c" ] || continue
+        local major
+        major=$("$c" -e 'process.stdout.write(String(parseInt(process.versions.node)))' 2>/dev/null)
+        if [[ "$major" =~ ^[0-9]+$ ]] && (( major >= 18 )); then
+            echo "$c"
+            return 0
+        fi
+    done
+    return 1
+}
+
+NODE=$(find_node)
+if [ -z "$NODE" ]; then
+    echo "ERROR: Node.js 18 or later is required but was not found." >&2
+    _seen=""
+    for c in "$(command -v node 2>/dev/null)" /usr/local/bin/node /usr/bin/nodejs /usr/bin/node; do
+        [ -n "$c" ] && [ -x "$c" ] || continue
+        _real=$(readlink -f "$c")
+        case " $_seen " in *" $_real "*) continue ;; esac
+        _seen="$_seen $_real"
+        echo "  found: $c $("$c" --version 2>/dev/null || echo '(unknown version)') (too old)" >&2
+    done
+    cat >&2 <<'EOF'
+
+The nodejs package in the Ubuntu 22.04 archive is 12.x and cannot be used.
+Install Node.js 22 LTS from NodeSource, then run sudo kvm-config-tool again:
+
+    curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+    sudo apt install -y nodejs
+
+EOF
+    exit 1
+fi
+
+SERVER_JS="$APP_DIR/server/index.mjs"
+
+# ---------------------------------------------------------------------------
+# Stop any existing server instance.
+# Use a specific pattern that won't accidentally match the current shell.
+# ---------------------------------------------------------------------------
+pkill -f "$SERVER_JS" 2>/dev/null || true
+sleep 1
+
+# ---------------------------------------------------------------------------
+# Start the backend server as root (required for system-level operations).
+# It listens on 0.0.0.0:4173 and serves both the UI and the /api endpoints.
+# ---------------------------------------------------------------------------
+cd "$APP_DIR" || exit 1
+"$NODE" "$SERVER_JS" &
+SERVER_PID=$!
+
+# Wait up to 10 s for the server to become ready
+for _ in $(seq 1 20); do
+    curl -sf -o /dev/null "$URL" 2>/dev/null && break
+    sleep 0.5
+done
+
+# ---------------------------------------------------------------------------
+# Open the UI in a browser.
+# ---------------------------------------------------------------------------
+
+# Recover display environment if it was stripped (e.g. by sudo).
+# Scan known desktop processes for DISPLAY/WAYLAND_DISPLAY, then fall back
+# to socket detection.
+# sudo preserves DISPLAY but strips WAYLAND_DISPLAY; recover whichever is missing.
+_RECOVER_USER="${SUDO_USER:-$USER}"
+_RECOVER_UID=$(id -u "$_RECOVER_USER" 2>/dev/null)
+
+if [ -z "$DISPLAY" ] || [ -z "$WAYLAND_DISPLAY" ]; then
+    for _PROC in gnome-shell kwin_wayland plasmashell gnome-terminal xterm bash; do
+        _PID=$(pgrep -u "$_RECOVER_USER" -f "$_PROC" 2>/dev/null | head -1)
+        [ -z "$_PID" ] && continue
+        _ENV=$(cat /proc/"$_PID"/environ 2>/dev/null | tr '\0' '\n')
+        [ -z "$DISPLAY" ]         && { _D=$(echo "$_ENV"  | grep '^DISPLAY='         | cut -d= -f2- | head -1); [ -n "$_D"  ] && export DISPLAY="$_D"; }
+        [ -z "$WAYLAND_DISPLAY" ] && { _W=$(echo "$_ENV"  | grep '^WAYLAND_DISPLAY=' | cut -d= -f2- | head -1); [ -n "$_W"  ] && export WAYLAND_DISPLAY="$_W"; }
+        [ -z "$XAUTHORITY" ]      && { _XA=$(echo "$_ENV" | grep '^XAUTHORITY='      | cut -d= -f2- | head -1); [ -n "$_XA" ] && export XAUTHORITY="$_XA"; }
+        [ -n "$DISPLAY" ] && [ -n "$WAYLAND_DISPLAY" ] && break
+    done
+    # Wayland socket fallback
+    if [ -z "$WAYLAND_DISPLAY" ]; then
+        for sock in "/run/user/$_RECOVER_UID"/wayland-*; do
+            [ -S "$sock" ] || continue
+            WAYLAND_DISPLAY="$(basename "$sock")"
+            export WAYLAND_DISPLAY
+            break
+        done
+    fi
+    # X11 socket fallback
+    if [ -z "$DISPLAY" ]; then
+        for sock in /tmp/.X11-unix/X*; do
+            [ -S "$sock" ] || continue
+            export DISPLAY=":${sock##*/X}"
+            break
+        done
+    fi
+fi
+
+BROWSER_USER="${SUDO_USER:-$USER}"
+BROWSER_UID=$(id -u "$BROWSER_USER" 2>/dev/null || echo "$UID")
+BROWSER_HOME=$(getent passwd "$BROWSER_USER" | cut -d: -f6)
+BROWSER_XAUTH="${XAUTHORITY:-$BROWSER_HOME/.Xauthority}"
+
+run_as_browser_user() {
+    local dbus_sock="/run/user/$BROWSER_UID/bus"
+    local dbus_addr=""
+    [ -S "$dbus_sock" ] && dbus_addr="unix:path=$dbus_sock"
+    if [ "$(id -u)" -eq 0 ] && [ -n "$SUDO_USER" ]; then
+        sudo -u "$BROWSER_USER" \
+            DISPLAY="$DISPLAY" \
+            WAYLAND_DISPLAY="$WAYLAND_DISPLAY" \
+            XAUTHORITY="$BROWSER_XAUTH" \
+            XDG_RUNTIME_DIR="/run/user/$BROWSER_UID" \
+            DBUS_SESSION_BUS_ADDRESS="$dbus_addr" \
+            HOME="$BROWSER_HOME" \
+            "$@" 2>/dev/null &
+    else
+        "$@" 2>/dev/null &
+    fi
+}
+
+UI_VIEWER="$APP_DIR/open_ui.py"
+
+# Check WebKit2GTK availability (try 4.1 first, then 4.0 — Ubuntu 24.04 ships 4.1)
+_webkit_check() {
+    python3 -c "
+import gi
+for v in ('4.1', '4.0'):
+    try:
+        gi.require_version('WebKit2', v)
+        from gi.repository import WebKit2
+        exit(0)
+    except Exception:
+        pass
+exit(1)
+" 2>/dev/null
+}
+
+if [ -n "$DISPLAY" ] || [ -n "$WAYLAND_DISPLAY" ]; then
+    if [ -f "$UI_VIEWER" ] && _webkit_check; then
+        run_as_browser_user python3 "$UI_VIEWER" "$URL"
+    else
+        echo "ERROR: open_ui.py or WebKit2GTK not available." >&2
+        echo "Install with: sudo apt install python3-gi gir1.2-webkit2-4.1" >&2
+    fi
+else
+    echo ""
+    echo "No GUI display detected. The KVM Config Tool server is running at:"
+    echo ""
+    echo "    $URL"
+    echo ""
+    echo "Open the above URL in a browser to access the tool."
+    echo "Press Ctrl+C to stop the server."
+    echo ""
+fi
+
+wait "$SERVER_PID"
