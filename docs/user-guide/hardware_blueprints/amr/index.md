@@ -45,6 +45,7 @@ supports every hardware or middleware combination.
 | --- | --- | --- | --- | --- | --- |
 | Reference platform with Intel® Core™ Ultra Series 3 Processors | Intel® Core™ Ultra Series 3 Processors-based platform with an Intel 358H processor and an integrated robot kit | Canonical Ubuntu 24.04 LTS | Jazzy Jalisco | RealSense camera; additional sensors are application dependent | Consult the platform integration guide. |
 | Clearpath Jackal | Clearpath Jackal onboard computer | Canonical Ubuntu 24.04 LTS | Jazzy Jalisco | RealSense D435i | [Clearpath Robotics Jackal](clearpath-jackal.md) |
+| TurtleBot 4 | TurtleBot 4 (iRobot Create 3 base) with an x86 on-board PC in place of the Raspberry Pi | Canonical Ubuntu 24.04 LTS | Jazzy Jalisco | RPLIDAR A1 | [TurtleBot 4 with an On-Board PC](turtlebot4.md) |
 
 
 ## AMR Development Paths
@@ -75,4 +76,5 @@ Learn how to use the deployment-focused tools and components provided in the too
 :hidden:
 
 clearpath-jackal
+turtlebot4
 ```
