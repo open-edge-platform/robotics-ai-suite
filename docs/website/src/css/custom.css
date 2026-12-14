@@ -186,6 +186,23 @@ div#kapa-widget-container {
   margin-right: 28px !important;
   padding: 8px 20px 8px 0 !important;
   text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.navbar__logo {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  margin-right: 14px;
+  padding-right: 14px;
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.navbar__logo img {
+  height: 22px;
+  width: auto;
+  display: block;
 }
 
 .navbar__title {

@@ -158,6 +158,12 @@ async function createConfig() {
       },
       navbar: {
         title: "Robotics Dev Resources",
+        logo: {
+          alt: "Intel",
+          src: "img/intel-logo.svg",
+          width: 53,
+          height: 22,
+        },
         items: [
           {
             type: "docSidebar",
