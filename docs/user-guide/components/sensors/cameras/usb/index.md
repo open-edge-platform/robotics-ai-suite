@@ -1,3 +1,5 @@
+import FragmentCameraTableUsb1 from "./fragment_camera_table_usb.md";
+
 # USB Camera Guide
 
 USB cameras are ubiquitous in computer vision use cases.
@@ -10,12 +12,4 @@ Some USB cameras require vendor-specific drivers to take full advantage, such as
 
 ## Validated Cameras
 
-```{include} fragment_camera_table_usb.md
-```
-
-
-:::{toctree}
-:hidden:
-
-RealSense <realsense>
-:::
+<FragmentCameraTableUsb1 />

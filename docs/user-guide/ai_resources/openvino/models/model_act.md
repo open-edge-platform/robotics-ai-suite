@@ -2,10 +2,7 @@
 
 Action Chunking with Transformers (ACT) is an **end-to-end imitation learning** model designed for fine manipulation tasks in robotics, learned directly from real demonstrations. ACT aims to overcome the limitations of imitation learning, where policy errors can compound over time and lead to drifting out of the training distribution. By predicting actions in chunks, ACT effectively reduces the horizon, enabling the system to perform complex tasks such as opening a translucent condiment cup and slotting a battery with high success rates (80-90%) using only 10 minutes of demonstration data. ACT model is proposed as an algorithm component of a system, which focus on learning fine-grained bimanual manipulation with low-cost hardware.
 
-```{image} ../../developer_tools/assets/images/act.png
-:align: center
-:width: 85%
-```
+<img src={require("../../developer_tools/assets/images/act.png").default} alt="" style={{ width: "85%", display: "block", margin: "0 auto" }} />
 
 **Model Architecture:**
 
@@ -25,9 +22,9 @@ Action Chunking with Transformers (ACT) is an **end-to-end imitation learning** 
 
 **More Information:**
 
-- Full paper: <https://arxiv.org/pdf/2304.13705>
-- Homepage: <https://tonyzhaozh.github.io/aloha/>
-- Github link: <https://github.com/tonyzhaozh/aloha>
+- Full paper: [https://arxiv.org/pdf/2304.13705](https://arxiv.org/pdf/2304.13705)
+- Homepage: [https://tonyzhaozh.github.io/aloha/](https://tonyzhaozh.github.io/aloha/)
+- Github link: [https://github.com/tonyzhaozh/aloha](https://github.com/tonyzhaozh/aloha)
 
 ## Model Conversion
 
@@ -35,8 +32,9 @@ ACT model is trained by PyTorch, but can get an optimized inference performance 
 
 The following steps will guide you through the process of converting the ACT model to OpenVINO™ IR format.
 
-> [!NOTE]
-> We provide a pretrained checkpoint and also a model conversion script to help you convert model to OpenVINO™ IR format. Get the information at the Imitation Learning sample pipeline page [Install ACT pipeline of OpenVINO™](../../../software_references/humanoid/sample_pipelines/imitation_learning_act.md#install-act-package).
+:::note
+We provide a pretrained checkpoint and also a model conversion script to help you convert model to OpenVINO™ IR format. Get the information at the Imitation Learning sample pipeline page [Install ACT pipeline of OpenVINO™](../../../software_references/humanoid/sample_pipelines/imitation_learning_act.md#install-act-package).
+:::
 
 ### Load the trained checkpoint
 

@@ -15,13 +15,13 @@ and the Clearpath Robotics software packages. This guide shows how to install
 the Autonomous Mobile Robot on top of that pre-installed software and validate
 the robot with a RealSense D435i camera.
 
-> [!WARNING]
-> Intel has only validated this Blueprint with the Jackal's onboard computer
-> swapped for the AAEON UP Nexus WCL Edge board listed below. Running this guide
-> on the Jackal's original stock onboard computer, or any other board, is
-> **use at your own risk** — steps, package versions, and behavior are not
-> validated on unlisted hardware.
-
+:::warning
+Intel has only validated this Blueprint with the Jackal's onboard computer
+swapped for the AAEON UP Nexus WCL Edge board listed below. Running this guide
+on the Jackal's original stock onboard computer, or any other board, is
+**use at your own risk** — steps, package versions, and behavior are not
+validated on unlisted hardware.
+:::
 
 ### Hardware Bill of Materials
 
@@ -96,7 +96,7 @@ steps.
 You need to include the serial number of the RealSense camera to the
 ``robot.yaml`` file.
 
-:::{note}
+:::note
 Do not run ``lsusb -v`` to get the serial number because the serial number displayed might differ from the true serial number.
 :::
 
@@ -243,12 +243,10 @@ You need to define a camera in the ``sensors`` section of your robot.yaml file.
      has been set to ``[0.21, 0.0, 0.19]``. This means that the camera sits above
      the front fender of the Jackal robot as shown in the following figure:
 
-   :::{figure} images/jackal_with_camera2.png
-   :alt: RealSense D435i camera mounted above the Jackal's front fender in rviz2
-   :width: 500px
-
-   Rendered through the rviz2 tool using the TF data published by the Clearpath Robotics services running on the robot.
-   :::
+   <figure>
+   <img src={require("./images/jackal_with_camera2.png").default} alt="RealSense D435i camera mounted above the Jackal's front fender in rviz2" style={{ width: "500px" }} />
+   <figcaption>Rendered through the rviz2 tool using the TF data published by the Clearpath Robotics services running on the robot.</figcaption>
+   </figure>
 
    - The ``device_type`` has been set to ``d435i``.
 
@@ -285,21 +283,16 @@ You need to define a camera in the ``sensors`` section of your robot.yaml file.
    Open the PDF file and verify that the TF2 tree contains the ``camera_0_link``
    and its children, as shown in the following figure:
 
-   :::{figure} images/frames_jackal_2024-02-28.png
-   :alt: TF2 tree showing the camera_0_link frame published by the Jackal robot
-   :width: 600px
-   :::
+   <img src={require("./images/frames_jackal_2024-02-28.png").default} alt="TF2 tree showing the camera_0_link frame published by the Jackal robot" style={{ width: "600px" }} />
 
 3. Complete TF2 tree of the Jackal robot with RealSense camera.
    To increase the figure, right-click on the image and open the image
    in a new browser tab.
 
-   :::{figure} images/frames_jackal_camera_2024-02-28.png
-   :alt: Detailed view of the camera_0_link frame in the Jackal robot's TF2 tree
-   :width: 600px
-
-   Complete TF2 tree of the Jackal robot, with a detailed view on the camera_0_link.
-   :::
+   <figure>
+   <img src={require("./images/frames_jackal_camera_2024-02-28.png").default} alt="Detailed view of the camera_0_link frame in the Jackal robot's TF2 tree" style={{ width: "600px" }} />
+   <figcaption>Complete TF2 tree of the Jackal robot, with a detailed view on the camera_0_link.</figcaption>
+   </figure>
 
 #### Verify the ROS 2 Topics
 
@@ -311,7 +304,7 @@ You need to define a camera in the ``sensors`` section of your robot.yaml file.
 
 2. Verify that the required ROS 2 topics are published:
 
-   :::{note}
+   :::note
    The names of the camera-related topics depend on the version of the
    ``ros-jazzy-realsense2-camera`` package on your system. The following list was
    created on a system with package version 4.55.

@@ -19,7 +19,7 @@ and orientation-aware grasp selection, ROS 2 task orchestration, and a
 motion-controller interface. This separation lets you reuse the perception and
 task layers while integrating a controller appropriate to the target robot.
 
-```{mermaid}
+```mermaid
 flowchart LR
 	camera[Camera]
 	detection[Object Detection]
@@ -38,7 +38,6 @@ perception-to-motion integration in fixed, structured workspaces.
 Configure the robot network connection, camera-to-world transform, controller,
 gripper, and collision environment for the target workspace. 
 
-
 ## Validated Configurations
 
 The Stationary Arm Blueprint supports the configurations below. The reference
@@ -48,25 +47,23 @@ vision-guided pick-and-place workflow with the identified hardware and
 software. A configuration is not a guarantee of broad compatibility, but is
 intended as a reference baseline.
 
+<Grid columns="2">
 
-::::{grid} 2
-
-:::{grid-item-card} **Stationary Arm Reference Platform**
+<GridCard title="Stationary Arm Reference Platform">
 
 Intel® Core™ Ultra Series 3 Processors with components selected for the target arm, end
 effector, and workspace, running the Stationary Robotics Toolkit.
-:::
 
-:::{grid-item-card} **UR5e Vision and Controls Deployment**
-:link: ur5e-robotiq-realsense
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="UR5e Vision and Controls Deployment" to="/development-stack/hardware_blueprints/stationary_arm/ur5e-robotiq-realsense/">
 
 Intel® Core™ Ultra Series 3 Processors with a Universal Robots UR5e, Robotiq 2F-85 gripper,
 Intel RealSense camera, and the Stationary Robotics Toolkit.
-:::
-::::
 
+</GridCard>
+
+</Grid>
 
 ### Selecting a Configuration
 
@@ -97,30 +94,18 @@ pick-and-place workflow before enabling physical robot motion. Then use the
 Vision and Controls Deployment Demo to deploy object detection, pose and grasp selection,
 ROS 2 task orchestration, and MoveIt 2 Servo arm control on the target robot.
 
+<Grid columns="2">
 
-::::{grid} 2
-
-:::{grid-item-card} **Vision and Controls Simulation Demo**
-:link: ../../software_references/stationary_arm/simulation/rvc_sim
-:link-type: doc
-:link-alt: clickable cards
+<GridCard title="Vision and Controls Simulation Demo" to="/development-stack/software_references/stationary_arm/simulation/rvc_sim/">
 
 Validate the vision-guided pick-and-place workflow in simulation. This demo is in development.
-:::
 
-:::{grid-item-card} **Vision and Controls Deployment Demo**
-:link: ../../software_references/stationary_arm/deployment/rvc_deploy
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="Vision and Controls Deployment Demo" to="/development-stack/software_references/stationary_arm/deployment/rvc_deploy/">
 
 Explore the vision-guided pick-and-place workflow and its ROS 2 components.
-:::
-::::
 
+</GridCard>
 
-```{toctree}
-:maxdepth: 1
-:hidden:
-
-ur5e-robotiq-realsense
-```
+</Grid>

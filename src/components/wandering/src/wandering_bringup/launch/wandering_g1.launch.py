@@ -46,6 +46,7 @@ def include_g1_sensor_frames(context):
         robot_share = get_package_share_directory("humanoid_follow_me_robot")
     except PackageNotFoundError:
         return []
+    use_dlio = LaunchConfiguration("use_dlio_odom").perform(context).lower() == "true"
     return [
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
@@ -55,7 +56,7 @@ def include_g1_sensor_frames(context):
                 "assume_raw_axis_flip": "true",
                 "raw_lidar_pitch_deg": LaunchConfiguration("raw_lidar_pitch_deg"),
                 "include_base_link": "true",
-                "publish_odom_tf": "true",
+                "publish_odom_tf": "false" if use_dlio else "true",
                 "odometry_topic": LaunchConfiguration("odometry_topic"),
                 "odom_frame": "odom",
                 "odom_child_frame": LaunchConfiguration("robot_base_frame"),
@@ -197,6 +198,32 @@ def generate_launch_description():  # pylint: disable=too-many-locals
     default_params = os.path.join(bringup_dir, "params", "g1_nav_adbscan.param.yaml")
     default_fusion = os.path.join(bringup_dir, "params", "pointcloud_fusion_g1.yaml")
     default_adbscan = os.path.join(bringup_dir, "params", "adbscan_g1.yaml")
+    default_dlio_params = os.path.join(bringup_dir, "params", "dlio_g1.yaml")
+
+    use_dlio_odom = LaunchConfiguration("use_dlio_odom")
+    dlio_params_file = LaunchConfiguration("dlio_params_file")
+    dlio_backend = LaunchConfiguration("dlio_backend")
+    dlio_imu_topic = LaunchConfiguration("dlio_imu_topic")
+
+    # 0) Optional Intel oneAPI DLIO LiDAR-Inertial Odometry (replaces base odom -> pelvis TF).
+    dlio_odom = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            os.path.join(bringup_dir, "launch", "dep_dlio_odom.launch.py")
+        ),
+        condition=IfCondition(use_dlio_odom),
+        launch_arguments={
+            "use_sim_time": use_sim_time,
+            "dlio_params_file": dlio_params_file,
+            "dlio_backend": dlio_backend,
+            "points_topic": pointcloud_topic,
+            "imu_topic": dlio_imu_topic,
+            "odom_topic": "/dlio/odom",
+            "odom_frame": "odom",
+            "base_frame": robot_base_frame,
+            "publish_tf": "true",
+            "node_output": "log",
+        }.items(),
+    )
 
     use_rtabmap = IfCondition(PythonExpression(["'", slam_backend, "' == 'rtabmap'"]))
     is_slam_toolbox = PythonExpression(["'", slam_backend, "' == 'slam_toolbox'"])
@@ -368,6 +395,16 @@ def generate_launch_description():  # pylint: disable=too-many-locals
                 description="Enable RGB-D visual loop closure sync in RTAB-Map",
             ),
             DeclareLaunchArgument("enable_adbscan", default_value="true"),
+            DeclareLaunchArgument(
+                "use_dlio_odom",
+                default_value="false",
+                description=(
+                    "Use Intel oneAPI DLIO (dlio_ros2) for 3D LiDAR-Inertial odom -> pelvis TF"
+                ),
+            ),
+            DeclareLaunchArgument("dlio_params_file", default_value=default_dlio_params),
+            DeclareLaunchArgument("dlio_backend", default_value="auto"),
+            DeclareLaunchArgument("dlio_imu_topic", default_value="/utlidar/imu_livox_mid360"),
             DeclareLaunchArgument("start_sensor_frames", default_value="true"),
             DeclareLaunchArgument("start_compute_gate", default_value="true"),
             DeclareLaunchArgument("start_dashboard", default_value="true"),
@@ -413,6 +450,7 @@ def generate_launch_description():  # pylint: disable=too-many-locals
             DeclareLaunchArgument("video_interface", default_value=""),
             OpaqueFunction(function=include_g1_sensor_frames),
             OpaqueFunction(function=launch_remote_g1_receiver),
+            dlio_odom,
             rtabmap_slam,
             g1_nav2,
             perception,

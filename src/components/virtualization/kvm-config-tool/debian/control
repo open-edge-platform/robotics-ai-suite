@@ -1,0 +1,27 @@
+Source: kvm-config-tool
+Section: admin
+Priority: optional
+Maintainer: ECI Maintainer <eci-maintainer@intel.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.0
+Rules-Requires-Root: no
+Homepage: https://github.com/open-edge-platform/robotics-ai-suite
+
+Package: kvm-config-tool
+Architecture: amd64
+Depends: ${misc:Depends}, xdg-utils, sudo, python3-gi, gir1.2-webkit2-4.1 | gir1.2-webkit2-4.0
+Recommends: nodejs (>= 18), chromium-browser | google-chrome-stable | chromium | firefox
+Description: KVM Real-time Configuration Tool
+ A web-based graphical tool for configuring KVM virtualization with
+ real-time constraints. Designed for robotics and latency-sensitive
+ workloads running on Intel platforms.
+ .
+ Features:
+  - CPU topology partitioning (guest/robotics/realtime)
+  - Automatic kernel boot parameter generation and GRUB integration
+  - cgroup v2 task group management and process migration
+  - Real-time system tuning (HWP, CAT, C-state, GPU frequency)
+  - Virtual machine vCPU pinning and resource allocation
+  - Hardware introspection and prerequisite validation
+ .
+ The tool must be started as root with "sudo kvm-config-tool".

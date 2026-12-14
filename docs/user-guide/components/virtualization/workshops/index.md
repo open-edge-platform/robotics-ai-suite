@@ -1,8 +1,6 @@
-<!--
-Copyright (C) 2026 Intel Corporation
+{/* Copyright (C) 2026 Intel Corporation
 
-SPDX-License-Identifier: Apache-2.0
--->
+SPDX-License-Identifier: Apache-2.0 */}
 
 # Canonical Workshop Environments
 
@@ -37,65 +35,38 @@ Every ROS 2 workshop has a Jazzy definition, `<name>`, and a Humble definition, 
 
 All workshops were tested on an Intel® Core™ Ultra X7 358H processor with Intel® Arc™ B390 graphics and robotics-installer v2026.3.12. The results in these tutorials are examples from that system.
 
-:::{note}
+:::note
 Individual results may vary.
 :::
 
 ## Where to start
 
-::::{grid} 2
+<Grid columns="2">
 
-:::{grid-item-card} **Getting Started**
-:link: getting-started
-:link-type: doc
-:link-alt: clickable cards
+<GridCard title="Getting Started" to="/development-stack/components/virtualization/workshops/getting-started/">
 
 Install LXD and Workshop, check the GPU and NPU in a container, and launch your first suite workshop.
-:::
 
-:::{grid-item-card} **How Workshops Work**
-:link: how-it-works
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="How Workshops Work" to="/development-stack/components/virtualization/workshops/how-it-works/">
 
 SDKs, device interfaces, Jazzy and Humble pairs, and how to add a workshop for another component.
-:::
 
-:::{grid-item-card} **ROS Distributions and Interoperability**
-:link: ros-distros
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="ROS Distributions and Interoperability" to="/development-stack/components/virtualization/workshops/ros-distros/">
 
 Humble workshops, mixing Humble and Jazzy on one ROS domain, and reaching workshops from the host.
-:::
 
-:::{grid-item-card} **Troubleshooting**
-:link: troubleshooting
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="Troubleshooting" to="/development-stack/components/virtualization/workshops/troubleshooting/">
 
 Fixes for device, display, proxy, storage and ROS problems in workshops.
-:::
-::::
+
+</GridCard>
+
+</Grid>
 
 The workshop definitions are in the repository next to each component's source, in `src/components/<component>/workshop/`. The shared parts, and the workshops without a component of their own, are in [`src/workshops/`](https://github.com/open-edge-platform/robotics-ai-suite/tree/main/src/workshops).
-
-:::{toctree}
-:hidden:
-
-Getting Started <getting-started>
-How Workshops Work <how-it-works>
-Object Detection <object-detection>
-Wandering <wandering>
-ITS Path Planner <its-planner>
-FastMapping <fast-mapping>
-Groundfloor Segmentation <groundfloor>
-ADBSCAN <adbscan>
-Collaborative SLAM <collaborative-slam>
-RealSense Camera <realsense>
-Multi-camera AI Demo <multicam>
-Robotics System Profiler <benchmark-framework>
-ROS 1 Bridge <ros1-bridge>
-ROS Distributions and Interoperability <ros-distros>
-Troubleshooting <troubleshooting>
-:::

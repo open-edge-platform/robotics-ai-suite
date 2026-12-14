@@ -1,5 +1,4 @@
-(up-wcl-edge-devkit)=
-# AAEON UP WCL Edge Development Kit
+# AAEON UP WCL Edge Development Kit {#up-wcl-edge-devkit}
 
 ## Product Link
 
@@ -15,13 +14,15 @@ The kit is powered by an **Intel® Core™ 7 processor 350**, **Intel® Core™ 
 actively-cooled unit with onboard LPDDR5 memory and UFS storage in a compact
 95 × 70 × 42.3 mm footprint.
 
-> [!NOTE]
-> This kit does not include GMSL or MIPI CSI camera connectivity. Connect
-> cameras over USB — see the [USB Cameras](../../../components/sensors/cameras/usb/index.md)
-> guide.
+:::note
+This kit does not include GMSL or MIPI CSI camera connectivity. Connect
+cameras over USB — see the [USB Cameras](../../../components/sensors/cameras/usb/index.md)
+guide.
+:::
 
-> [!NOTE]
-> This development kit is intended for research and development purposes only.
+:::note
+This development kit is intended for research and development purposes only.
+:::
 
 ## What you'll need
 
@@ -44,9 +45,10 @@ Set the kit on an anti-static surface and confirm the box contains the unit and 
 DC power adapter. Refer to the packing list included with your unit for the complete
 contents.
 
-> [!WARNING]
-> The kit can be damaged if it is not placed on an anti-static surface. If any
-> item is missing or the kit is damaged, contact Intel before proceeding.
+:::warning
+The kit can be damaged if it is not placed on an anti-static surface. If any
+item is missing or the kit is damaged, contact Intel before proceeding.
+:::
 
 ### Step 2: Connect peripherals
 
@@ -77,10 +79,3 @@ The system reboots and is ready for you to install an operating system.
   systems validated for this kit before installing your OS.
 
 For product details, see the [manufacturer website](https://www.aaeon.com/en/product/detail/up-systems-up-wcl-edge).
-
-:::{toctree}
-:caption: Components
-:hidden:
-
-Supported Operating Systems <supported-operating-systems>
-:::

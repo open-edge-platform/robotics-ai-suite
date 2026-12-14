@@ -58,6 +58,13 @@
   box-shadow: var(--ifm-global-shadow-md);
 }
 
+@media (min-width: 768px) {
+  .menu {
+    left: auto;
+    right: 0;
+  }
+}
+
 .item {
   display: flex;
   align-items: center;

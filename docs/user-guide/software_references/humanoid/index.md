@@ -2,26 +2,21 @@
 
 The Humanoid Toolkit sample pipelines demonstrate end-to-end AI workflows optimized for Intel platforms. Review the [validated hardware configuration](../../hardware_blueprints/humanoid/index.md#validated-configuration) before running a pipeline.
 
+<Grid columns="3">
 
-::::{grid} 3
-
-:::{grid-item-card} **Sample Pipelines**
-:link: sample_pipelines
-:link-type: doc
-:link-alt: clickable cards
+<GridCard title="Sample Pipelines" to="/development-stack/software_references/humanoid/sample_pipelines/">
 
 End-to-end reference pipelines demonstrating imitation learning, vision-based manipulation, SLAM, and LLM-guided task execution.
-:::
 
-:::{grid-item-card} **Package Reference**
-:link: packages_list
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="Package Reference" to="/development-stack/software_references/humanoid/packages_list/">
 
 Find supported Humanoid runtime, middleware, sensor, and pipeline packages.
-:::
-::::
 
+</GridCard>
+
+</Grid>
 
 ## Sample Pipelines Overview
 
@@ -41,12 +36,3 @@ Find supported Humanoid runtime, middleware, sensor, and pipeline packages.
 | **[Point-LIO Demo](sample_pipelines/point_lio_demo.md)** | LiDAR, SLAM | Robust LiDAR-inertial odometry via point-by-point integration. |
 | **[GR00T Whole-Body Control](sample_pipelines/gr00t_wbc.md)** | Control, Manipulation | Whole-body control pipeline for humanoid robotics. |
 | **[GR00T N1D7 OpenVINO](../../ai_resources/openvino/models/model_gr00t_n1d7.md)** | AI Inference | OpenVINO-accelerated GR00T foundation model deployment. |
-
-
-:::{toctree}
-:maxdepth: 2
-:hidden:
-Humanoid Packages <packages_list>
-Software Tutorials <sample_pipelines>
-:::
-

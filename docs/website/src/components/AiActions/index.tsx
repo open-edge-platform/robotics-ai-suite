@@ -22,7 +22,9 @@ function buildPrompt(url: string): string {
 function useMarkdownUrl(): string {
   const { metadata } = useDoc();
   const { siteConfig } = useDocusaurusContext();
-  const relativePath = metadata.source.replace(/^@site\//, "");
+  // Strip `@site/` and any leading `../` segments (docs live in ../user-guide/)
+  // to match the output path emitted by plugins/llms-text/copy-over-markdown-files.js.
+  const relativePath = metadata.source.replace(/^@site\/(?:\.\.\/)*/, "");
   // baseUrl always ends with "/"; strip any trailing slash from url to avoid "//".
   return siteConfig.url.replace(/\/$/, "") + siteConfig.baseUrl + relativePath;
 }

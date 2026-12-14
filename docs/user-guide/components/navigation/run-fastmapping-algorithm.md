@@ -1,8 +1,6 @@
-<!--
-Copyright (C) 2026 Intel Corporation
+{/* Copyright (C) 2026 Intel Corporation
 
-SPDX-License-Identifier: Apache-2.0
--->
+SPDX-License-Identifier: Apache-2.0 */}
 
 # FastMapping Algorithm
 
@@ -16,7 +14,7 @@ The component serves as a drop-in 3D spatial perception and 2D obstacle avoidanc
 
 FastMapping ingests synchronized depth images and camera intrinsics from one to four cameras, tracks camera poses across the TF2 coordinate tree, and integrates depth observations into an internal volumetric map. The node simultaneously exposes 3D visual markers for RViz2 and publishes a 2D planar occupancy grid sliced between configurable vertical bounds for immediate consumption by navigation stacks such as Nav2.
 
-```{mermaid}
+```mermaid
 flowchart TD
     subgraph Inputs [Sensor and Transform Inputs]
         RGBD[RGB-D Cameras / Depth Topics<br/><code>depth_topic_1..4</code>]
@@ -80,28 +78,26 @@ Complete target platform configuration following the [Platform Foundation Gettin
 
 Install the pre-built Debian packages from the Robotics AI Suite repository:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 sudo apt update
 sudo apt install -y ros-jazzy-fast-mapping
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 sudo apt update
 sudo apt install -y ros-humble-fast-mapping
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
-:::{note}
+:::note
 The `ros-${ROS_DISTRO}-fast-mapping` package includes a sample ROS 2 bag file for testing and validation. After installation, the bag is located at `/opt/ros/${ROS_DISTRO}/share/bagfiles/spinning/`.
 :::
 
@@ -109,24 +105,22 @@ The `ros-${ROS_DISTRO}-fast-mapping` package includes a sample ROS 2 bag file fo
 
 Source the target ROS 2 environment in every terminal:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 source /opt/ros/jazzy/setup.bash
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 source /opt/ros/humble/setup.bash
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ---
 
@@ -142,7 +136,7 @@ source /opt/ros/humble/setup.bash
 | `depth_topic_3` | `sensor_msgs/msg/Image` | `16UC1` or `32FC1` | Third depth stream (active when `depth_cameras >= 3`). Default: `camera_right/aligned_depth_to_color/image_raw`. |
 | `depth_topic_4` | `sensor_msgs/msg/Image` | `16UC1` or `32FC1` | Fourth depth stream (active when `depth_cameras >= 4`). Default: `camera_rear/aligned_depth_to_color/image_raw`. |
 
-:::{important}
+:::info[Important]
 In multi-camera configurations, all depth cameras must share identical optical resolution and intrinsic models when subscribing to a shared `depth_info_topic`.
 :::
 
@@ -154,7 +148,7 @@ In multi-camera configurations, all depth cameras must share identical optical r
 | `world/fused_map` | `visualization_msgs/msg/MarkerArray` | **Transient Local** (Reliable, KeepLast(1)) | 3D visual cube markers representing occupied voxels in the world. |
 | `world/occupancy` | `visualization_msgs/msg/MarkerArray` | **Transient Local** (Reliable, KeepLast(1)) | 3D visual markers for both occupied and observed free voxels in the world. |
 
-:::{note}
+:::note
 FastMapping publishers use **Transient Local durability** with **Reliable reliability**. Subscribers (including Nav2 costmap layers and custom listener nodes) must configure their QoS profile to `transient_local` durability to ensure historical map messages are received when connecting after node initialization.
 :::
 
@@ -280,24 +274,22 @@ FastMapping includes a reference launch pipeline combining an IntelÂ® RealSenseâ
 
 1. Install RTAB-Map ROS dependencies:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    sudo apt install -y ros-jazzy-rtabmap-ros
    ```
 
-   :::
-   :::{tab-item} **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    sudo apt install -y ros-humble-rtabmap-ros
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
 2. Launch the integrated pipeline:
 

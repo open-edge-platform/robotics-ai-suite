@@ -1,8 +1,6 @@
-<!--
-Copyright (C) 2026 Intel Corporation
+{/* Copyright (C) 2026 Intel Corporation
 
-SPDX-License-Identifier: Apache-2.0
--->
+SPDX-License-Identifier: Apache-2.0 */}
 
 # ROS 1 Bridge Workshop
 
@@ -76,7 +74,7 @@ scripts/ros1-bridge-check.sh [device] [width] [height] [hz] [seconds] [rmw]
 
 ## Example results
 
-:::{note}
+:::note
 Individual results may vary.
 :::
 

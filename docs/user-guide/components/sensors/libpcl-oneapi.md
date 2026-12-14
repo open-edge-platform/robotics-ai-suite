@@ -1,12 +1,10 @@
-<!--
-Copyright (C) 2026 Intel Corporation
+{/* Copyright (C) 2026 Intel Corporation
 
-SPDX-License-Identifier: Apache-2.0
--->
+SPDX-License-Identifier: Apache-2.0 */}
 
 # Point Cloud Library (PCL) oneAPI Component
 
-{bdg-primary}`PCL 1.15` {bdg-info}`oneAPI 2026.1+` {bdg-secondary}`SYCL 2020` {bdg-success}`Level Zero`
+<Badge variant="primary">PCL 1.15</Badge> <Badge variant="info">oneAPI 2026.1+</Badge> <Badge variant="secondary">SYCL 2020</Badge> <Badge variant="success">Level Zero</Badge>
 
 The **Point Cloud Library (PCL) oneAPI Optimized Component** (`libpcl-oneapi`) delivers native Intel® oneAPI and SYCL™ 2020 acceleration for 3D point cloud and LiDAR processing pipelines in Intel® Robotics AI Suite for autonomous mobile robots (AMRs), automated guided vehicles (AGVs), and industrial vision systems.
 
@@ -61,30 +59,40 @@ flowchart TD
 
 ### Core Design Principles
 
-::::{grid} 1 2 2 2
-:gutter: 3
+<Grid columns="1 2 2 2">
 
-:::{grid-item-card} **Native SYCL 2020 & oneDPL**
+<GridCard title="Native SYCL 2020 & oneDPL">
+
 Built cleanly on modern SYCL 2020 standards and oneDPL parallel algorithms. All kernels use standardized `sycl::queue`, `sycl::nd_item`, `sycl::sub_group`, and `oneapi::dpl` execution policies for portable, high-performance hardware execution across Intel GPUs and CPUs.
-:::
 
-:::{grid-item-card} **Dual-Mode Deployment Flexibility**
+</GridCard>
+
+<GridCard title="Dual-Mode Deployment Flexibility">
+
 - **Standalone Extension Mode (`PCL_ONEAPI_EXTENSION_ONLY=ON`)**: Installs exclusively the accelerated extension libraries and headers against an existing distribution or ROS PCL installation (`libpcl-dev`).
 - **Full Integrated PCL Build (`BUILD_ONEAPI=ON`)**: Provides a complete, unified PCL 1.15 distribution compiled end-to-end with Intel oneAPI compilers.
-:::
 
-:::{grid-item-card} **External Queue Injection & Context Management**
+</GridCard>
+
+<GridCard title="External Queue Injection & Context Management">
+
 All accelerated modules expose `.setQueue(sycl::queue&)` methods accepting caller-owned `sycl::queue` instances (or automatically fall back to `pcl::oneapi::getDefaultQueue()`). Enables targeting specific GPU sub-devices, in-order queues, and overlapping asynchronous compute with sensor acquisition.
-:::
 
-:::{grid-item-card} **Zero-Copy Unified Shared Memory (USM)**
+</GridCard>
+
+<GridCard title="Zero-Copy Unified Shared Memory (USM)">
+
 Supports persistent USM buffer reuse across frames. Continuous perception loops avoid host-to-device allocation thrashing by reusing pre-allocated device memory for repeated point cloud traversals.
-:::
 
-:::{grid-item-card} **Tight Integration with `libflann-oneapi`**
+</GridCard>
+
+<GridCard title="Tight Integration with `libflann-oneapi`">
+
 High-dimensional and 3D spatial queries in `pcl_oneapi_kdtree` and `pcl_oneapi_search` delegate to `libflann-oneapi` (v1.9.2-oneAPI), delivering GPU-resident nearest neighbor searches.
-:::
-::::
+
+</GridCard>
+
+</Grid>
 
 ---
 
@@ -137,9 +145,8 @@ sudo apt-get update
 #### Development Environment
 For building downstream robotics perception pipelines with oneAPI acceleration, install the compiler toolchain, peer FLANN acceleration library, and the `libpcl-oneapi-dev` development package (which automatically pulls `libpcl-dev` along with all required base and accelerated headers):
 
-:::::{tab-set}
-::::{tab-item} **Ubuntu 24.04 (Jazzy)**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Ubuntu 24.04 (Jazzy)">
 
 ```bash
 sudo apt-get install -y \
@@ -150,9 +157,8 @@ sudo apt-get install -y \
   libpcl-oneapi-dev
 ```
 
-::::
-::::{tab-item} **Ubuntu 22.04 (Humble)**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Ubuntu 22.04 (Humble)">
 
 ```bash
 sudo apt-get install -y \
@@ -163,22 +169,24 @@ sudo apt-get install -y \
   libpcl-oneapi-dev
 ```
 
-::::
-:::::
+</TabItem>
+</Tabs>
 
 #### Production / Robot Deployment
 In deployment environments (such as onboard autonomous mobile robots or production container images) where code is executed without recompilation, install only the runtime libraries to minimize image footprint:
 
-:::::{tab-set}
-::::{tab-item} **Complete oneAPI Runtime**
+<Tabs>
+<TabItem value="complete-oneapi-runtime" label="Complete oneAPI Runtime">
+
 Install the full PCL acceleration runtime suite (including GPU drivers and runtime dependencies):
 
 ```bash
 sudo apt-get install -y libpcl-oneapi
 ```
 
-::::
-::::{tab-item} **Modular Runtime (Minimal Footprint)**
+</TabItem>
+<TabItem value="modular-runtime-minimal-footprint" label="Modular Runtime (Minimal Footprint)">
+
 Install only the specific accelerated subsystems required by your application (for example, filtering and segmentation):
 
 ```bash
@@ -187,8 +195,8 @@ sudo apt-get install -y \
   libpcl-oneapi-segmentation1.15
 ```
 
-::::
-:::::
+</TabItem>
+</Tabs>
 
 ---
 
@@ -240,12 +248,12 @@ target_link_libraries(robotics_perception_node PRIVATE
 
 ### Step 2: Building the Downstream Application
 
-:::{important}
+:::info[Important]
 Because SYCL acceleration utilizes device compilation models, applications must be compiled using Intel's oneAPI C++ Compiler (`icpx`).
 :::
 
-:::::{tab-set}
-::::{tab-item} **Standalone CMake Project**
+<Tabs>
+<TabItem value="standalone-cmake-project" label="Standalone CMake Project">
 
 ```bash
 # 1. Initialize oneAPI environment
@@ -260,8 +268,8 @@ cmake -S . -B build -G Ninja \
 cmake --build build --parallel
 ```
 
-::::
-::::{tab-item} **ROS 2 / Colcon Workspace**
+</TabItem>
+<TabItem value="ros-2-colcon-workspace" label="ROS 2 / Colcon Workspace">
 
 ```bash
 # 1. Initialize oneAPI and ROS environments
@@ -276,14 +284,14 @@ colcon build \
     -DCMAKE_BUILD_TYPE=RelWithDebInfo
 ```
 
-::::
-:::::
+</TabItem>
+</Tabs>
 
 ### Step 3: C++ Code Examples
 
 #### Device Queue Management: Automatic vs. Caller-Owned Queue
 
-:::{tip}
+:::tip
 `libpcl-oneapi` supports two execution models:
 
 1. **Automatic Device Management (Zero Boilerplate)**:
@@ -294,8 +302,8 @@ colcon build \
 
 #### Example 1: Accelerated Real-Time PassThrough & VoxelGrid Downsampling
 
-:::::{tab-set}
-::::{tab-item} **Approach A: Automatic Default Queue (Zero Boilerplate)**
+<Tabs>
+<TabItem value="approach-a-automatic-default-queue-zero-boilerplate" label="Approach A: Automatic Default Queue (Zero Boilerplate)">
 
 ```cpp
 #include <iostream>
@@ -329,8 +337,8 @@ int main()
 }
 ```
 
-::::
-::::{tab-item} **Approach B: Caller-Owned In-Order Queue Injection**
+</TabItem>
+<TabItem value="approach-b-caller-owned-in-order-queue-injection" label="Approach B: Caller-Owned In-Order Queue Injection">
 
 ```cpp
 #include <iostream>
@@ -384,8 +392,8 @@ int main()
 }
 ```
 
-::::
-:::::
+</TabItem>
+</Tabs>
 
 #### Example 2: GPU Accelerated Surface Normal Estimation
 
@@ -471,18 +479,24 @@ Expected output:
 
 ## 6. Performance Best Practices
 
-::::{grid} 1 1 3 3
-:gutter: 3
+<Grid columns="1 1 3 3">
 
-:::{grid-item-card} **Queue Warm-Up & In-Order Execution**
+<GridCard title="Queue Warm-Up & In-Order Execution">
+
 Always initialize persistent `sycl::queue` instances at system startup with `sycl::property::queue::in_order{}`. Recreating queues per-frame introduces JIT context compilation and driver handshake latencies.
-:::
 
-:::{grid-item-card} **Batching Small Clouds**
+</GridCard>
+
+<GridCard title="Batching Small Clouds">
+
 GPU offload is most efficient when clouds contain at least $15{,}000$ points. For sub-millimeter dense clusters or very small crops ($< 2{,}000$ points), standard CPU kernels or OpenMP dispatch should be benchmarked against GPU dispatch using the built-in PCL oneAPI `benchmarks/` comparative harness.
-:::
 
-:::{grid-item-card} **Shared Memory on Integrated GPUs**
+</GridCard>
+
+<GridCard title="Shared Memory on Integrated GPUs">
+
 On Intel Core Ultra and Xe processors, host CPU and integrated GPU share physical memory. Utilizing USM host/device shared allocations completely eliminates PCIe DMA transfer penalties.
-:::
-::::
+
+</GridCard>
+
+</Grid>

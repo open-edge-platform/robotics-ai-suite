@@ -1,8 +1,6 @@
-<!--
-Copyright (C) 2026 Intel Corporation
+{/* Copyright (C) 2026 Intel Corporation
 
-SPDX-License-Identifier: Apache-2.0
--->
+SPDX-License-Identifier: Apache-2.0 */}
 
 # Fast Library for Approximate Nearest Neighbors (FLANN) oneAPI Component
 
@@ -16,7 +14,8 @@ It provides hardware acceleration across Intel® Core™ Ultra integrated GPUs, 
 
 `libflann_oneapi` is engineered as a standalone acceleration add-on that coexists cleanly with standard upstream CPU FLANN distributions and downstream robotics ecosystems such as the Point Cloud Library (PCL) and ROS 2.
 
-::::{container} flann-diagram
+<div className="flann-diagram">
+
 ```mermaid
 flowchart TD
     subgraph AppLayer [Consuming Robotics AI Suite Application]
@@ -55,7 +54,8 @@ flowchart TD
     Accelerators --> RuntimeLayer
     RuntimeLayer --> HWLayer
 ```
-  ::::
+
+</div>
 
 ### Core Design Principles
 
@@ -113,9 +113,8 @@ The oneAPI 3D KD-Tree supports standardized FLANN distance functors:
 
 ### Repository Configuration
 
-::::{tab-set}
-:::{tab-item} **Ubuntu (APT)**
-:sync: ubuntu
+<Tabs groupId="fedora-ubuntu">
+<TabItem value="ubuntu" label="Ubuntu (APT)">
 
 ```bash
 # Add Intel oneAPI repository
@@ -131,9 +130,8 @@ echo "deb [trusted=yes] https://wheeljack.ch.intel.com/apt-repos/AMR/$(lsb_relea
 sudo apt-get update
 ```
 
-:::
-:::{tab-item} **Fedora (DNF)**
-:sync: fedora
+</TabItem>
+<TabItem value="fedora" label="Fedora (DNF)">
 
 ```bash
 # Add Intel oneAPI repository
@@ -150,17 +148,16 @@ EOF
 sudo dnf check-update
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ### Installing Packages
 
 #### Development Environment
 For compiling downstream robotics applications or custom perception nodes with oneAPI acceleration, install the DPC++ compiler toolchain, parallel runtime libraries, and the development package:
 
-::::{tab-set}
-:::{tab-item} **Ubuntu 24.04 (Jazzy)**
-:sync: jazzy
+<Tabs groupId="fedora-humble-jazzy">
+<TabItem value="jazzy" label="Ubuntu 24.04 (Jazzy)">
 
 ```bash
 sudo apt-get install -y \
@@ -171,9 +168,8 @@ sudo apt-get install -y \
   libflann-oneapi-dev
 ```
 
-:::
-:::{tab-item} **Ubuntu 22.04 (Humble)**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Ubuntu 22.04 (Humble)">
 
 ```bash
 sudo apt-get install -y \
@@ -184,9 +180,8 @@ sudo apt-get install -y \
   libflann-oneapi-dev
 ```
 
-:::
-:::{tab-item} **Fedora 44**
-:sync: fedora
+</TabItem>
+<TabItem value="fedora" label="Fedora 44">
 
 ```bash
 sudo dnf install -y \
@@ -197,30 +192,28 @@ sudo dnf install -y \
   flann-oneapi-devel
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 #### Production / Robot Deployment
 In production environments (e.g. onboard mobile robots or minimal container images) where code is executed without recompilation, install only the runtime library package:
 
-::::{tab-set}
-:::{tab-item} **Ubuntu (DEB)**
-:sync: ubuntu
+<Tabs groupId="fedora-ubuntu">
+<TabItem value="ubuntu" label="Ubuntu (DEB)">
 
 ```bash
 sudo apt-get install -y libflann-oneapi1.9
 ```
 
-:::
-:::{tab-item} **Fedora (RPM)**
-:sync: fedora
+</TabItem>
+<TabItem value="fedora" label="Fedora (RPM)">
 
 ```bash
 sudo dnf install -y flann-oneapi
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ---
 

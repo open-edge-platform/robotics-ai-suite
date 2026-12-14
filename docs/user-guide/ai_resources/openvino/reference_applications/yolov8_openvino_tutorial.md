@@ -25,24 +25,22 @@ pip3 install numpy pandas openvino-dev ultralytics nncf onnx
 
 ### Install Deb package
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 sudo apt install ros-jazzy-openvino-yolov8 ros-jazzy-openvino-yolov8-msgs
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 sudo apt install ros-humble-openvino-yolov8 ros-humble-openvino-yolov8-msgs
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ## Run Demo with RealSense Camera Topic Input
 

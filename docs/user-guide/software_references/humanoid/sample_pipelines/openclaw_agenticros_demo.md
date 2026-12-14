@@ -1,8 +1,6 @@
-<!--
-Copyright (C) 2026 Intel Corporation
+{/* Copyright (C) 2026 Intel Corporation
 
-SPDX-License-Identifier: Apache-2.0
--->
+SPDX-License-Identifier: Apache-2.0 */}
 
 # OpenClaw + AgenticROS Deployment
 
@@ -48,9 +46,10 @@ The system enables natural language control of the robot, including:
 
 ## Installation
 
-> [!NOTE]
-> This guide uses `~/robotics-ai-suite/...` as an example checkout root. If you cloned
-> the repository elsewhere, replace those paths with your local repository root.
+:::note
+This guide uses `~/robotics-ai-suite/...` as an example checkout root. If you cloned
+the repository elsewhere, replace those paths with your local repository root.
+:::
 
 ### 0. Clone Deployment Repository
 
@@ -617,12 +616,12 @@ The helper script adds this configuration (or add manually if needed):
 }
 ```
 
-> [!IMPORTANT]
->
-> - Do NOT set `"tools": {"profile": "coding"}` - this hides plugin tools from the model
-> - Keep `transport.mode` as `"rosbridge"` for this deployment
-> - Keep `rosbridge.url` as `"ws://localhost:9090"`
-> - For JAKA simulation, use `cmdVelTopic: "/cmd_vel_unstamped"`
+:::info[Important]
+- Do NOT set `"tools": {"profile": "coding"}` - this hides plugin tools from the model
+- Keep `transport.mode` as `"rosbridge"` for this deployment
+- Keep `rosbridge.url` as `"ws://localhost:9090"`
+- For JAKA simulation, use `cmdVelTopic: "/cmd_vel_unstamped"`
+:::
 
 #### Verify OpenClaw ROS2 Tool Calling
 
@@ -655,12 +654,13 @@ ros2 launch agenticros_bringup rosbridge_gazebo.launch.py \
 
 ```
 
-> [!NOTE]
-> `use_gazebo_gui:=true` requires a graphical desktop session with a valid
-> display. In pure tty sessions, use `use_gazebo_gui:=false` (or the xvfb path
-> in Troubleshooting).
->
-> Wait for Gazebo to fully load (you should see the warehouse and robot)
+:::note
+`use_gazebo_gui:=true` requires a graphical desktop session with a valid
+display. In pure tty sessions, use `use_gazebo_gui:=false` (or the xvfb path
+in Troubleshooting).
+
+Wait for Gazebo to fully load (you should see the warehouse and robot)
+:::
 
 **What this command does:**
 

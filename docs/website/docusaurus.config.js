@@ -2,7 +2,8 @@
 
 const path = require("path");
 
-const sphinxDocs = require("./plugins/sphinx-docs");
+const legacyRedirects = require("./plugins/legacy-redirects");
+const remarkAiActions = require("./plugins/llms-text/remark-ai-actions");
 const configBaseUrl = (process.env.BASE_URL || "/").replace(/\/?$/, "/");
 
 // Header text for the generated llms.txt (see plugins/llms-text).
@@ -11,18 +12,27 @@ const LLMS_SITE_DESCRIPTION =
 
 // Per-sidebar title/description blocks for llms.txt. Keys match sidebars.js.
 const LLMS_SIDEBARS_CONFIG = {
-  docsSidebar: {
+  developmentStackSidebar: {
     title: "Development Stack",
     description:
       "The layered bring-up stack: development kits, OS setup, real-time, middleware, sensors, models, and frameworks.",
   },
+  blueprintsSidebar: {
+    title: "Hardware Blueprints",
+    description:
+      "Validated hardware and software stacks for AMR, humanoid, and stationary arm robots.",
+  },
 };
 
-/** @type {import('@docusaurus/types').Config} */
-const config = {
+/** @type {() => Promise<import('@docusaurus/types').Config>} */
+async function createConfig() {
+  const { default: remarkMath } = await import("remark-math");
+  const { default: rehypeKatex } = await import("rehype-katex");
+
+  return {
   title: "Robotics AI Suite",
   tagline: "One x86 box that senses, thinks, and moves in real time.",
-  favicon: "development-stack/_static/logo.svg",
+  favicon: "img/logo.svg",
 
   url: process.env.SITE_URL || "http://localhost:3000",
   baseUrl: process.env.BASE_URL || "/",
@@ -52,17 +62,27 @@ const config = {
     },
   ],
 
-  onBrokenLinks: "throw",
-  onBrokenMarkdownLinks: "throw",
+  markdown: {
+    mermaid: true,
+    hooks: {
+      onBrokenMarkdownLinks: "throw",
+    },
+  },
 
-  // `static` holds site assets; the second entry is the staged Sphinx HTML
-  // (see plugins/sphinx-docs.js), served verbatim at /development-stack/.
-  staticDirectories: ["static", sphinxDocs.STAGING_DIR],
+  themes: ["@docusaurus/theme-mermaid"],
+
+  onBrokenLinks: "throw",
+
+  staticDirectories: ["static", legacyRedirects.COMMON_INCLUDES_STAGING],
 
   // AI Models catalog is backed by a Hugging Face organization. `hfToken` is a
   // read token used ONLY to reach a private staging org during testing; it is
   // baked into the client bundle, so never set HF_TOKEN for a public/prod build.
   customFields: {
+    docsVersion: process.env.DOCS_VERSION || "dev",
+    switcherJsonUrl:
+      process.env.SWITCHER_JSON_URL ||
+      `${(process.env.SITE_URL || "https://developer.robotics.intel.com").replace(/\/+$/, "")}/switcher.json`,
     hfOrg: process.env.HF_ORG || "OpenVINO",
     hfToken: process.env.HF_TOKEN || null,
     // Catalog membership marker. Only repos carrying this tag are listed; it is
@@ -90,9 +110,17 @@ const config = {
       "classic",
       /** @type {import('@docusaurus/preset-classic').Options} */
       ({
-        // All docs now live in the Sphinx "Development Stack" site (served at
-        // /development-stack/); no Docusaurus-rendered docs remain.
-        docs: false,
+        docs: {
+          path: "../user-guide",
+          routeBasePath: "development-stack",
+          sidebarPath: require.resolve("./sidebars.js"),
+          exclude: [
+            "README.md",
+            "**/fragment_*.md",
+          ],
+          remarkPlugins: [remarkMath, remarkAiActions],
+          rehypePlugins: [rehypeKatex],
+        },
         blog: false,
         sitemap: {
           ignorePatterns: ["**/models/:slug/"],
@@ -105,7 +133,7 @@ const config = {
   ],
 
   plugins: [
-    sphinxDocs,
+    legacyRedirects,
     require.resolve("./plugins/site-search"),
     require.resolve("./plugins/model-routes.js"),
     [
@@ -122,15 +150,19 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
+      docs: {
+        sidebar: {
+          hideable: true,
+          autoCollapseCategories: true,
+        },
+      },
       navbar: {
         title: "Robotics Dev Resources",
         items: [
           {
-            // `pathname://` links to the staged static Sphinx site directly,
-            // bypassing the SPA router and broken-link checks.
-            to: "pathname:///development-stack/ai-suite-robotics/",
+            type: "docSidebar",
+            sidebarId: "developmentStackSidebar",
             label: "Robotics AI Suite",
-            target: "_self",
             position: "left",
           },
           {
@@ -144,12 +176,14 @@ const config = {
             position: "left",
           },
           {
-            // `pathname://` links to the staged static Sphinx site directly,
-            // bypassing the SPA router and broken-link checks.
-            to: "pathname:///development-stack/hardware_blueprints/",
+            type: "docSidebar",
+            sidebarId: "blueprintsSidebar",
             label: "Blueprints",
-            target: "_self",
             position: "left",
+          },
+          {
+            type: "custom-versionSwitcher",
+            position: "right",
           },
           {
             href: "https://github.com/open-edge-platform/robotics-ai-suite",
@@ -170,12 +204,32 @@ const config = {
         theme: require("prism-react-renderer").themes.github,
         darkTheme: require("prism-react-renderer").themes.dracula,
       },
+      mermaid: {
+        theme: { light: "neutral", dark: "dark" },
+        options: {
+          themeVariables: {
+            darkMode: true,
+            background: "#0d132b",
+            primaryColor: "#132043",
+            primaryTextColor: "#e9eaeb",
+            primaryBorderColor: "#00aeef",
+            lineColor: "#4da3ff",
+            secondaryColor: "#182752",
+            tertiaryColor: "#0a1026",
+            clusterBkg: "#0d1533",
+            clusterBorder: "#2b3e6e",
+            edgeLabelBackground: "#0d132b",
+            fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif",
+          },
+        },
+      },
       colorMode: {
         defaultMode: "dark",
         disableSwitch: true,
         respectPrefersColorScheme: false,
       },
     }),
-};
+  };
+}
 
-module.exports = config;
+module.exports = createConfig;

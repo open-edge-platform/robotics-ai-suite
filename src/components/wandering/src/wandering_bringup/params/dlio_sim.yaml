@@ -1,0 +1,45 @@
+# Copyright (C) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+#
+# Intel oneAPI DLIO parameters for Gazebo simulation (TurtleBot3 Waffle + 16-beam gpu_lidar).
+---
+dlio_odom_node:
+  ros__parameters:
+    backend: "auto"
+    gpu_device_index: 0
+    allow_cpu_fallback: true
+    num_threads: 2
+    verbose: false
+
+    odom_frame: "odom"
+    base_frame: "base_footprint"
+    publish_tf: true
+    publish_imu_odom: true
+    publish_path: false
+    max_path_length: 2000
+    lookup_tf_extrinsics: true
+
+    # Gazebo gpu_lidar PointCloudPacked has no per-point timestamps
+    sensor_type: "unknown"
+    deskew: false
+    enable_imu_lookahead: false
+    gravity: 9.80665
+    adaptive_params: true
+
+    crop_size: 0.40
+    vf_use: true
+    vf_res: 0.15
+
+    imu_calibrate: true
+    calibrate_gyro: false
+    calibrate_accel: false
+    gravity_align: true
+    imu_calib_time: 0.5
+    imu_buffer_size: 5000
+
+    keyframe_thresh_dist: 0.50
+    keyframe_thresh_rot: 30.0
+    gicp_min_num_points: 64
+    gicp_k_correspondences: 20
+    gicp_max_corr_dist: 2.0
+    gicp_max_iter: 32

@@ -7,8 +7,8 @@ This repository contains the Robotics AI Suite:
 - `src/components/` — ROS 2 components and applications, including mapping, navigation, perception, simulation, and benchmarking
 - `src/pipelines/` — sample robotics and OpenVINO pipelines
 - `src/robot-vision-control/` — stationary robot vision and control
-- `docs/user-guide/` — Sphinx technical documentation
-- `docs/website/` — Docusaurus website that includes the built user guide
+- `docs/user-guide/` — Markdown/MDX technical documentation served under `/development-stack/`
+- `docs/website/` — Docusaurus website that builds and serves the full site and user guide
 
 Check the component's `README.md` and any local `AGENTS.md` before changing it.
 
@@ -16,13 +16,13 @@ Check the component's `README.md` and any local `AGENTS.md` before changing it.
 
 - **Robotics:** C++ and Python with ROS 2, CMake, colcon, and launch files
 - **ML/AI:** OpenVINO and PyTorch in relevant components and pipelines
-- **Documentation and website:** Sphinx/MyST and Docusaurus (JavaScript/TypeScript)
+- **Documentation and website:** Docusaurus (Markdown/MDX, JavaScript/TypeScript)
 - **Supporting tooling:** Bash, Make, and component-specific container or packaging files
 
 ## Build Systems
 
 - Run `make help` at the root or within a component to discover available targets. Root `make build`, `make website`, and `make serve` build or serve the documentation website; root `make build-components`, `make test`, and `make package` are not implemented.
-- Use `make -C docs build` for the Sphinx user guide and `make test-website` after building the complete site.
+- Use `make website` (or `npm run build --prefix docs/website`) to build the site and `make test-website` to run the Playwright checks.
 - ROS 2 components have their own Make/CMake/colcon workflows. Use the relevant component's README and Makefile for build and test commands.
 - Python packages and containerized pipelines have local dependency and deployment instructions; do not assume one deployment mechanism applies across the repository.
 
@@ -35,7 +35,7 @@ Check the component's `README.md` and any local `AGENTS.md` before changing it.
 ## Linting & Formatting
 
 - Follow the component's Makefile and local lint configuration for Python, C++, and shell changes.
-- Validate documentation with the Sphinx build and website tests when affected.
+- Validate documentation with `make website` and `make test-website` when affected.
 
 ## Docker Patterns
 

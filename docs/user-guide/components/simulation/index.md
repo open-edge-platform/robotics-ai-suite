@@ -4,33 +4,39 @@ Simulation serves as the digital proving ground for the Robotics AI Suite. By ac
 
 The suite standardizes on **Gazebo Harmonic** as its primary 3D robotics simulation platform for **ROS 2 Jazzy** on **Canonical Ubuntu 24.04 LTS**, while also integrating **MuJoCo** for high-frequency Embodied AI and manipulation dynamics.
 
-
 ## Supported Simulation Frameworks
 
-::::{grid} 2
+<Grid columns="2">
 
-:::{grid-item-card} **Gazebo (Gazebo Harmonic / Gazebo Sim)**
+<GridCard title="Gazebo (Gazebo Harmonic / Gazebo Sim)">
+
 The standard 3D simulation platform for the Robotics AI Suite. Provides realistic rigid-body dynamics (DART physics engine), sensor plugins (RGB-D depth cameras, LiDAR, IMU), material properties, and rich 3D warehouse and industrial work cell environments.
-:::
 
-:::{grid-item-card} **ROS 2 - Gazebo Bridge (`ros_gz`)**
+</GridCard>
+
+<GridCard title="ROS 2 - Gazebo Bridge (`ros_gz`)">
+
 Bidirectional communication bridge connecting Gazebo transport with the ROS 2 message bus. Transparently translates sensor streams, clock signals, joint states, and actuator commands between the simulator and ROS 2 nodes.
-:::
 
-:::{grid-item-card} **MuJoCo Physics Engine**
+</GridCard>
+
+<GridCard title="MuJoCo Physics Engine">
+
 High-performance contact-dynamics simulator utilized for Embodied AI, Humanoid robot control, and imitation learning workflows such as Model Predictive Control (OCS2/MPC), Action Chunking with Transformers (ACT), and Diffusion Policies.
-:::
 
-:::{grid-item-card} **Mock Hardware Mode**
+</GridCard>
+
+<GridCard title="Mock Hardware Mode">
+
 Physics-free execution mode available in driver and control packages (such as Universal Robots and MoveIt 2 Servo). Allows instantaneous testing of state machines, communication logic, and trajectory generation without physics or rendering overhead.
-:::
 
-::::
+</GridCard>
 
+</Grid>
 
 ## Architecture & Core Concepts
 
-```{mermaid}
+```mermaid
 flowchart TD
     subgraph Simulation_Engine["Simulation Engine (Gazebo / MuJoCo)"]
         Physics["Rigid Body & Contact Physics\n(DART / ODE / MuJoCo)"]
@@ -88,7 +94,6 @@ Simulated robots in the suite publish synthetic sensor feeds matching real hardw
 - **2D/3D LiDAR**: Planar scans (`sensor_msgs/LaserScan`) and full volumetric point clouds (`sensor_msgs/PointCloud2`) for mapping and obstacle detection.
 - **Odometry and Joint Feedback**: Wheel encoders (`nav_msgs/Odometry`) and manipulator joint positions (`sensor_msgs/JointState`).
 
-
 ## Installing Gazebo Harmonic
 
 If you installed the Robotics AI Suite using the [Express Setup](../../platform_foundation/getting_started/express.md) or [Image Composer Tool](../../platform_foundation/getting_started/image_composer_tool.md), Gazebo Harmonic and simulation bridges are pre-installed.
@@ -114,59 +119,46 @@ Verify your Gazebo installation:
 gz sim --version
 ```
 
-
 ## Simulation Tutorials
 
 The Robotics AI Suite provides pre-built simulation workflows across mobile robots, industrial manipulators, and humanoid platforms:
 
-::::{grid} 2
+<Grid columns="2">
 
-:::{grid-item-card} **Simulated Robotics with Gazebo**
-:link: ../../software_references/amr/simulation/basic_sim
-:link-type: doc
-:link-alt: clickable cards
+<GridCard title="Simulated Robotics with Gazebo" to="/development-stack/software_references/amr/simulation/basic_sim/">
 
 Introduction to simulating mobile robots and material-handling cells in Gazebo Classic and Gazebo Harmonic.
-:::
 
-:::{grid-item-card} **Wandering Autonomous Navigation**
-:link: ../../software_references/amr/simulation/wandering_sim
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="Wandering Autonomous Navigation" to="/development-stack/software_references/amr/simulation/wandering_sim/">
 
 Simulate a full autonomous exploration pipeline with TurtleBot3 Waffle RGB-D, RTAB-Map SLAM, and Nav2 in Gazebo.
-:::
 
-:::{grid-item-card} **Stationary Arm Vision & Control (RVC)**
-:link: ../../software_references/stationary_arm/simulation/rvc_sim
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="Stationary Arm Vision & Control (RVC)" to="/development-stack/software_references/stationary_arm/simulation/rvc_sim/">
 
 Simulate a Universal Robots UR5e arm, Robotiq gripper, and RealSense camera with MoveIt 2 Servo in Gazebo.
-:::
 
-:::{grid-item-card} **Gazebo Pick & Place Demo**
-:link: ../../software_references/stationary_arm/simulation/picknplace
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="Gazebo Pick & Place Demo" to="/development-stack/software_references/stationary_arm/simulation/picknplace/">
 
 Coordinate two UR5 arms and a mobile robot on a conveyor line with MoveIt 2 and Nav2.
-:::
 
-:::{grid-item-card} **Model Predictive Control (MuJoCo)**
-:link: ../../software_references/humanoid/sample_pipelines/mpc_demo
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="Model Predictive Control (MuJoCo)" to="/development-stack/software_references/humanoid/sample_pipelines/mpc_demo/">
 
 Simulate dual-arm manipulation and ACT imitation learning with OCS2 MPC in the MuJoCo physics engine.
-:::
 
-:::{grid-item-card} **ADBSCAN Follow-me Simulation**
-:link: ../navigation/adbscan-follow-me
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="ADBSCAN Follow-me Simulation" to="/development-stack/components/navigation/adbscan-follow-me/">
 
 Validate adaptive DBSCAN person detection and target tracking using simulated LiDAR and depth data.
-:::
 
-::::
+</GridCard>
+
+</Grid>

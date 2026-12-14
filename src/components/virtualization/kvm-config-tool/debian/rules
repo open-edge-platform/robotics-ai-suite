@@ -1,0 +1,26 @@
+#!/usr/bin/make -f
+# Copyright (C) 2026 Intel Corporation
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# The frontend is compiled with Vite, so building the package needs
+# Node.js >= 20 and network access to the npm registry (npm ci). The
+# installed package only ships the compiled frontend and the dependency-free
+# backend in server/; node_modules/ is never installed.
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	@node_major=$$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0); \
+	if [ "$$node_major" -lt 20 ]; then \
+		echo "ERROR: Node.js 20 or later is required to build this package" \
+		     "(found: $$(node --version 2>/dev/null || echo 'none'))." >&2; \
+		exit 1; \
+	fi
+	npm ci --no-audit --no-fund
+	npm run build
+
+# Files are installed by "make install" (run by dh_auto_install).
+# The package has no test suite.
+override_dh_auto_test:

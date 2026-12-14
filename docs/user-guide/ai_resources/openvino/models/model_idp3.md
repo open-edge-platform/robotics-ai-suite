@@ -11,9 +11,9 @@ Improved 3D Diffusion Policy (iDP3) builds upon the original Diffusion Policy fr
 
 **More Information:**
 
-- Full paper: <https://arxiv.org/abs/2410.10803>
-- Homepage: <https://humanoid-manipulation.github.io/>
-- Github link: <https://github.com/YanjieZe/Improved-3D-Diffusion-Policy>
+- Full paper: [https://arxiv.org/abs/2410.10803](https://arxiv.org/abs/2410.10803)
+- Homepage: [https://humanoid-manipulation.github.io/](https://humanoid-manipulation.github.io/)
+- Github link: [https://github.com/YanjieZe/Improved-3D-Diffusion-Policy](https://github.com/YanjieZe/Improved-3D-Diffusion-Policy)
 
 ## Model Conversion
 
@@ -131,9 +131,10 @@ convert_model.export_onnx(output_dir, ckpt_name)
 
 ### 5. Install OpenVINO™
 
-> [!NOTE]
-> Ensure that OpenVINO™ is installed. Follow the official installation guide:
-> [Install OpenVINO™ 2026.0.0 via pip](https://docs.openvino.ai/canonical/get-started/install-openvino.html?PACKAGE=OPENVINO_BASE&VERSION=v_2026_0_0&OP_SYSTEM=LINUX&DISTRIBUTION=PIP)
+:::note
+Ensure that OpenVINO™ is installed. Follow the official installation guide:
+[Install OpenVINO™ 2026.0.0 via pip](https://docs.openvino.ai/canonical/get-started/install-openvino.html?PACKAGE=OPENVINO_BASE&VERSION=v_2026_0_0&OP_SYSTEM=LINUX&DISTRIBUTION=PIP)
+:::
 
 ### 6. Convert ONNX to OpenVINO™ IR
 

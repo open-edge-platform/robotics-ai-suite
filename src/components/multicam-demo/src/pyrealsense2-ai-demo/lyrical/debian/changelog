@@ -1,3 +1,10 @@
+ros-lyrical-pyrealsense2-ai-demo (2.4-9) UNRELEASED; urgency=low
+
+  * Improve inference results
+  * Add better support for gmsl cameras.
+
+ -- ECI Maintainer <eci.maintainer@intel.com>  Mon, 7 Dec 2026 13:00:00 -0700
+
 ros-lyrical-pyrealsense2-ai-demo (2.4-8) UNRELEASED; urgency=low
 
   * Add Ubuntu 26.04 (Resolute) / ROS 2 Lyrical build and packaging support.

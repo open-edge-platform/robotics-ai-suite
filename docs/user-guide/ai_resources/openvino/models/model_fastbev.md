@@ -43,8 +43,8 @@ Fast-BEV, as an representative of BEV algorithms,
 
 **More Information:**
 
-- Full paper: <https://arxiv.org/pdf/2301.12511>
-- Github link: <https://github.com/Sense-GVT/Fast-BEV>
+- Full paper: [https://arxiv.org/pdf/2301.12511](https://arxiv.org/pdf/2301.12511)
+- Github link: [https://github.com/Sense-GVT/Fast-BEV](https://github.com/Sense-GVT/Fast-BEV)
 
 ## Model Conversion
 
@@ -57,7 +57,6 @@ All models (model.zip) can be downloaded from [Google Drive](https://drive.googl
 - ResNet18 INT8 ONNX and PTQ models.
 
 For additional details, refer to the official [CUDA-FastBEV GitHub repository].
-
 
 ### ONNX Model Directory Structure
 
@@ -83,9 +82,10 @@ After unzipping `model.zip`, the following directory structure will be created:
 
 #### Ensure OpenVINO™ is Installed
 
-> [!NOTE]
-> Make sure OpenVINO™ is installed by following the guide:
-> [Install OpenVINO™ via pip](../index.md)
+:::note
+Make sure OpenVINO™ is installed by following the guide:
+[Install OpenVINO™ via pip](../index.md)
+:::
 
 Once the model is in ONNX format, it can be converted to OpenVINO™'s Intermediate Representation (IR) format using OpenVINO™'s command-line model conversion tool, `ovc`.
 

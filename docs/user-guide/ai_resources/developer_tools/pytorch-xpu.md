@@ -8,7 +8,7 @@ You can find more information at [PyTorch XPU Documentation](https://docs.pytorc
 
 The following diagram illustrates how PyTorch XPU connects application-layer robotics workflows with Intel compute hardware:
 
-```{mermaid}
+```mermaid
 flowchart TD
     subgraph Apps["Robotics Application Layer"]
         R1["ROS 2 Nodes"]
@@ -60,7 +60,7 @@ Where specific robotics pipelines or models require different release channels (
 
 Before installing PyTorch with XPU support, ensure that the appropriate Intel GPU compute drivers are configured on your host system as outlined in [Get Started](../../platform_foundation/getting_started.md).
 
-:::{note}
+:::note
 **Kernel and Operator Support Considerations:**
 While standard ATen operators and widespread deep learning primitives are implemented natively for the `xpu` backend, certain specialized or newly introduced operators, non-standard quantization schemes, or custom CUDA C++ extensions from third-party libraries may not yet have direct XPU kernel parity. If an unsupported operator is encountered during eager execution, PyTorch may raise a `NotImplementedError` for the XPU device. In such cases:
 

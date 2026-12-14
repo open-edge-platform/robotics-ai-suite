@@ -1,6 +1,5 @@
-
 | Camera | Validated Development Kit | Interface | Type | Sensor | Vendor |
 | --- | --- | --- | --- | --- | --- |
-| RealSense DXXX | {ref}`AAEON CEXD-INTRBL <robinson-bay-devkit>` | USB | Depth · Color | _Various_ | [RealSense](https://www.realsenseai.com/products/) |
-| RealSense DXXX | {ref}`AAEON UP Nexus WCL Edge <up-nexus-wcl-edge-devkit>` | USB | Depth · Color | _Various_ | [RealSense](https://www.realsenseai.com/products/) |
-| RealSense DXXX | {ref}`AAEON UP WCL Edge <up-wcl-edge-devkit>` | USB | Depth · Color | _Various_ | [RealSense](https://www.realsenseai.com/products/) |
+| RealSense DXXX | [AAEON CEXD-INTRBL](../../../../platform_foundation/development_kits/robinson-bay/index.md) | USB | Depth · Color | _Various_ | [RealSense](https://www.realsenseai.com/products/) |
+| RealSense DXXX | [AAEON UP Nexus WCL Edge](../../../../platform_foundation/development_kits/up-nexus-wcl-edge/index.md) | USB | Depth · Color | _Various_ | [RealSense](https://www.realsenseai.com/products/) |
+| RealSense DXXX | [AAEON UP WCL Edge](../../../../platform_foundation/development_kits/up-wcl-edge/index.md) | USB | Depth · Color | _Various_ | [RealSense](https://www.realsenseai.com/products/) |

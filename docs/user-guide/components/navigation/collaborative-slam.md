@@ -17,87 +17,82 @@ Complete the [Getting Started](../../platform_foundation/getting_started.md) gui
 
 - Intel SSE-only CPU instruction accelerated package for Collaborative SLAM (installed by default):
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    # Required for Intel® Atom® processor-based systems
    sudo apt-get install ros-jazzy-collab-slam-sse
    ```
 
-   :::
-   :::{tab-item}  **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    # Required for Intel® Atom® processor-based systems
    sudo apt-get install ros-humble-collab-slam-sse
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
 - Intel AVX2 CPU instruction accelerated package for Collaborative SLAM:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    sudo apt-get install ros-jazzy-collab-slam-avx2
    ```
 
-   :::
-   :::{tab-item}  **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    sudo apt-get install ros-humble-collab-slam-avx2
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
 - Intel GPU Level-Zero accelerated package for Collaborative SLAM:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    sudo apt-get install ros-jazzy-collab-slam-lze
    ```
 
-   :::
-   :::{tab-item}  **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    sudo apt-get install ros-humble-collab-slam-lze
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
 The tutorials below should work for any compatible version of Collaborative Visual SLAM that is installed.
 Use the instructions above to switch between version to experiment with different accelerations.
 
-> [!NOTE]
-> When installing a collaborative SLAM package, use the specified command line tool
-> below to identify the integrated GPU on your system. Once determined, select
-> the GPU during the installation process. Select option `3. gen12lp`, if unsure.
->
-> ```console
-> Configuring liborb-lze
-> ----------------------
-> Select the Intel integrated GPU present on this system. Hint: In another
-> terminal install 'intel-gpu-tools' (sudo apt install intel-gpu-tools), then
-> execute 'intel_gpu_top' to view CPU/GPU details (sudo intel_gpu_top -L)
->
-> 1. gen9  2. gen11  3. gen12lp
-> Select GPU Generation (1, 2, or 3):
-> ```
+:::note
+When installing a collaborative SLAM package, use the specified command line tool
+below to identify the integrated GPU on your system. Once determined, select
+the GPU during the installation process. Select option `3. gen12lp`, if unsure.
+
+```console
+Configuring liborb-lze
+----------------------
+Select the Intel integrated GPU present on this system. Hint: In another
+terminal install 'intel-gpu-tools' (sudo apt install intel-gpu-tools), then
+execute 'intel_gpu_top' to view CPU/GPU details (sudo intel_gpu_top -L)
+
+1. gen9  2. gen11  3. gen12lp
+Select GPU Generation (1, 2, or 3):
+```
+:::
 
 ## Select a Collaborative Visual SLAM Tutorial to Run
 
@@ -146,50 +141,47 @@ Use the instructions above to switch between version to experiment with differen
 
 1. To download and install the tutorial run the command below:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    sudo apt-get install ros-jazzy-cslam-tutorial-two-robot
    ```
 
-   :::
-   :::{tab-item}  **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    sudo apt-get install ros-humble-cslam-tutorial-two-robot
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
-   > [!NOTE]
-   > In this installation package, there are two substantial ROS 2
-   > bag files, which are approximately 6.8 GB and 2.6 GB in size.
+   :::note
+   In this installation package, there are two substantial ROS 2
+   bag files, which are approximately 6.8 GB and 2.6 GB in size.
+   :::
 
 2. Run the Collaborative Visual SLAM algorithm using two bags simulating two
    robots going through the same area:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    /opt/ros/jazzy/share/collab-slam/tutorial-two-robot/cslam-two-robot.sh
    ```
 
-   :::
-   :::{tab-item}  **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    /opt/ros/humble/share/collab-slam/tutorial-two-robot/cslam-two-robot.sh
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
    Expected result: On the server rviz2, both trackers are seen.
 
@@ -214,49 +206,46 @@ Use the instructions above to switch between version to experiment with differen
 
 1. To download and install the tutorial run the command below:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    sudo apt-get install ros-jazzy-cslam-tutorial-fastmapping
    ```
 
-   :::
-   :::{tab-item}  **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    sudo apt-get install ros-humble-cslam-tutorial-fastmapping
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
-   > [!NOTE]
-   > In this installation package, there is a substantial ROS 2
-   > bag file, which is approximately 6.8 GB in size.
+   :::note
+   In this installation package, there is a substantial ROS 2
+   bag file, which is approximately 6.8 GB in size.
+   :::
 
 2. Run the collaborative visual SLAM algorithm with FastMapping enabled:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    /opt/ros/jazzy/share/collab-slam/tutorial-fastmapping/cslam-fastmapping.sh
    ```
 
-   :::
-   :::{tab-item}  **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    /opt/ros/humble/share/collab-slam/tutorial-fastmapping/cslam-fastmapping.sh
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
    Expected result: On the opened rviz2, you see the visual SLAM keypoints, the
    3D map, and the 2D map.
@@ -300,58 +289,56 @@ Use the instructions above to switch between version to experiment with differen
 
 ### Collaborative Visual SLAM with Multi-Camera Feature
 
-> [!NOTE]
-> The following part illustrates part of the multi-camera feature in Collaborative SLAM that
-> uses Kalman Filter to fuse SLAM poses from different trackers in a loosely-coupled manner,
-> and we treat each individual camera as a separate tracker (ROS 2 node). For other parts of the multi-camera feature,
-> they are not yet ready and will be integrated later.
+:::note
+The following part illustrates part of the multi-camera feature in Collaborative SLAM that
+uses Kalman Filter to fuse SLAM poses from different trackers in a loosely-coupled manner,
+and we treat each individual camera as a separate tracker (ROS 2 node). For other parts of the multi-camera feature,
+they are not yet ready and will be integrated later.
+:::
 
 1. To download and install the tutorial run the command below:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    sudo apt-get install ros-jazzy-cslam-tutorial-multi-camera
    ```
 
-   :::
-   :::{tab-item}  **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    sudo apt-get install ros-humble-cslam-tutorial-multi-camera
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
-   > [!NOTE]
-   > In this installation package, there is a substantial ROS 2
-   > bag file, which is approximately 206 MB in size.
+   :::note
+   In this installation package, there is a substantial ROS 2
+   bag file, which is approximately 206 MB in size.
+   :::
 
 2. Run the collaborative visual SLAM algorithm tracker frame-level pose fusion
    using Kalman Filter:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    /opt/ros/jazzy/share/collab-slam/tutorial-multi-camera/cslam-multi-camera.sh
    ```
 
-   :::
-   :::{tab-item}  **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    /opt/ros/humble/share/collab-slam/tutorial-multi-camera/cslam-multi-camera.sh
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
    **Expected result:** On the opened RViz windows, you see the pose trajectory
    outputs for each camera.
@@ -369,26 +356,24 @@ Use the instructions above to switch between version to experiment with differen
 4. Afterwards, run the Python script to visualize the three trajectories
    obtained from ROS 2 topics: `univloc_tracker_0/kf_pose`, `univloc_tracker_2/kf_pose`, `/odometry/filtered`.
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    cd /tmp/
    python3 /opt/ros/jazzy/share/collab-slam/tutorial-multi-camera/traj-compare.py
    ```
 
-   :::
-   :::{tab-item}  **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    cd /tmp/
    python3 /opt/ros/humble/share/collab-slam/tutorial-multi-camera/traj-compare.py
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
    Expected result: On the Python window, three trajectories are shown.
    An example image is as follows:
@@ -408,49 +393,46 @@ Use the instructions above to switch between version to experiment with differen
 
 1. To download and install the tutorial run the command below:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    sudo apt-get install ros-jazzy-cslam-tutorial-2d-lidar
    ```
 
-   :::
-   :::{tab-item}  **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    sudo apt-get install ros-humble-cslam-tutorial-2d-lidar
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
-   > [!NOTE]
-   > In this tutorial installation, there is a substantial ROS 2
-   > bag file, which is approximately 3.7 GB in size.
+   :::note
+   In this tutorial installation, there is a substantial ROS 2
+   bag file, which is approximately 3.7 GB in size.
+   :::
 
 2. Run the collaborative visual SLAM algorithm with auxiliary Lidar data input:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    /opt/ros/jazzy/share/collab-slam/tutorial-2d-lidar/cslam-2d-lidar.sh
    ```
 
-   :::
-   :::{tab-item}  **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    /opt/ros/humble/share/collab-slam/tutorial-2d-lidar/cslam-2d-lidar.sh
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
 3. Use a separate terminal to debug and capture the output ROS 2 topic.
    You can check if certain topic has been published and view its messages.
@@ -492,50 +474,47 @@ Use the instructions above to switch between version to experiment with differen
 
 1. To download and install the tutorial run the command below:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    sudo apt-get install ros-jazzy-cslam-tutorial-region-remap
    ```
 
-   :::
-   :::{tab-item}  **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    sudo apt-get install ros-humble-cslam-tutorial-region-remap
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
-   > [!NOTE]
-   > In this tutorial installation, there is a substantial ROS 2
-   > bag file, which is approximately 2.6 GB in size.
+   :::note
+   In this tutorial installation, there is a substantial ROS 2
+   bag file, which is approximately 2.6 GB in size.
+   :::
 
 2. Run the collaborative visual SLAM algorithm tracker frame-level pose fusion
    using Kalman Filter:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    /opt/ros/jazzy/share/collab-slam/tutorial-region-remap/cslam-region-map.sh
    ```
 
-   :::
-   :::{tab-item}  **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    /opt/ros/humble/share/collab-slam/tutorial-region-remap/cslam-region-map.sh
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
    Expected result: On the opened server RViz, you see the keyframe and landmark
    constructed in mapping mode.
@@ -560,24 +539,22 @@ Use the instructions above to switch between version to experiment with differen
 4. Run the collaborative visual SLAM algorithm in remapping mode to load and
    update pre-constructed keyframe/landmark and 3D octree map:
 
-   ::::{tab-set}
-   :::{tab-item} **Jazzy**
-   :sync: jazzy
+   <Tabs groupId="humble-jazzy">
+   <TabItem value="jazzy" label="Jazzy">
 
    ```bash
    /opt/ros/jazzy/share/collab-slam/tutorial-region-remap/cslam-region-remap.sh
    ```
 
-   :::
-   :::{tab-item}  **Humble**
-   :sync: humble
+   </TabItem>
+   <TabItem value="humble" label="Humble">
 
    ```bash
    /opt/ros/humble/share/collab-slam/tutorial-region-remap/cslam-region-remap.sh
    ```
 
-   :::
-   ::::
+   </TabItem>
+   </Tabs>
 
    **Expected result**: On the opened server RViz, you see the loaded pre-constructed keyframe/landmark map
    in mapping mode. Within the remapping region, corresponding map will be deleted.
@@ -636,4 +613,4 @@ it is possible to check GPU usage while a tutorial is actively executing.
   errors.
 
 - For general robot issues, refer to
-   the [troubleshooting guide](../../resources/troubleshooting).
+   the [troubleshooting guide](../../resources/troubleshooting.md).

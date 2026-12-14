@@ -1,0 +1,19 @@
+{
+  "format_version": 1,
+  "ci": {
+    "manifest_namespace": "dlio",
+    "changelog_components": [
+      "dlio_core",
+      "dlio_ros2"
+    ],
+    "package_components": [
+      {
+        "path": "dlio_core"
+      },
+      {
+        "path": "dlio_ros2",
+        "ros_package": "dlio_ros2"
+      }
+    ]
+  }
+}

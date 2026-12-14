@@ -8,7 +8,7 @@ The pipeline combines RealSense depth camera sensing, RTAB-Map visual SLAM, mult
 
 The Intel® Core™ Ultra Series 3 Processors-based onboard compute board handles on-robot perception, SLAM, costmap marking, and autonomous navigation:
 
-```{mermaid}
+```mermaid
 flowchart TD
     subgraph Hardware["Onboard Hardware (Clearpath Jackal + Intel® Core™ Ultra Series 3 Processors)"]
         RS["RealSense Camera\n(RGB-D PointCloud2 & Depth)"]
@@ -70,49 +70,45 @@ Before deploying the pipeline:
 
 Install the `wandering` metapackage for your installed ROS 2 distribution:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 sudo apt update
 sudo apt install ros-jazzy-wandering
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 sudo apt update
 sudo apt install ros-humble-wandering
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 If building from source, build the application using the `make build` target:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 ROS_DISTRO=jazzy make build
 source install/setup.bash
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 ROS_DISTRO=humble make build
 source install/setup.bash
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ## Run the Deployment
 
@@ -205,8 +201,9 @@ ros2 launch wandering_bringup wandering_jackal_manual_nav.launch.py
 - **Nav2 Waypoint Following**: Switch Nav2 to **Waypoint mode** in the RViz Nav2 panel, click and place a sequence of goal poses across the mapped facility, and select **Start Navigation** to command the robot through all waypoints in order.
 - **Resuming Autonomous Exploration**: Click **Autonomous mode** in the **Wandering Control** panel to resume autonomous frontier wandering.
 
-> [!NOTE]
-> The manual override launch file accepts the same `fusion_params_file`, `adbscan_params_file`, and `pointcloud_topic` arguments if you want to use the 360-degree LiDAR profile with interactive operator goals.
+:::note
+The manual override launch file accepts the same `fusion_params_file`, `adbscan_params_file`, and `pointcloud_topic` arguments if you want to use the 360-degree LiDAR profile with interactive operator goals.
+:::
 
 ### Standard 2D LiDAR Nav2 (without ADBSCAN)
 

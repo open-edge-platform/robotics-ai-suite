@@ -1,5 +1,4 @@
-(robinson-bay-devkit)=
-# AAEON CEXD-INTRBL Development Kit
+# AAEON CEXD-INTRBL Development Kit {#robinson-bay-devkit}
 
 ## Product Link
 
@@ -17,8 +16,9 @@ GMSL, and SerDes connectivity.
 
 ![AAEON CEXD-INTRBL Development Kit](./images/aaeon-cexd-intrbl.png)
 
-> [!NOTE]
-> This development kit is intended for research and development purposes only.
+:::note
+This development kit is intended for research and development purposes only.
+:::
 
 ## What you'll need
 
@@ -48,9 +48,10 @@ following items:
 
 Inspect the kit to make sure no components are missing, bent, or cracked.
 
-> [!WARNING]
-> The kit can be damaged if it is not placed on an anti-static surface. If any item is
-> missing or the kit is damaged, contact Intel before proceeding.
+:::warning
+The kit can be damaged if it is not placed on an anti-static surface. If any item is
+missing or the kit is damaged, contact Intel before proceeding.
+:::
 
 ### Step 2: Connect peripherals
 
@@ -82,13 +83,3 @@ for you to install an operating system.
   cameras, and tune fan behavior.
 
 For product details, see the [manufacturer website](https://www.aaeon.com/en/article/detail/accelerate-robotics-development-aaeon-intel).
-
-
-:::{toctree}
-:caption: Components
-:hidden:
-
-BIOS Configuration <bios-configuration>
-Supported Operating Systems <supported-operating-systems>
-Interfaces <interfaces/index>
-:::

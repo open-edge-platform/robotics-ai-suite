@@ -1,7 +1,6 @@
 # Troubleshooting
 
-(humanoid_embodied_troubleshooting)=
-## Humanoid Imitation Learning
+## Humanoid Imitation Learning {#humanoid_embodied_troubleshooting}
 
 1. **OpenVINO™ cannot detect a graphics processing unit (GPU)**
 
@@ -109,10 +108,7 @@
    Passthrough from the iGPU to a guest VM on ACRN causes a decrese in AI model performance
    compared to native execution.
 
-
-(rvc_troubleshooting)=
-
-## Stationary Robot Vision and Control
+## Stationary Robot Vision and Control {#rvc_troubleshooting}
 
 1. Inference on GPU does not work.
 

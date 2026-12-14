@@ -1,8 +1,6 @@
-<!--
-Copyright (C) 2026 Intel Corporation
+{/* Copyright (C) 2026 Intel Corporation
 
-SPDX-License-Identifier: Apache-2.0
--->
+SPDX-License-Identifier: Apache-2.0 */}
 
 # RealSense2 Tutorial Camera Benchmark
 
@@ -15,8 +13,9 @@ Unlike the simulation benchmarks, this is a live-camera scenario: there's no
 goal-based stop condition, so the Robotics System Profiler runs for a fixed
 duration, capturing timing, resource, and optionally GPU metrics.
 
-> [!NOTE]
-> Currently USB cameras are the only supported cameras.
+:::note
+Currently USB cameras are the only supported cameras.
+:::
 
 ## Prerequisites
 

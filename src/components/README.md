@@ -16,6 +16,14 @@ For robots that navigate and operate independently in dynamic environments such 
 | [Simulations](simulations) | [Simulations](https://developer.robotics.intel.com/development-stack/software_references/amr/simulation/index.html) | Tutorials on using the ROS 2 simulations with the Autonomous Mobile Robot. You can test robot sensing and navigation in these simulated environments. |
 | [Wandering](wandering) | [Wandering](https://developer.robotics.intel.com/development-stack/software_references/amr/simulation/wandering_sim/index.html) | Wandering mobile robot application is a ROS 2 sample application. It can be used with different SLAM algorithms in combination with the ROS2 navigation stack, to move the robot around in an unknown environment. The goal is to create a navigational map of the environment. |
 
+## Virtualization
+
+For running robotics and real-time workloads next to KVM virtual machines on one host.
+
+| Tool | Documentation | Description |
+| ---- | ------------- | ----------- |
+| [KVM Config Tool](virtualization/kvm-config-tool) | [KVM Robotics Configurator](https://developer.robotics.intel.com/development-stack/components/virtualization/kvm_config_tool_guide/) | A web-based tool that partitions host CPUs into guest, robotics and realtime groups, generates kernel boot parameters, manages cgroup v2 task groups, and generates QEMU launch scripts and libvirt domain XML for guest VMs. |
+
 ## Building and Packaging
 
 ### Current Status

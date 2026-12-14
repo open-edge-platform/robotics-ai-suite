@@ -4,55 +4,46 @@ The Robotics AI Suite uses the Robot Operating System 2 (ROS 2) as its primary r
 
 The suite standardizes on **ROS 2 Jazzy Jalisco** running on **Canonical Ubuntu 24.04 LTS (Noble Numbat)** across supported Intel platforms (with **ROS 2 Humble Hawksbill** supported on **Ubuntu 22.04 LTS** for select workflows). For hardware and platform prerequisites, refer to the [System Requirements](../../platform_foundation/system_requirements.md).
 
-
 ## Installing & Configuring ROS 2
 
 ### Choose an Installation Path
 
 ROS 2 is installed automatically when using the Robotics AI Suite installer, or you can install it directly from the official Open Robotics Ubuntu repositories:
 
-::::{grid} 2
+<Grid columns="2">
 
-:::{grid-item-card} **Express or Image Setup (Recommended)**
-:link: ../../platform_foundation/getting_started
-:link-type: doc
-:link-alt: clickable cards
+<GridCard title="Express or Image Setup (Recommended)" to="/development-stack/platform_foundation/getting_started/">
 
 Install ROS 2 Jazzy alongside Intel GPU/NPU drivers, OpenVINO™, and Robotics AI Suite packages automatically using Express Setup or Image Composer.
-:::
 
-:::{grid-item-card} **Step-by-Step Manual Suite Setup**
-:link: ../../platform_foundation/getting_started/step_by_step
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="Step-by-Step Manual Suite Setup" to="/development-stack/platform_foundation/getting_started/step_by_step/">
 
 Configure the ROS 2 APT repository (`ros2-apt-source`), OpenVINO™, RealSense, and Robotics AI Suite Debian packages manually step by step.
-:::
 
-:::{grid-item-card} **Official ROS 2 Jazzy Guide (Ubuntu 24.04)**
-:link: https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html
-:link-type: url
-:link-alt: Official ROS 2 Jazzy installation documentation
+</GridCard>
+
+<GridCard title="Official ROS 2 Jazzy Guide (Ubuntu 24.04)" href="https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html">
 
 Upstream Open Robotics Debian package installation instructions, repository setup, and RMW options for Ubuntu 24.04 LTS (Noble).
-:::
 
-:::{grid-item-card} **Official ROS 2 Humble Guide (Ubuntu 22.04)**
-:link: https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html
-:link-type: url
-:link-alt: Official ROS 2 Humble installation documentation
+</GridCard>
+
+<GridCard title="Official ROS 2 Humble Guide (Ubuntu 22.04)" href="https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html">
 
 Upstream Open Robotics Debian package installation instructions and repository setup for Ubuntu 22.04 LTS (Jammy).
-:::
-::::
+
+</GridCard>
+
+</Grid>
 
 ### Environment Setup
 
 To initialize the ROS 2 environment in your terminal session, source the setup script for your distribution:
 
-::::{tab-set}
-:::{tab-item} **Jazzy (Ubuntu 24.04)**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy (Ubuntu 24.04)">
 
 ```bash
 source /opt/ros/jazzy/setup.bash
@@ -64,9 +55,8 @@ To automatically configure every new shell, append the command to your `~/.bashr
 echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
 ```
 
-:::
-:::{tab-item} **Humble (Ubuntu 22.04)**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble (Ubuntu 22.04)">
 
 ```bash
 source /opt/ros/humble/setup.bash
@@ -78,8 +68,8 @@ To automatically configure every new shell, append the command to your `~/.bashr
 echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ### Network Domain Isolation (`ROS_DOMAIN_ID`)
 
@@ -89,8 +79,9 @@ When multiple robots or development workstations share the same local network, i
 export ROS_DOMAIN_ID=42
 ```
 
-> [!NOTE]
-> Assign each physical robot or independent simulation session a unique `ROS_DOMAIN_ID` to prevent node collisions and cross-talk on the local subnet.
+:::note
+Assign each physical robot or independent simulation session a unique `ROS_DOMAIN_ID` to prevent node collisions and cross-talk on the local subnet.
+:::
 
 ### Verifying the Runtime
 
@@ -121,7 +112,6 @@ Verify your ROS 2 runtime and environment configuration:
    ros2 topic list
    ```
 
-
 ## Architecture & Core Capabilities
 
 ROS 2 delivers an industrial-grade, distributed architecture designed for robotics systems with demanding performance, reliability, and real-time constraints.
@@ -146,7 +136,6 @@ Communication in ROS 2 relies on Data Distribution Service (DDS) middleware impl
 - **Lifecycle Nodes (`rclcpp_lifecycle`)**: Provides deterministic state-machine management (`unconfigured`, `inactive`, `active`, `finalized`). This allows orchestrating complex robotic graphs where sensor drivers must reach active states before navigation or AI perception nodes begin execution.
 - **Composable Nodes & Component Containers**: Packages multiple functional nodes into dynamic shared libraries loaded inside a single runtime process container (`rclcpp_components`), eliminating process boundaries while preserving modular code organization.
 
-
 ## Robotics AI Suite Integration
 
 ROS 2 serves as the central orchestration bus connecting all components in the Robotics AI Suite:
@@ -158,43 +147,34 @@ ROS 2 serves as the central orchestration bus connecting all components in the R
 - **Real-Time Determinism**: Operates alongside [Real-time Linux PREEMPT_RT](../realtime_determinism/realtime_linux.md) kernels and fieldbuses such as the [IgH EtherCAT Master Stack](../realtime_determinism/ethercat.md) to execute hard real-time control loops.
 - **Simulation**: Enables digital-twin testing with [Gazebo Simulation](../simulation/index.md) for full software-in-the-loop (SITL) validation before physical hardware deployment.
 
-
 ## Hardware Blueprints & Solutions
 
 Explore how the ROS 2 runtime drives end-to-end hardware solutions and reference applications:
 
-::::{grid} 2
+<Grid columns="2">
 
-:::{grid-item-card} **Autonomous Mobile Robot (AMR)**
-:link: ../../hardware_blueprints/amr/index
-:link-type: doc
-:link-alt: clickable cards
+<GridCard title="Autonomous Mobile Robot (AMR)" to="/development-stack/hardware_blueprints/amr/">
 
 Deploy ROS 2 Jazzy navigation, RTAB-Map SLAM, and sensor pipelines on mobile robot platforms.
-:::
 
-:::{grid-item-card} **Stationary Arm**
-:link: ../../hardware_blueprints/stationary_arm/index
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="Stationary Arm" to="/development-stack/hardware_blueprints/stationary_arm/">
 
 Implement vision-guided pick-and-place workflows with MoveIt 2 Servo and Universal Robots manipulators.
-:::
 
-:::{grid-item-card} **Humanoid Robot**
-:link: ../../hardware_blueprints/humanoid/index
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="Humanoid Robot" to="/development-stack/hardware_blueprints/humanoid/">
 
 Run Agentic ROS frameworks, model predictive control (MPC), and high-frequency LiDAR odometry.
-:::
 
-:::{grid-item-card} **RealSense Camera with ROS 2**
-:link: ../sensors/reference_applications/realsense-ros2
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="RealSense Camera with ROS 2" to="/development-stack/components/sensors/reference_applications/realsense-ros2/">
 
 Stream color, depth, and point cloud data from RealSense cameras to ROS 2 topics and RViz2.
-:::
 
-::::
+</GridCard>
+
+</Grid>

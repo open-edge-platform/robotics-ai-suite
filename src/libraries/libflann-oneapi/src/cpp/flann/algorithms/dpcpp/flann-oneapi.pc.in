@@ -1,0 +1,12 @@
+# Relocatable pkg-config metadata for the FLANN oneAPI extension.
+prefix=${pcfiledir}/../..
+exec_prefix=${prefix}
+libdir=${prefix}/@FLANN_LIB_INSTALL_DIR@
+includedir=${prefix}/include/flann-oneapi
+
+Name: flann-oneapi
+Description: @PKG_DPCPP_DESC@
+Version: @FLANN_VERSION@
+Requires: flann
+Libs: -L${libdir} -lflann_oneapi -fsycl
+Cflags: -I${includedir} -fsycl

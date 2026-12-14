@@ -13,9 +13,9 @@ Robotics Diffusion Transformer with 1.2B parameters (RDT-1B), is a diffusion-bas
 
 **More Information:**
 
-- Full paper: <https://arxiv.org/pdf/2410.07864>
-- Homepage: <https://rdt-robotics.github.io/rdt-robotics/>
-- Github link: <https://huggingface.co/robotics-diffusion-transformer/rdt-1b>
+- Full paper: [https://arxiv.org/pdf/2410.07864](https://arxiv.org/pdf/2410.07864)
+- Homepage: [https://rdt-robotics.github.io/rdt-robotics/](https://rdt-robotics.github.io/rdt-robotics/)
+- Github link: [https://huggingface.co/robotics-diffusion-transformer/rdt-1b](https://huggingface.co/robotics-diffusion-transformer/rdt-1b)
 
 ## Model Conversion
 
@@ -42,8 +42,9 @@ The notebook provides a step-by-step guide to load the pre-trained model and con
 
 You can find the notebook in the same directory as the conversion script. Open it in Jupyter Notebook or JupyterLab, and follow the instructions provided within the notebook to perform the conversion.
 
-> [!NOTE]
-> If you are using docker container built from the `Dockerfile` in the project, you can skip step #1 & #2 as the environment is already set up.
+:::note
+If you are using docker container built from the `Dockerfile` in the project, you can skip step #1 & #2 as the environment is already set up.
+:::
 
 1. Install Jupyter Notebook and ipywidgets:
 

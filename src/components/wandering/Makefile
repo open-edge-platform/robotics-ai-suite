@@ -69,7 +69,7 @@ install-debian-build-deps: debian-build-deps
 	install_status=0; \
 	for control_file in $(BUILD_DEPENDS_OUTPUT_DIR)/*/debian/control; do \
 		mk-build-deps --install --remove \
-			--tool 'apt-get --no-install-recommends --no-remove --yes' \
+			--tool 'apt-get --no-install-recommends --yes' \
 			"$$control_file" || install_status=1; \
 	done; \
 	: > $(MISSING_BUILD_DEPENDENCIES_FILE); \

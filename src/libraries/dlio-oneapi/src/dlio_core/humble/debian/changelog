@@ -1,0 +1,17 @@
+libdlio-oneapi (1.0.0-3) UNRELEASED; urgency=low
+
+  * Rename Debian package from ros-humble-dlio-core to distro-independent libdlio-oneapi installed under /usr.
+
+ -- ECI Maintainer <eci-maintainer@intel.com>  Wed, 09 Dec 2026 16:22:00 -0700
+
+ros-humble-dlio-core (1.0.0-2) UNRELEASED; urgency=low
+
+  * Install ament_index package marker and package.xml so `ros2 pkg prefix dlio` succeeds in ROS 2 environments.
+
+ -- ECI Maintainer <eci-maintainer@intel.com>  Wed, 09 Dec 2026 15:48:00 -0700
+
+ros-humble-dlio-core (1.0.0-1) UNRELEASED; urgency=low
+
+  * Initial reusable C++17 Direct LiDAR-Inertial Odometry (DLIO) core library package.
+
+ -- ECI Maintainer <eci-maintainer@intel.com>  Tue, 08 Dec 2026 16:00:00 -0700

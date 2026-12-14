@@ -1,0 +1,17 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+if(@FLANN_CONFIG_FIND_LZ4@)
+	find_dependency(PkgConfig)
+	pkg_check_modules(LZ4 REQUIRED IMPORTED_TARGET liblz4)
+endif()
+if(@FLANN_CONFIG_FIND_TBB@)
+	find_dependency(TBB)
+endif()
+if(@FLANN_CONFIG_FIND_ONEDPL@)
+	find_dependency(oneDPL CONFIG)
+endif()
+
+include("${CMAKE_CURRENT_LIST_DIR}/@targets_export_name@.cmake")
+check_required_components("flann")
+

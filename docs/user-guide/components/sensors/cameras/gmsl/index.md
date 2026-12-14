@@ -1,3 +1,5 @@
+import FragmentCameraTableGmsl1 from "./fragment_camera_table_gmsl.md";
+
 # GMSL Camera Setup with ACPI SSDT Overlay
 
 This guide describes how to enable GMSL cameras using an ACPI SSDT
@@ -15,17 +17,16 @@ drivers register them with the V4L2 framework. The overlay does not depend on
 BIOS fields and supports mixing different sensor models on the same
 deserializer.
 
-```{note}
+:::note
 The I2C bus numbers assigned to the GMSL devices are dynamic with the SSDT
 overlay method and can change on every boot. The media pipeline is therefore
 built at runtime by the `mc-setup.sh` script from the ACPI paths of each
 device, rather than from a static configuration.
-```
+:::
 
 ## Supported GMSL Cameras
 
-```{include} fragment_camera_table_gmsl.md
-```
+<FragmentCameraTableGmsl1 />
 
 ## Prerequisites
 
@@ -65,8 +66,8 @@ Each connector has four GMSL links, labeled **A** to **D**, which map to
 `CH0` to `CH3` in `mc-setup.sh`. The position of each link, viewed with
 the connector key (`^`) at the top, depends on the board revision:
 
-::::{tab-set}
-:::{tab-item} **Rev A / Rev B**
+<Tabs>
+<TabItem value="rev-a-rev-b" label="Rev A / Rev B">
 
 ```text
   Left (DES0)        Right (DES1)
@@ -86,8 +87,8 @@ the connector key (`^`) at the top, depends on the board revision:
 | C | `CH2` | Upper-right | Upper-right |
 | D | `CH3` | Lower-left  | Lower-left  |
 
-:::
-:::{tab-item} **Rev C**
+</TabItem>
+<TabItem value="rev-c" label="Rev C">
 
 ```text
   Left (DES0)        Right (DES1)
@@ -107,15 +108,14 @@ the connector key (`^`) at the top, depends on the board revision:
 | C | `CH2` | Upper-left  | Lower-left  |
 | D | `CH3` | Lower-left  | Upper-left  |
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 Connect the cameras to the links described by the overlay you select in
 [Step 3](#step-3-install-the-driver-and-select-a-pre-canned-ssdt-overlay):
 
-::::{tab-set}
-:::{tab-item} **RealSense**
-:sync: realsense
+<Tabs groupId="d3embedded-realsense">
+<TabItem value="realsense" label="RealSense">
 
 Overlay `rs_d457` describes four RealSense D457 cameras:
 
@@ -127,9 +127,8 @@ Overlay `rs_d457` describes four RealSense D457 cameras:
 Each D457 uses up to four streams. Connect at most two D457 cameras per
 deserializer.
 
-:::
-:::{tab-item} **D3 Embedded**
-:sync: d3embedded
+</TabItem>
+<TabItem value="d3embedded" label="D3 Embedded">
 
 Overlay `d3_isx031` describes eight D3 Embedded ISX031 cameras:
 
@@ -138,15 +137,15 @@ Overlay `d3_isx031` describes eight D3 Embedded ISX031 cameras:
 | `DES0` (left)  | A (`CH0`), B (`CH1`), C (`CH2`), D (`CH3`) |
 | `DES1` (right) | A (`CH0`), B (`CH1`), C (`CH2`), D (`CH3`) |
 
-:::
-::::
+</TabItem>
+</Tabs>
 
-```{warning}
+:::warning
 The overlay must match, or be a subset of, the cameras that are physically
 connected. If the overlay describes a camera that is not connected, or any
 link fails to probe, V4L2 sub-device registration fails and none of the
 cameras can stream.
-```
+:::
 
 ## Step 3: Install the Driver and Select a pre-canned SSDT Overlay
 
@@ -168,7 +167,6 @@ Answer the configuration dialog as follows:
 | --- | --- | --- | --- |
 | Panther Lake | Intel® Core™ Ultra Series 3 Processors | IPU7 | `max96724` |
 | Arrow Lake | Intel® Core™ Ultra Series 2 Processors | IPU6 | `max9296`
-
 
 | Prompt | Selection |
 | --- | --- |
@@ -318,9 +316,8 @@ i2c_atr                24576  1 max_serdes
 Confirm that the deserializer, serializer and sensor entities are registered
 in the media graph:
 
-::::{tab-set}
-:::{tab-item} **RealSense**
-:sync: realsense
+<Tabs groupId="d3embedded-realsense">
+<TabItem value="realsense" label="RealSense">
 
 ```bash
 media-ctl -p | grep -E "entity .*(max96724|max96717|DS5 mux|D4XX)"
@@ -329,9 +326,8 @@ media-ctl -p | grep -E "entity .*(max96724|max96717|DS5 mux|D4XX)"
 Each D457 registers a `max96717` serializer, a `DS5 mux` entity, and one
 `D4XX depth`, `D4XX rgb`, `D4XX ir` and `D4XX imu` entity.
 
-:::
-:::{tab-item} **D3 Embedded**
-:sync: d3embedded
+</TabItem>
+<TabItem value="d3embedded" label="D3 Embedded">
 
 ```bash
 media-ctl -p | grep -E "entity .*(max96724|max96717|isx031)"
@@ -339,8 +335,8 @@ media-ctl -p | grep -E "entity .*(max96724|max96717|isx031)"
 
 Each ISX031 registers a `max96717` serializer and an `isx031` entity.
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 If no camera entities are listed, check that all BIOS camera settings are
 disabled and that the connected cameras match the overlay.
@@ -386,19 +382,18 @@ brackets, for example `stream=[depth,res=848x480,fps=60],[rgb]`. A stream
 listed without settings keeps its current configuration. Quote arguments that
 contain brackets to prevent shell globbing.
 
-```{note}
+:::note
 Each MAX96724 deserializer supports a maximum of four streams in total across
 all of its links. For example, two D457 cameras with Depth and RGB use all
 four streams on one deserializer.
-```
+:::
 
 The script prints a configuration summary that maps each stream to a capture
 video node. Use these video nodes in the following steps. The numbers depend
 on the system and the selected streams.
 
-::::{tab-set}
-:::{tab-item} **RealSense**
-:sync: realsense
+<Tabs groupId="d3embedded-realsense">
+<TabItem value="realsense" label="RealSense">
 
 **Default streams on all links**
 
@@ -499,9 +494,8 @@ DES0 CH1        Sensor model    d4xx
 When streaming Depth and IR from the same camera at the same time, configure
 both with the same resolution.
 
-:::
-:::{tab-item} **D3 Embedded**
-:sync: d3embedded
+</TabItem>
+<TabItem value="d3embedded" label="D3 Embedded">
 
 **Default stream on all links**
 
@@ -558,14 +552,13 @@ DES0 CH0        Sensor model    isx031
 | | 1920x1080 | 60, 30 |
 | | 1280x720 | 30 |
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ## Step 6: Create RealSense Symlinks
 
-::::{tab-set}
-:::{tab-item} **RealSense**
-:sync: realsense
+<Tabs groupId="d3embedded-realsense">
+<TabItem value="realsense" label="RealSense">
 
 The RealSense SDK locates D457 cameras through `/dev/video-rs-*` symlinks.
 A udev rule creates them at boot. After you change the pipeline with
@@ -587,15 +580,14 @@ is `depth`, `color`, `ir` or `imu`, and `<index>` identifies the camera:
 The capture video node targets match the `mc-setup.sh` configuration
 summary.
 
-:::
-:::{tab-item} **D3 Embedded**
-:sync: d3embedded
+</TabItem>
+<TabItem value="d3embedded" label="D3 Embedded">
 
 This step is not required for D3 Embedded ISX031 cameras. Use the video
 nodes from the `mc-setup.sh` configuration summary directly.
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ## Step 7: Verify Streaming
 
@@ -623,9 +615,8 @@ You should see output similar to:
 
 ### Capture a Live Image
 
-::::{tab-set}
-:::{tab-item} **RealSense**
-:sync: realsense
+<Tabs groupId="d3embedded-realsense">
+<TabItem value="realsense" label="RealSense">
 
 Capture a single frame from the RGB stream with `ffmpeg` and view it:
 
@@ -640,9 +631,8 @@ Or view the live RGB stream with `ffplay`:
 ffplay -f v4l2 -i /dev/video-rs-color-0
 ```
 
-:::
-:::{tab-item} **D3 Embedded**
-:sync: d3embedded
+</TabItem>
+<TabItem value="d3embedded" label="D3 Embedded">
 
 Capture a single frame with `ffmpeg` and view it:
 
@@ -657,8 +647,8 @@ Or view the live video stream with `ffplay`:
 ffplay -f v4l2 -i /dev/videoN
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ### Stream with GStreamer
 
@@ -668,9 +658,8 @@ Install the GStreamer tools and plugins:
 sudo apt-get install gstreamer1.0-tools gstreamer1.0-plugins-good gstreamer1.0-gl
 ```
 
-::::{tab-set}
-:::{tab-item} **RealSense**
-:sync: realsense
+<Tabs groupId="d3embedded-realsense">
+<TabItem value="realsense" label="RealSense">
 
 ```bash
 # Depth (UYVY8_1X16)
@@ -686,16 +675,15 @@ gst-launch-1.0 v4l2src device=/dev/videoN ! 'video/x-raw,format=GRAY8,width=1280
 The IMU stream is not supported by `v4l2src`. The Depth stream contains raw
 16-bit depth data and is displayed as an unconverted image.
 
-:::
-:::{tab-item} **D3 Embedded**
-:sync: d3embedded
+</TabItem>
+<TabItem value="d3embedded" label="D3 Embedded">
 
 ```bash
 gst-launch-1.0 v4l2src device=/dev/videoN ! 'video/x-raw,format=UYVY,width=1920,height=1536,framerate=30/1' ! glimagesink
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ## Known Limitations
 

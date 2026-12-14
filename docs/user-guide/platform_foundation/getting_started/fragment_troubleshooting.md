@@ -1,4 +1,3 @@
-
 # Installation Troubleshooting
 
 ## Support Forum

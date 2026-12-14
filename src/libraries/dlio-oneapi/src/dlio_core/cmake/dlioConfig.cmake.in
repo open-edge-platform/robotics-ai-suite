@@ -1,0 +1,7 @@
+@PACKAGE_INIT@
+
+include("${CMAKE_CURRENT_LIST_DIR}/dlioTargets.cmake")
+
+set(DLIO_WITH_ONEAPI @DLIO_WITH_ONEAPI@)
+
+check_required_components(dlio)

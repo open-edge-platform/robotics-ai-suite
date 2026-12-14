@@ -1,3 +1,5 @@
+import FragmentConfigurations1 from "../getting_started/fragment_configurations.md";
+
 # Development Kits
 
 A development kit is a ready-to-use hardware platform that pairs an Intel processor
@@ -6,139 +8,88 @@ prototype and validate robotics workloads. Each kit is documented with its setup
 steps, supported operating systems, and interface configuration so you can bring up
 the hardware and start development quickly.
 
-```{note}
+:::note
 [![Partnership](../images/partnership.svg)](https://builders.intel.com/ecosystem-engagement/solution-hub/edge-ai-catalog/partner-spotlight?type=system)
 For production grade systems, explore a [catalog of systems offered by our partners](https://builders.intel.com/ecosystem-engagement/solution-hub/edge-ai-catalog/partner-spotlight?type=system).
-```
+:::
 
 Select a picture to open the kit's setup and configuration guide or its partner
 product page. The kits with local setup guides have been tested with the Robotics
 AI Suite; partner listings do not imply validation.
 
-::::{grid} 4
-:gutter: 3
-:class-row: development-kit-grid
+<Grid columns="4">
 
-:::{grid-item-card}
-:img-top: ../images/aaeon-cexd-intrbl.png
-:class-card: development-kit-card
-:link: robinson-bay/index
-:link-type: doc
-:link-alt: AAEON CEXD-INTRBL setup and configuration guide
-:text-align: center
+<GridCard to="/development-stack/platform_foundation/development_kits/robinson-bay/" imgTop={require("../images/aaeon-cexd-intrbl.png").default} textAlign="center" className="development-kit-card">
 
 **AAEON CEXD-INTRBL**
-<br><small>Intel® Core™ Ultra Processors</small>
-:::
+<br /><small>Intel® Core™ Ultra Processors</small>
 
-:::{grid-item-card}
-:img-top: ../images/aaeon-up-nexus-wcl-edge.png
-:class-card: development-kit-card
-:link: up-nexus-wcl-edge/index
-:link-type: doc
-:link-alt: AAEON UP Nexus WCL Edge setup and configuration guide
-:text-align: center
+</GridCard>
+
+<GridCard to="/development-stack/platform_foundation/development_kits/up-nexus-wcl-edge/" imgTop={require("../images/aaeon-up-nexus-wcl-edge.png").default} textAlign="center" className="development-kit-card">
 
 **AAEON UP Nexus WCL Edge**
-<br><small>Intel® Core™ Processors</small>
-:::
+<br /><small>Intel® Core™ Processors</small>
 
-:::{grid-item-card}
-:img-top: ../images/aaeon-up-wcl-edge.png
-:class-card: development-kit-card
-:link: up-wcl-edge/index
-:link-type: doc
-:link-alt: AAEON UP WCL Edge setup and configuration guide
-:text-align: center
+</GridCard>
+
+<GridCard to="/development-stack/platform_foundation/development_kits/up-wcl-edge/" imgTop={require("../images/aaeon-up-wcl-edge.png").default} textAlign="center" className="development-kit-card">
 
 **AAEON UP WCL Edge**
-<br><small>Intel® Core™ Processors</small>
-:::
+<br /><small>Intel® Core™ Processors</small>
 
-:::{grid-item-card}
-:img-top: ../images/asus-nuc-16.png
-:class-card: development-kit-card
-:link: asus-nuc-16/index
-:link-type: doc
-:link-alt: ASUS NUC 16 setup and configuration guide
-:text-align: center
+</GridCard>
+
+<GridCard to="/development-stack/platform_foundation/development_kits/asus-nuc-16/" imgTop={require("../images/asus-nuc-16.png").default} textAlign="center" className="development-kit-card">
 
 **ASUS NUC 16**
-<br><small>Intel® Core™ Ultra Processors<br>Intel® Core™ Processors</small>
-:::
+<br /><small>Intel® Core™ Ultra Processors<br />Intel® Core™ Processors</small>
 
-:::{grid-item-card}
-:img-top: ../images/asrock-rbk-100.jpg
-:img-alt: ASRock Industrial RBK-100 Robotics-in-a-Box Physical AI development kit
-:class-card: development-kit-card
-:link: https://www.asrockind.com/en-gb/RBK-100%20/%20Robotics-in-a-Box
-:link-alt: ASRock Industrial RBK-100 Robotics-in-a-Box product page
-:text-align: center
+</GridCard>
+
+<GridCard href="https://www.asrockind.com/en-gb/RBK-100%20/%20Robotics-in-a-Box" imgTop={require("../images/asrock-rbk-100.jpg").default} imgAlt="ASRock Industrial RBK-100 Robotics-in-a-Box Physical AI development kit" textAlign="center" className="development-kit-card">
 
 **ASRock Industrial RBK-100**
-<br><small>Robotics-in-a-Box<br>Intel® Core™ Ultra Series 3 Processors</small>
-:::
+<br /><small>Robotics-in-a-Box<br />Intel® Core™ Ultra Series 3 Processors</small>
 
-:::{grid-item-card}
-:img-top: ../images/adv-mio5381.png
-:img-alt: Advantech MIO-5381 SBC
-:class-card: development-kit-card
-:link: https://www.advantech.com/en-us/products/bc6786b7-b69b-4fdd-9b63-79180dbd5dcb/mio-5381/mod_754471e8-aeff-493c-95b0-9eea2652e4ea
-:link-alt: Advantech MIO-5381 SBC Product Page
-:text-align: center
+</GridCard>
+
+<GridCard href="https://www.advantech.com/en-us/products/bc6786b7-b69b-4fdd-9b63-79180dbd5dcb/mio-5381/mod_754471e8-aeff-493c-95b0-9eea2652e4ea" imgTop={require("../images/adv-mio5381.png").default} imgAlt="Advantech MIO-5381 SBC" textAlign="center" className="development-kit-card">
 
 **Advantech MIO-5381**
-<br><small>Intel® Core™ Ultra Processors<br>Intel® Core™ Processors</small>
-:::
+<br /><small>Intel® Core™ Ultra Processors<br />Intel® Core™ Processors</small>
 
-::::
+</GridCard>
+
+</Grid>
 
 ## Supported Operating Systems
 
 The development kits are validated with the following operating systems:
 
-::::{grid} 2
-:gutter: 3
+<Grid columns="2">
 
-:::{grid-item-card}
-:img-top: ../images/ubuntu-logo.png
-:img-alt: Ubuntu logo
-:class-card: development-kit-card supported-os-card
-:text-align: center
+<GridCard imgTop={require("../images/ubuntu-logo.png").default} imgAlt="Ubuntu logo" textAlign="center" className="development-kit-card supported-os-card">
 
 **Canonical Ubuntu**
-<br><small>24.04 LTS (Noble Numbat)<br>64-bit Desktop</small>
-:::
+<br /><small>24.04 LTS (Noble Numbat)<br />64-bit Desktop</small>
 
-:::{grid-item-card}
-:img-top: ../images/ubuntu-logo.png
-:img-alt: Ubuntu logo
-:class-card: development-kit-card supported-os-card
-:text-align: center
+</GridCard>
+
+<GridCard imgTop={require("../images/ubuntu-logo.png").default} imgAlt="Ubuntu logo" textAlign="center" className="development-kit-card supported-os-card">
 
 **Canonical Ubuntu**
-<br><small>22.04 LTS (Jammy Jellyfish)<br>64-bit Desktop</small>
-:::
-::::
+<br /><small>22.04 LTS (Jammy Jellyfish)<br />64-bit Desktop</small>
+
+</GridCard>
+
+</Grid>
 
 ## Supported Configurations
 
-```{include} ../getting_started/fragment_configurations.md
-```
+<FragmentConfigurations1 />
 
 Use the [Runtime](../../components/runtime/index.md) guidance to configure the ROS 2
 distribution for the selected system profile. Before installing a robot application,
 review its Blueprint for compatible hardware, sensor, firmware, and package
 requirements.
-
-
-:::{toctree}
-:caption: Development Kits
-:hidden:
-
-AAEON CEXD-INTRBL <robinson-bay/index>
-AAEON UP Nexus WCL Edge <up-nexus-wcl-edge/index>
-AAEON UP WCL Edge <up-wcl-edge/index>
-ASUS NUC 16 <asus-nuc-16/index>
-Advantech MIO-5381 <Advantech-MIO5381/index>
-:::

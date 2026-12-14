@@ -2,26 +2,21 @@
 
 The Autonomous Mobile Robot (AMR) Software Solutions provide tested and expandable pipelines for building, simulating, and deploying mobile robot navigation and mapping pipelines on Intel hardware.
 
+<Grid columns="2">
 
-::::{grid} 2
-
-:::{grid-item-card} **Simulation References**
-:link: simulation/index
-:link-type: doc
-:link-alt: clickable cards
+<GridCard title="Simulation References" to="/development-stack/software_references/amr/simulation/">
 
 Learn how to use simulation-focused tools and components provided in the toolkit, including Gazebo simulations and the Wandering autonomous exploration pipeline.
-:::
 
-:::{grid-item-card} **Deployment References**
-:link: deployment/index
-:link-type: doc
-:link-alt: clickable cards
+</GridCard>
+
+<GridCard title="Deployment References" to="/development-stack/software_references/amr/deployment/">
 
 Learn how to deploy robotics workloads to physical robot hardware, covering keyboard teleoperation, real-world mapping, and autonomous exploration.
-:::
-::::
 
+</GridCard>
+
+</Grid>
 
 ## Available Software Solutions
 
@@ -32,13 +27,3 @@ Learn how to deploy robotics workloads to physical robot hardware, covering keyb
 ### Hardware Deployment
 - **[Deploy Robot Teleop Using a Keyboard](deployment/teleop_deploy.md)** — Validates motor control on a physical robot using keyboard teleoperation.
 - **[Deploying `wandering`](deployment/wandering_deploy.md)** — Deploys the autonomous exploration pipeline on physical hardware using RTAB-Map and Nav2.
-
-
-:::{toctree}
-:maxdepth: 1
-:hidden:
-
-Simulation References <simulation/index>
-Deployment References <deployment/index>
-:::
-

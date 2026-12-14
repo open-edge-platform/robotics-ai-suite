@@ -46,4 +46,4 @@ Power on the system.
 
 Use of this interface requires software setup, including installing the Robotics AI Suite. Make sure you've followed the [Getting Started](../../../getting_started.md) guide.
 
-Once you've setup your ACPI GMSL settings for your camera, continue with [Step 2: GMSL Software Driver](../../../../components/sensors/cameras/gmsl/index.md#step-2-gmsl-software-driver)
+Once you've setup your ACPI GMSL settings for your camera, continue with [Step 3: Install the Driver and Select a pre-canned SSDT Overlay](../../../../components/sensors/cameras/gmsl/index.md#step-3-install-the-driver-and-select-a-pre-canned-ssdt-overlay)

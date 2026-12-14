@@ -1,0 +1,36 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 22,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "oneapi-2026.1",
+      "displayName": "Intel oneAPI Release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "environment": {
+        "ONEAPI_ROOT": "/opt/intel/oneapi",
+        "CMPLR_ROOT": "/opt/intel/oneapi/compiler/latest",
+        "TBBROOT": "/opt/intel/oneapi/tbb/latest",
+        "DPL_ROOT": "/opt/intel/oneapi/dpl/latest",
+        "PATH": "/opt/intel/oneapi/compiler/latest/bin:$penv{PATH}",
+        "LD_LIBRARY_PATH": "/opt/intel/oneapi/compiler/latest/lib:/opt/intel/oneapi/tbb/latest/lib/intel64/gcc4.8:/opt/intel/oneapi/umf/latest/lib:/opt/intel/oneapi/tcm/latest/lib:$penv{LD_LIBRARY_PATH}"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_C_COMPILER": "/opt/intel/oneapi/compiler/latest/bin/icx",
+        "CMAKE_CXX_COMPILER": "/opt/intel/oneapi/compiler/latest/bin/icpx",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "oneapi-2026.1",
+      "configurePreset": "oneapi-2026.1"
+    }
+  ]
+}

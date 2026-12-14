@@ -1,3 +1,5 @@
+import FragmentSetupEciRepository1 from "./fragment_setup_eci_repository.md";
+
 # Real-time Linux
 
 This guide explains how to install and verify Intel's real-time Linux kernel
@@ -9,8 +11,7 @@ workload and interpreting its latency results.
 
 ## Setup ECI Package Repository
 
-```{include} fragment_setup_eci_repository.md
-```
+<FragmentSetupEciRepository1 />
 
 ## Install Real-time Linux Kernel
 
@@ -41,7 +42,7 @@ workload and interpreting its latency results.
     sudo apt install -y linux-intel-rt
     ```
 
-    :::{note}
+    :::note
     The ECI package repository also provides a Linux kernel newer than the LTS
     version, which supports the latest silicon ahead of the OS distribution.
     This Linux kernel is postfixed with `-experimental` in the package name.
@@ -51,7 +52,7 @@ workload and interpreting its latency results.
     ```bash
     sudo apt install -y linux-intel-rt-experimental
     ```
-    :::{attention}
+    :::warning[Attention]
     Please review the
     [Canonical Intellectual property rights policy](https://ubuntu.com/legal/intellectual-property-policy)
     regarding Ubuntu\*. Note that any redistribution of modified versions of
@@ -78,7 +79,7 @@ workload and interpreting its latency results.
 
 2. Let the system boot normally.
 
-    :::{note}
+    :::note
     If the system does not boot, then secure boot may be enabled in the BIOS.
     You may either disable secure boot in the BIOS, or sign the Linux kernel.
     :::
@@ -103,7 +104,7 @@ use to evaluate your system.
 
 | Benchmark | Units | Source |
 |---|---|---|
-| Cyclictest | microseconds | <https://github.com/jlelli/rt-tests> |
+| Cyclictest | microseconds | [https://github.com/jlelli/rt-tests](https://github.com/jlelli/rt-tests) |
 
 Cyclictest is most commonly used for benchmarking real-time (RT) systems. It is
 one of the most frequently used tools for evaluating the relative performance of
@@ -227,13 +228,12 @@ make olddefconfig
 make menuconfig
 ```
 
-
 | kernel config fragment overrides (.cfg) | Comments |
 |---|---|
-| `CONFIG_HZ_250=y`<br>`CONFIG_NO_HZ=n`<br>`CONFIG_NO_HZ_FULL=y`<br>`CONFIG_NO_HZ_IDLE=n`<br>`CONFIG_ACPI_PROCESSOR=y`<br>`CONFIG_CPU_FREQ_GOV_ONDEMAND=n`<br>`CONFIG_CPU_FREQ_DEFAULT_GOV_ONDEMAND=n`<br>`CONFIG_CPU_FREQ_DEFAULT_GOV_PERFORMANCE=y`<br>`CONFIG_CPU_FREQ=y`<br>`CONFIG_CPU_IDLE=y` | Reduce task scheduling-clock overhead and disable CPU governor Linux OS features |
-| `ARCH_SUSPEND_POSSIBLE=y`<br>`CONFIG_SUSPEND=y`<br>`CONFIG_PM=y` | Linux OS power-management runtime features |
-| `CONFIG_VIRT_CPU_ACCOUNTING=y`<br>`CONFIG_VIRT_CPU_ACCOUNTING_GEN=y` | Enable more accurate task and CPU time accounting |
-| `CONFIG_CPU_ISOLATION=y`<br>`CONFIG_RCU_NOCB_CPU=y`<br>`CONFIG_PREEMPT_RCU=y`<br>`CONFIG_PREEMPT_LAZY=y`<br>`CONFIG_PREEMPT_RT=y` | Enable more preemptive task scheduling policies and CPU temporal-isolation |
+| `CONFIG_HZ_250=y`<br />`CONFIG_NO_HZ=n`<br />`CONFIG_NO_HZ_FULL=y`<br />`CONFIG_NO_HZ_IDLE=n`<br />`CONFIG_ACPI_PROCESSOR=y`<br />`CONFIG_CPU_FREQ_GOV_ONDEMAND=n`<br />`CONFIG_CPU_FREQ_DEFAULT_GOV_ONDEMAND=n`<br />`CONFIG_CPU_FREQ_DEFAULT_GOV_PERFORMANCE=y`<br />`CONFIG_CPU_FREQ=y`<br />`CONFIG_CPU_IDLE=y` | Reduce task scheduling-clock overhead and disable CPU governor Linux OS features |
+| `ARCH_SUSPEND_POSSIBLE=y`<br />`CONFIG_SUSPEND=y`<br />`CONFIG_PM=y` | Linux OS power-management runtime features |
+| `CONFIG_VIRT_CPU_ACCOUNTING=y`<br />`CONFIG_VIRT_CPU_ACCOUNTING_GEN=y` | Enable more accurate task and CPU time accounting |
+| `CONFIG_CPU_ISOLATION=y`<br />`CONFIG_RCU_NOCB_CPU=y`<br />`CONFIG_PREEMPT_RCU=y`<br />`CONFIG_PREEMPT_LAZY=y`<br />`CONFIG_PREEMPT_RT=y` | Enable more preemptive task scheduling policies and CPU temporal-isolation |
 
 Changing kernel options can produce a non-functional kernel. Leave an option at
 its default value unless its effect and dependency are understood.

@@ -1,8 +1,6 @@
-<!--
-Copyright (C) 2026 Intel Corporation
+{/* Copyright (C) 2026 Intel Corporation
 
-SPDX-License-Identifier: Apache-2.0
--->
+SPDX-License-Identifier: Apache-2.0 */}
 
 # Installation Guide
 
@@ -22,26 +20,24 @@ Follow the installation steps in each tutorial before running benchmarks:
 
 Install the Robotics System Profiler package for your ROS distribution:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 sudo apt update
 sudo apt install ros-jazzy-benchmark-framework
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 sudo apt update
 sudo apt install ros-humble-benchmark-framework
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 This installs the Robotics System Profiler tools and all required system dependencies.
 
@@ -57,26 +53,24 @@ Then restart your shell (or open a new terminal) so that `uv` is on your `PATH`.
 
 From the benchmarking directory, install Python dependencies:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 cd /opt/ros/jazzy/benchmarking
 uv sync
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 cd /opt/ros/humble/benchmarking
 uv sync
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ## 5. Set Up Passwordless SSH (Remote Monitoring)
 

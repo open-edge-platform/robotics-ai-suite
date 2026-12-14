@@ -1,3 +1,5 @@
+import FragmentSetupEciRepository1 from "../../../components/realtime_determinism/fragment_setup_eci_repository.md";
+
 # LLM Robotics Demo
 
 We have built a robotics code-generation pipeline that interacts with a
@@ -33,8 +35,7 @@ Please refer to the [official ROS 2 Jazzy installation](https://docs.ros.org/en/
 
 ### Set Up ECI APT Repository
 
-```{include} ../../../components/realtime_determinism/fragment_setup_eci_repository.md
-```
+<FragmentSetupEciRepository1 />
 
 ## JAKA Robot Arm Setup
 
@@ -258,7 +259,7 @@ environment for running the LLM demo.
 Follow the OpenVINO™ documentation below to export and save the `SAM` model:
 
 - SAM:
-  <https://github.com/openvinotoolkit/openvino_notebooks/tree/2026.1/notebooks/segment-anything>
+  [https://github.com/openvinotoolkit/openvino_notebooks/tree/2026.1/notebooks/segment-anything](https://github.com/openvinotoolkit/openvino_notebooks/tree/2026.1/notebooks/segment-anything)
 
 Modify the loading PATH of models to the exported model path. The
 default path is:
@@ -274,7 +275,7 @@ ov_sam_predictor_path = os.path.join(home_dir, "ov_models/sam_mask_predictor.xml
 Follow the OpenVINO™ documentation below to export and save the `CLIP (ViT-B)` model:
 
 - CLIP:
-  <https://github.com/openvinotoolkit/openvino_notebooks/tree/2026.1/notebooks/clip-zero-shot-image-classification>
+  [https://github.com/openvinotoolkit/openvino_notebooks/tree/2026.1/notebooks/clip-zero-shot-image-classification](https://github.com/openvinotoolkit/openvino_notebooks/tree/2026.1/notebooks/clip-zero-shot-image-classification)
 
 Modify the loading PATH of models to the exported model path. The default path is:
 
@@ -318,7 +319,7 @@ Ultra Industrial PC (IPC).
 
 | Item    | Explanation                                     | Link                                                             |
 | ------- | ----------------------------------------------- | ---------------------------------------------------------------- |
-| Camera  | RealSense Depth Camera D435                     | <https://www.realsenseai.com/products/stereo-depth-camera-d435/> |
+| Camera  | RealSense Depth Camera D435                     | [https://www.realsenseai.com/products/stereo-depth-camera-d435/](https://www.realsenseai.com/products/stereo-depth-camera-d435/) |
 | USB Mic | Audio input device of FunASR, 16k sampling rate | UGREEN CM564                                                     |
 
 ### Launch LLM Robotics Demo
@@ -326,9 +327,10 @@ Ultra Industrial PC (IPC).
 The LLM Robotics Demo includes the real-time component, non-real-time
 ROS 2 component, and non-real-time LLM component.
 
-> [!IMPORTANT]
-> Please ensure a stable network connection before running the demo. The
-> FunASR and LLM applications require an active network connection.
+:::info[Important]
+Please ensure a stable network connection before running the demo. The
+FunASR and LLM applications require an active network connection.
+:::
 
 1. Launch the OpenVINO™ FunASR server:
 

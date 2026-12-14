@@ -1,0 +1,248 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "oneapi-latest",
+      "displayName": "Intel oneAPI Latest",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/oneapi-latest",
+      "installDir": "${sourceDir}/build/install",
+      "environment": {
+        "CPATH": null,
+        "CPLUS_INCLUDE_PATH": null,
+        "C_INCLUDE_PATH": null
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CMAKE_C_COMPILER": "/opt/intel/oneapi/compiler/latest/bin/icx",
+        "CMAKE_CXX_COMPILER": "/opt/intel/oneapi/compiler/latest/bin/icpx",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "BUILD_DPCPP_LIB": "ON",
+        "BUILD_TESTS": "ON",
+        "BUILD_DOC": "OFF"
+      }
+    },
+    {
+      "name": "oneapi-latest-benchmark",
+      "displayName": "Intel oneAPI Latest Benchmarks",
+      "inherits": "oneapi-latest",
+      "binaryDir": "${sourceDir}/build/oneapi-latest-benchmark",
+      "cacheVariables": {
+        "BUILD_BENCHMARKS": "ON",
+        "BUILD_TESTS": "OFF"
+      }
+    },
+    {
+      "name": "oneapi-latest-editor",
+      "displayName": "Intel oneAPI Latest Editor Database",
+      "inherits": "oneapi-latest",
+      "binaryDir": "${sourceDir}/build/oneapi-latest-editor",
+      "cacheVariables": {
+        "BUILD_BENCHMARKS": "ON"
+      }
+    },
+    {
+      "name": "oneapi-latest-coverage",
+      "displayName": "Intel oneAPI Latest Coverage",
+      "inherits": "oneapi-latest",
+      "binaryDir": "${sourceDir}/build/oneapi-latest-coverage",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "ENABLE_COVERAGE": "ON"
+      }
+    },
+    {
+      "name": "oneapi-2026.1",
+      "displayName": "Intel oneAPI 2026.1",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/oneapi-2026.1",
+      "installDir": "${sourceDir}/build/install",
+      "environment": {
+        "CPATH": null,
+        "CPLUS_INCLUDE_PATH": null,
+        "C_INCLUDE_PATH": null
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CMAKE_C_COMPILER": "/opt/intel/oneapi/compiler/2026.1/bin/icx",
+        "CMAKE_CXX_COMPILER": "/opt/intel/oneapi/compiler/2026.1/bin/icpx",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "BUILD_DPCPP_LIB": "ON",
+        "BUILD_TESTS": "ON",
+        "BUILD_DOC": "OFF"
+      }
+    },
+    {
+      "name": "oneapi-2026.1-benchmark",
+      "displayName": "Intel oneAPI 2026.1 Benchmarks",
+      "inherits": "oneapi-2026.1",
+      "binaryDir": "${sourceDir}/build/oneapi-2026.1-benchmark",
+      "cacheVariables": {
+        "BUILD_BENCHMARKS": "ON",
+        "BUILD_TESTS": "OFF"
+      }
+    },
+    {
+      "name": "oneapi-2026.1-editor",
+      "displayName": "Intel oneAPI 2026.1 Editor Database",
+      "inherits": "oneapi-2026.1",
+      "binaryDir": "${sourceDir}/build/oneapi-2026.1-editor",
+      "cacheVariables": {
+        "BUILD_BENCHMARKS": "ON"
+      }
+    },
+    {
+      "name": "oneapi-2026.1-coverage",
+      "displayName": "Intel oneAPI 2026.1 Coverage",
+      "inherits": "oneapi-2026.1",
+      "binaryDir": "${sourceDir}/build/oneapi-2026.1-coverage",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "ENABLE_COVERAGE": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "oneapi-latest",
+      "configurePreset": "oneapi-latest"
+    },
+    {
+      "name": "oneapi-latest-benchmark",
+      "configurePreset": "oneapi-latest-benchmark",
+      "targets": [
+        "flann_oneapi_benchmark",
+        "flann_oneapi_soak_benchmark"
+      ]
+    },
+    {
+      "name": "oneapi-latest-coverage",
+      "configurePreset": "oneapi-latest-coverage",
+      "targets": [
+        "flanntest_dp"
+      ]
+    },
+    {
+      "name": "oneapi-2026.1",
+      "configurePreset": "oneapi-2026.1"
+    },
+    {
+      "name": "oneapi-2026.1-benchmark",
+      "configurePreset": "oneapi-2026.1-benchmark",
+      "targets": [
+        "flann_oneapi_benchmark",
+        "flann_oneapi_soak_benchmark"
+      ]
+    },
+    {
+      "name": "oneapi-2026.1-coverage",
+      "configurePreset": "oneapi-2026.1-coverage",
+      "targets": [
+        "flanntest_dp"
+      ]
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "oneapi-latest",
+      "configurePreset": "oneapi-latest",
+      "output": {
+        "outputOnFailure": true
+      },
+      "filter": {
+        "include": {
+          "label": "^oneapi$"
+        }
+      }
+    },
+    {
+      "name": "oneapi-latest-gpu",
+      "inherits": "oneapi-latest",
+      "environment": {
+        "ONEAPI_DEVICE_SELECTOR": "level_zero:gpu"
+      },
+      "filter": {
+        "include": {
+          "label": "^oneapi-gpu$"
+        }
+      }
+    },
+    {
+      "name": "oneapi-latest-coverage",
+      "configurePreset": "oneapi-latest-coverage",
+      "output": {
+        "outputOnFailure": true
+      },
+      "filter": {
+        "include": {
+          "label": "^unit$"
+        }
+      }
+    },
+    {
+      "name": "oneapi-latest-fuzzer",
+      "configurePreset": "oneapi-latest",
+      "output": {
+        "outputOnFailure": true
+      },
+      "filter": {
+        "include": {
+          "name": "^fuzzertest_dp_smoke$"
+        }
+      }
+    },
+    {
+      "name": "oneapi-2026.1",
+      "configurePreset": "oneapi-2026.1",
+      "output": {
+        "outputOnFailure": true
+      },
+      "filter": {
+        "include": {
+          "label": "^oneapi$"
+        }
+      }
+    },
+    {
+      "name": "oneapi-2026.1-gpu",
+      "inherits": "oneapi-2026.1",
+      "environment": {
+        "ONEAPI_DEVICE_SELECTOR": "level_zero:gpu"
+      },
+      "filter": {
+        "include": {
+          "label": "^oneapi-gpu$"
+        }
+      }
+    },
+    {
+      "name": "oneapi-2026.1-coverage",
+      "configurePreset": "oneapi-2026.1-coverage",
+      "output": {
+        "outputOnFailure": true
+      },
+      "filter": {
+        "include": {
+          "label": "^unit$"
+        }
+      }
+    },
+    {
+      "name": "oneapi-2026.1-fuzzer",
+      "configurePreset": "oneapi-2026.1",
+      "output": {
+        "outputOnFailure": true
+      },
+      "filter": {
+        "include": {
+          "name": "^fuzzertest_dp_smoke$"
+        }
+      }
+    }
+  ]
+}

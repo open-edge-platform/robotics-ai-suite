@@ -40,48 +40,43 @@ The reference application is available as an additional downloadable package thr
 
 Install with the following command:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 sudo apt install -y ros-jazzy-pyrealsense2-ai-demo
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 sudo apt install -y ros-humble-pyrealsense2-ai-demo
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ### Setup `uv` Python Virtual Environment
 
 `uv` is recommended to manage the Python virtual environment.
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 cd /opt/ros/jazzy/share/pyrealsense2-ai-demo
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 cd /opt/ros/humble/share/pyrealsense2-ai-demo
 ```
 
-:::
-::::
-
+</TabItem>
+</Tabs>
 
 ```bash
 uv sync
@@ -98,9 +93,8 @@ source .venv/bin/activate
 
 Before running the application, you need to set configure it to use the appropriate camera streams. A script called `find_cameras.sh` will scan for RGB-compatible camera streams and create a reusable config file at `.config/config_camera.json`. You can modify this file after creation to adjust model, OpenVINO™ inference device, input stream settings, and other parameters. After, you can run the demo:
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 cd /opt/ros/jazzy/share/pyrealsense2-ai-demo
@@ -108,9 +102,8 @@ cd /opt/ros/jazzy/share/pyrealsense2-ai-demo
 uv run src/pyrealsense2_ai_demo_launcher.py --config=config/config_camera.json
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 cd /opt/ros/humble/share/pyrealsense2-ai-demo
@@ -118,11 +111,9 @@ cd /opt/ros/humble/share/pyrealsense2-ai-demo
 uv run src/pyrealsense2_ai_demo_launcher.py --config=config/config_camera.jsony
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 After a few seconds, you will see the camera streams overlaid with inference statistics:
 
 ![multicam_demo_SDK2.2_1](../../../components/images/pyrealsense2-ai-demo-two-camera-example.png )
-
-

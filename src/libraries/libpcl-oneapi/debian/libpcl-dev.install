@@ -1,0 +1,7 @@
+usr/include/pcl-1.15/pcl/*
+!usr/include/pcl-1.15/pcl/oneapi
+usr/lib/*/pkgconfig/pcl_*.pc
+!usr/lib/*/pkgconfig/pcl_oneapi_*.pc
+usr/share/pcl-1.15/*
+usr/lib/*/libpcl_*.so
+!usr/lib/*/libpcl_oneapi_*.so

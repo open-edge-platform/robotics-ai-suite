@@ -1,10 +1,7 @@
-
-```{eval-rst}
-.. meta::
-   :description: Validated LiDAR sensors for the Robotics AI Suite, with ROS 2 driver installation, sensor placement, and frame transform guidance.
-   :keywords: LiDAR, Velodyne VLP-16, RPLIDAR, SICK nanoScan3 Pro, ROS 2, point cloud, laser scan, navigation
-```
-
+---
+description: "Validated LiDAR sensors for the Robotics AI Suite, with ROS 2 driver installation, sensor placement, and frame transform guidance."
+keywords: ["LiDAR","Velodyne VLP-16","RPLIDAR","SICK nanoScan3 Pro","ROS 2","point cloud","laser scan","navigation"]
+---
 
 # LiDAR
 
@@ -32,64 +29,61 @@ before integrating with navigation or perception stacks.
 
 Install and configure the ROS 2 driver corresponding to your sensor interface:
 
- ::::{tab-set} 
- :::{tab-item}  **Velodyne Puck (VLP-16)**
- :sync: velodyne 
+ <Tabs groupId="rplidar-sick-velodyne">
+ <TabItem value="velodyne" label="Velodyne Puck (VLP-16)">
 
-The Velodyne Puck connects over Ethernet and streams raw UDP packets that are unpacked into
-3D point clouds.
+ The Velodyne Puck connects over Ethernet and streams raw UDP packets that are unpacked into
+ 3D point clouds.
 
-- **Driver:** [`velodyne`](https://github.com/ros-drivers/velodyne)
-- **Install (binary):**
+ - **Driver:** [`velodyne`](https://github.com/ros-drivers/velodyne)
+ - **Install (binary):**
   ```bash
   sudo apt install ros-${ROS_DISTRO}-velodyne
   ```
-- **Launch:**
+ - **Launch:**
   ```bash
   ros2 launch velodyne velodyne-all-nodes-VLP16-launch.py
   ```
-- **Default Output:** `/velodyne_points` (`sensor_msgs/msg/PointCloud2`)
+ - **Default Output:** `/velodyne_points` (`sensor_msgs/msg/PointCloud2`)
 
- ::: 
- :::{tab-item}  **RoboPeak / Slamtec RPLIDAR**
- :sync: rplidar 
+ </TabItem>
+ <TabItem value="rplidar" label="RoboPeak / Slamtec RPLIDAR">
 
-RoboPeak/Slamtec 2D scanners connect over USB serial (typically `/dev/ttyUSB0`) to publish
-360-degree planar scan profiles.
+ RoboPeak/Slamtec 2D scanners connect over USB serial (typically `/dev/ttyUSB0`) to publish
+ 360-degree planar scan profiles.
 
-- **Driver:** [`sllidar_ros2`](https://github.com/Slamtec/sllidar_ros2)
+ - **Driver:** [`sllidar_ros2`](https://github.com/Slamtec/sllidar_ros2)
   (or `ros-${ROS_DISTRO}-rplidar-ros`)
-- **Install (binary):**
+ - **Install (binary):**
   ```bash
   sudo apt install ros-${ROS_DISTRO}-rplidar-ros
   ```
   *(Or clone and build `sllidar_ros2` from source for newer A/S-series models.)*
-- **Launch:**
+ - **Launch:**
   ```bash
   ros2 launch sllidar_ros2 sllidar_launch.py
   ```
-- **Default Output:** `/scan` (`sensor_msgs/msg/LaserScan`)
+ - **Default Output:** `/scan` (`sensor_msgs/msg/LaserScan`)
 
- ::: 
- :::{tab-item}  **SICK nanoScan3 Pro**
- :sync: sick 
+ </TabItem>
+ <TabItem value="sick" label="SICK nanoScan3 Pro">
 
-The SICK nanoScan3 Pro is an industrial safety LiDAR communicating over Ethernet via the SICK
-safety scanner protocol.
+ The SICK nanoScan3 Pro is an industrial safety LiDAR communicating over Ethernet via the SICK
+ safety scanner protocol.
 
-- **Driver:** [`sick_safetyscanners2`](https://github.com/SICKAG/sick_safetyscanners2)
-- **Install (binary):**
+ - **Driver:** [`sick_safetyscanners2`](https://github.com/SICKAG/sick_safetyscanners2)
+ - **Install (binary):**
   ```bash
   sudo apt install ros-${ROS_DISTRO}-sick-safetyscanners2
   ```
-- **Launch:**
+ - **Launch:**
   ```bash
   ros2 launch sick_safetyscanners2 sick_safetyscanners2_launch.py sensor_ip:=<SENSOR_IP>
   ```
-- **Default Output:** `/scan` (`sensor_msgs/msg/LaserScan`)
+ - **Default Output:** `/scan` (`sensor_msgs/msg/LaserScan`)
 
- ::: 
- :::: 
+ </TabItem>
+ </Tabs>
 
 ### 2. Sensor Placement and Frame Transforms (TF)
 

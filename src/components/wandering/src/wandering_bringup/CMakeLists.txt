@@ -89,6 +89,8 @@ configure_ros_debian_package_with_metadata(
     "ros-${ROS_DISTRO}-clearpath-platform"
     "ros-${ROS_DISTRO}-clearpath-robot"
     "ros-${ROS_DISTRO}-clearpath-sensors"
+    "libdlio-oneapi"
+    "ros-${ROS_DISTRO}-dlio-ros2"
     "ros-${ROS_DISTRO}-pointcloud-to-laserscan"
     "ros-${ROS_DISTRO}-humanoid-follow-me-description"
     "ros-${ROS_DISTRO}-humanoid-follow-me-robot"

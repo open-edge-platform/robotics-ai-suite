@@ -5,13 +5,12 @@ It closes the perception-to-action loop at runtime, turning sensor and robot-sta
 
 Explore the source, documentation, and installation instructions:
 
-::::{grid} 1
+<Grid columns="1">
 
-:::{grid-item-card} **OpenVINO™ Physical AI on GitHub**
-:link: https://github.com/openvinotoolkit/physicalai
-:link-type: url
-:link-alt: clickable cards
+<GridCard title="OpenVINO™ Physical AI on GitHub" href="https://github.com/openvinotoolkit/physicalai">
 
 Explore the OpenVINO™ Physical AI repository on GitHub for source code, documentation, installation instructions, and release packages.
-:::
-::::
+
+</GridCard>
+
+</Grid>

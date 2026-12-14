@@ -1,0 +1,91 @@
+#!/usr/bin/make -f
+
+# Uncomment this to turn on verbose mode.
+export DH_VERBOSE=1
+
+# Hardening.
+export DEB_BUILD_MAINT_OPTIONS=hardening=+all
+export DEB_CXXFLAGS_MAINT_APPEND = -g1
+
+# Explicitly enable -DNDEBUG, see:
+# 	https://github.com/ros-infrastructure/bloom/issues/327
+export DEB_CXXFLAGS_MAINT_APPEND +=-DNDEBUG
+
+CFLAGS := $(filter-out -flto=auto -ffat-lto-objects -flto=auto -fcf-protection, $(shell dpkg-buildflags --get CFLAGS))
+CXXFLAGS := $(filter-out -flto=auto -ffat-lto-objects -flto=auto -fcf-protection, $(shell dpkg-buildflags --get CXXFLAGS))
+LDFLAGS := $(filter-out -flto=auto -ffat-lto-objects -flto=auto, $(shell dpkg-buildflags --get LDFLAGS))
+
+BUILD_DOC = $(if $(shell dh_listpackages | grep libpcl-doc),-DWITH_DOCS=ON)
+
+# use clang on some archs as gcc is running into "virtual memory exhausted"
+ifneq (,$(filter $(DEB_BUILD_ARCH),mipsel armhf armel))
+  PARALLEL=--max-parallel=2
+  export CC=/usr/bin/clang
+  export CXX=/usr/bin/clang++
+  # fails with "Unknown debugging section .debug_addr"
+  # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1016936
+  # can be removed once dwz is fixed
+override_dh_dwz:
+else
+  PARALLEL=--parallel
+endif
+
+ifneq (,$(filter $(DEB_BUILD_ARCH),s390x powerpc ppc64 riscv64))
+  RUN_TESTS=
+else
+  RUN_TESTS=-DBUILD_global_tests=ON -DBUILD_tests_oneapi_surface_omp=OFF -DBUILD_oneapi_fuzzer=OFF -DBUILD_TESTS=ON
+
+override_dh_auto_test:
+	true
+
+endif
+
+override_dh_auto_configure:
+	# In case we're installing to a non-standard location, look for a setup.sh
+	# in the install tree and source it.  It will set things like
+	# CMAKE_PREFIX_PATH, PKG_CONFIG_PATH, and PYTHONPATH.
+	if [ -f "/opt/intel/oneapi/setvars.sh" ]; then . "/opt/intel/oneapi/setvars.sh"; fi && \
+	dh_auto_configure -- 						\
+	-DLIB_INSTALL_DIR:STRING="lib/$(DEB_HOST_MULTIARCH)"		\
+	-DCMAKE_SKIP_RPATH=ON \
+	-DBUILD_apps_in_hand_scanner=ON \
+	-DBUILD_apps_modeler=ON \
+	-DBUILD_apps=ON \
+	-DBUILD_apps_point_cloud_editor=ON \
+	-DCMAKE_BYPASS_CXX_FLAGS_CHECK=ON \
+	-DPCL_ENABLE_SSE=ON \
+	-DPCL_ENABLE_AVX=OFF \
+	-DPCL_ENABLE_MARCHNATIVE=OFF \
+	-DBUILD_ONEAPI=ON \
+        -DBUILD_DPCPP_LIB:BOOL=ON \
+        -DBUILD_CUDA_LIB:BOOL=OFF \
+	-DPCL_DISABLE_GPU_TESTS=ON \
+	$(BUILD_DOC) $(RUN_TESTS)
+
+override_dh_auto_build:
+	if [ -f "/opt/intel/oneapi/setvars.sh" ]; then . "/opt/intel/oneapi/setvars.sh"; fi && \
+	dh_auto_build
+
+override_dh_shlibdeps:
+	# Intel runtime packages ship no shlibs; regenerate the local mapping from the
+	# SONAME and package versions present in the build env so bounds don't drift.
+	if [ -f "/opt/intel/oneapi/setvars.sh" ]; then . "/opt/intel/oneapi/setvars.sh"; fi && \
+	sycl_lib="$$(find /opt/intel/oneapi -name 'libsycl.so.*' ! -name '*preview*' 2>/dev/null | head -n1)"; \
+	sycl_soversion=9; \
+	if [ -n "$$sycl_lib" ]; then sv="$$(objdump -p "$$sycl_lib" 2>/dev/null | awk '/SONAME/{print $$2}' | sed -E 's/^libsycl\.so\.//')"; [ -n "$$sv" ] && sycl_soversion="$$sv"; fi; \
+	compilers_ver="$$(dpkg-query -W -f='$${Version}' intel-oneapi-runtime-compilers 2>/dev/null | sed -E 's/-[^-]*$$//')"; [ -n "$$compilers_ver" ] || compilers_ver=2026.0.0; \
+	dpcpp_ver="$$(dpkg-query -W -f='$${Version}' intel-oneapi-runtime-dpcpp-cpp 2>/dev/null | sed -E 's/-[^-]*$$//')"; [ -n "$$dpcpp_ver" ] || dpcpp_ver=2026.0.0; \
+	tbb_ver="$$(dpkg-query -W -f='$${Version}' intel-oneapi-runtime-tbb 2>/dev/null | sed -E 's/-[^-]*$$//')"; [ -n "$$tbb_ver" ] || tbb_ver=2023.0.0; \
+	{ \
+	  printf 'libsycl %s intel-oneapi-runtime-dpcpp-cpp (>= %s)\n' "$$sycl_soversion" "$$dpcpp_ver"; \
+	  printf 'libintlc 5 intel-oneapi-runtime-compilers (>= %s)\n' "$$compilers_ver"; \
+	  printf 'libtbb 12 intel-oneapi-runtime-tbb (>= %s)\n' "$$tbb_ver"; \
+	} > debian/shlibs.local; \
+	dh_shlibdeps --dpkg-shlibdeps-params=--ignore-missing-info
+
+override_dh_auto_install:
+	if [ -f "/opt/intel/oneapi/setvars.sh" ]; then . "/opt/intel/oneapi/setvars.sh"; fi && \
+	dh_auto_install
+
+%:
+	dh $@ -v --buildsystem=cmake $(PARALLEL)

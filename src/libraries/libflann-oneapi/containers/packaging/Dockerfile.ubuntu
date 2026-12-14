@@ -1,0 +1,84 @@
+ARG UBUNTU_IMAGE=ubuntu:24.04@sha256:d78ab76437b1afc5f01e223d6bf0172763f404bb166441328845adbef44518cb
+FROM ${UBUNTU_IMAGE} AS builder
+
+ARG DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        ca-certificates \
+        cmake \
+        dpkg-dev \
+        file \
+        g++ \
+        gfortran \
+        gpg \
+        libflann-dev \
+        libgtest-dev \
+        liblz4-dev \
+        ninja-build \
+        pkg-config \
+        wget \
+    && wget -qO- https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB \
+        | gpg --dearmor -o /usr/share/keyrings/oneapi-archive-keyring.gpg \
+    && echo "deb [signed-by=/usr/share/keyrings/oneapi-archive-keyring.gpg] https://apt.repos.intel.com/oneapi all main" \
+        > /etc/apt/sources.list.d/oneAPI.list \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends \
+        intel-oneapi-compiler-dpcpp-cpp \
+        intel-oneapi-libdpstd-devel \
+        intel-oneapi-tbb-devel \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /source
+COPY . .
+
+RUN . /opt/intel/oneapi/setvars.sh --force >/dev/null \
+    && cmake -S . -B /build -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_C_COMPILER=icx \
+        -DCMAKE_CXX_COMPILER=icpx \
+        -DBUILD_DPCPP_LIB=ON \
+        -DBUILD_TESTS=ON \
+        -DBUILD_EXAMPLES=OFF \
+        -DBUILD_DOC=OFF \
+        -DBUILD_PYTHON_BINDINGS=OFF \
+        -DBUILD_MATLAB_BINDINGS=OFF \
+    && cmake --build /build --target flann_oneapi flann_oneapi_static flanntest_dp --parallel 2 \
+    && cpack --config /build/CPackConfig.cmake -G TGZ -B /artifacts \
+    && cpack --config /build/CPackConfig.cmake -G DEB -B /artifacts \
+    && rm -rf /artifacts/_CPack_Packages \
+    && cd /artifacts \
+    && sha256sum ./* > SHA256SUMS
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends /artifacts/*.deb \
+    && rm -rf /var/lib/apt/lists/* \
+    && . /opt/intel/oneapi/setvars.sh --force >/dev/null \
+    && cmake -S dev/oneapi-consumer -B /consumer -G Ninja \
+        -DCMAKE_CXX_COMPILER=icpx \
+    && cmake --build /consumer --parallel 2
+
+FROM builder AS runtime
+RUN apt-get update \
+    && if apt-cache show libze-intel-gpu1 >/dev/null 2>&1; then \
+        apt-get install -y --no-install-recommends \
+            libigc2 \
+            libigdfcl2 \
+            libze-intel-gpu1; \
+    else \
+        . /etc/os-release \
+        && gpu_codename="${VERSION_CODENAME:-noble}" \
+        && if [ "${ID:-}" = "debian" ]; then gpu_codename="noble"; fi \
+        && wget -qO- https://repositories.intel.com/gpu/intel-graphics.key \
+            | gpg --dearmor -o /usr/share/keyrings/intel-graphics.gpg \
+        && echo "deb [arch=amd64 signed-by=/usr/share/keyrings/intel-graphics.gpg] https://repositories.intel.com/gpu/ubuntu ${gpu_codename} unified" \
+            > /etc/apt/sources.list.d/intel-gpu.list \
+        && apt-get update \
+        && apt-get install -y --no-install-recommends intel-level-zero-gpu; \
+    fi \
+    && rm -rf /var/lib/apt/lists/*
+ENV ONEAPI_DEVICE_SELECTOR=level_zero:gpu
+CMD ["/bin/bash", "-lc", ". /opt/intel/oneapi/setvars.sh --force >/dev/null && /build/bin/flanntest_dp && /consumer/flann-oneapi-consumer && exec /consumer/flann-oneapi-consumer-static"]
+
+FROM scratch AS artifacts
+COPY --from=builder /artifacts/ /

@@ -1,0 +1,14 @@
+{
+  "format_version": 1,
+  "ci": {
+    "manifest_namespace": "libpcl-oneapi",
+    "changelog_components": [
+      "debian"
+    ],
+    "package_components": [
+      {
+        "path": "."
+      }
+    ]
+  }
+}

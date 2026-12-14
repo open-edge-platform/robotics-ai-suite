@@ -57,11 +57,18 @@ def generate_launch_description():  # pylint: disable=too-many-locals
     default_params = os.path.join(bringup_dir, "params", "nav2_adbscan_sim.param.yaml")
     default_fusion = os.path.join(bringup_dir, "params", "pointcloud_fusion_rgbd_sim.yaml")
     default_adbscan = os.path.join(bringup_dir, "params", "adbscan_fused.yaml")
+    default_dlio_params = os.path.join(bringup_dir, "params", "dlio_sim.yaml")
     default_simulator_launch = os.path.join(
         bringup_dir, "launch", "dep_wandering_rgbd_simulator.launch.py"
     )
     global_rviz_config = os.path.join(bringup_dir, "rviz", "adbscan_nav2_sim.rviz")
     local_rviz_config = os.path.join(bringup_dir, "rviz", "adbscan_nav2_sim_local_costmap.rviz")
+
+    use_dlio_odom = LaunchConfiguration("use_dlio_odom")
+    dlio_params_file = LaunchConfiguration("dlio_params_file")
+    dlio_backend = LaunchConfiguration("dlio_backend")
+    dlio_points_topic = LaunchConfiguration("dlio_points_topic")
+    dlio_imu_topic = LaunchConfiguration("dlio_imu_topic")
 
     use_slam_toolbox = IfCondition(PythonExpression(["'", slam_backend, "' == 'slam_toolbox'"]))
     use_rtabmap = IfCondition(PythonExpression(["'", slam_backend, "' == 'rtabmap'"]))
@@ -69,7 +76,30 @@ def generate_launch_description():  # pylint: disable=too-many-locals
     simulator = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(simulator_launch_file),
         condition=IfCondition(start_simulator),
-        launch_arguments={"use_sim_time": use_sim_time, "gui": gui}.items(),
+        launch_arguments={
+            "use_sim_time": use_sim_time,
+            "use_dlio_odom": use_dlio_odom,
+            "gui": gui,
+        }.items(),
+    )
+
+    dlio_odom = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            os.path.join(bringup_dir, "launch", "dep_dlio_odom.launch.py")
+        ),
+        condition=IfCondition(use_dlio_odom),
+        launch_arguments={
+            "use_sim_time": use_sim_time,
+            "dlio_params_file": dlio_params_file,
+            "dlio_backend": dlio_backend,
+            "points_topic": dlio_points_topic,
+            "imu_topic": dlio_imu_topic,
+            "odom_topic": "/odom",
+            "odom_frame": "odom",
+            "base_frame": "base_footprint",
+            "publish_tf": "true",
+            "node_output": "screen",
+        }.items(),
     )
 
     rgbd_bridge = IncludeLaunchDescription(
@@ -341,8 +371,20 @@ def generate_launch_description():  # pylint: disable=too-many-locals
                     "Fuse scan constraints into RTAB-Map when sensor timestamps are synchronized"
                 ),
             ),
+            DeclareLaunchArgument(
+                "use_dlio_odom",
+                default_value="false",
+                description=(
+                    "Enable 3D GPU LiDAR + Intel oneAPI DLIO (dlio_ros2) for simulated odometry"
+                ),
+            ),
+            DeclareLaunchArgument("dlio_params_file", default_value=default_dlio_params),
+            DeclareLaunchArgument("dlio_backend", default_value="auto"),
+            DeclareLaunchArgument("dlio_points_topic", default_value="/lidar3d/points"),
+            DeclareLaunchArgument("dlio_imu_topic", default_value="/imu"),
             starting_message,
             simulator,
+            dlio_odom,
             rgbd_bridge,
             rgbd_sync,
             depth_to_cloud,

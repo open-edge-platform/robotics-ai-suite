@@ -1,0 +1,153 @@
+/* SPDX-FileCopyrightText: (C) 2026 Intel Corporation */
+/* SPDX-License-Identifier: Apache-2.0 */
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.cols1 {
+  grid-template-columns: 1fr;
+}
+
+.cols2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cols3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cols4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 996px) {
+  .cols3,
+  .cols4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .cols2,
+  .cols3,
+  .cols4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem;
+  border-radius: 10px;
+  border: 1px solid #1e2a4a;
+  background: #0d132b;
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+  transition:
+    border-color 0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.stretchedLink {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.cardBody a {
+  position: relative;
+  z-index: 2;
+}
+
+.clickable:hover {
+  border-color: var(--geti-color-aqua, #00aeef);
+  background: #111938;
+  text-decoration: none;
+  color: var(--ifm-font-color-base);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 174, 239, 0.14);
+}
+
+.alignCenter {
+  text-align: center;
+  align-items: center;
+}
+
+.cardImageWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 140px;
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  border-radius: 6px;
+}
+
+.cardImage {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.cardTitle {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ifm-heading-color);
+  margin-bottom: 0.5rem;
+}
+
+.cardBody {
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.cardBody p:last-child {
+  margin-bottom: 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2em 0.6em;
+  margin-right: 0.35rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+.badge_primary {
+  background: #0071c5;
+  color: #ffffff;
+}
+
+.badge_info {
+  background: #00aeef;
+  color: #0b1220;
+}
+
+.badge_secondary {
+  background: #4b5563;
+  color: #ffffff;
+}
+
+.badge_success {
+  background: #15803d;
+  color: #ffffff;
+}
+
+.badge_dark {
+  background: #1f2937;
+  color: #f9fafb;
+  border: 1px solid #374151;
+}

@@ -10,24 +10,22 @@ Complete the [Getting Started](../../../platform_foundation/getting_started.md) 
 
 ## Install OpenVINO™ tutorial packages
 
-::::{tab-set}
-:::{tab-item} **Jazzy**
-:sync: jazzy
+<Tabs groupId="humble-jazzy">
+<TabItem value="jazzy" label="Jazzy">
 
 ```bash
 sudo apt install ros-jazzy-segmentation-realsense-tutorial
 ```
 
-:::
-:::{tab-item} **Humble**
-:sync: humble
+</TabItem>
+<TabItem value="humble" label="Humble">
 
 ```bash
 sudo apt install ros-humble-segmentation-realsense-tutorial
 ```
 
-:::
-::::
+</TabItem>
+</Tabs>
 
 ## Run Demo with RealSense Camera Topic Input
 
@@ -45,8 +43,9 @@ Run one of the following commands to launch the segmentation tutorial with a spe
   ros2 launch segmentation_realsense_tutorial openvino_segmentation.launch.py device:=CPU
   ```
 
-> [!NOTE]
-> If no device is specified, the GPU is selected by default as inference engine.
+:::note
+If no device is specified, the GPU is selected by default as inference engine.
+:::
 
 Once the tutorial is started, the ``deeplabv3`` model is downloaded, converted into IR files,
 and the inference process begins, utilizing the input from the RealSense camera.
@@ -56,4 +55,4 @@ To exit the application, press ``Ctrl-c`` in the terminal where the launch scrip
 ### Troubleshooting
 
 For general robot issues, refer to
-the [troubleshooting guide](../../../resources/troubleshooting).
+the [troubleshooting guide](../../../resources/troubleshooting.md).

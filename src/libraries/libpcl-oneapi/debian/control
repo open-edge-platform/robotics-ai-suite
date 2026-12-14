@@ -1,0 +1,565 @@
+Source: pcl
+Maintainer: Debian Science Maintainers <debian-science-maintainers@lists.alioth.debian.org>
+Uploaders: Jochen Sprickerhof <jspricke@debian.org>,
+	   Leopold Palomo-Avellaneda <leo@alaxarxa.net>
+Section: libs
+Priority: optional
+Build-Depends: debhelper-compat (= 13),
+               cmake,
+               lld,
+	       clang [mipsel armel armhf],
+	       python3-sphinx,
+	       libboost-system-dev,
+	       libboost-filesystem-dev,
+	       libboost-thread-dev,
+	       libboost-date-time-dev,
+	       libboost-iostreams-dev,
+	       libeigen3-dev (>= 3.4.0), libyaml-cpp-dev,
+	       libvtk9-dev,
+	       libqhull-dev,
+	       libopenni-dev [!s390x !alpha !hppa !hurd-i386 !ia64 !kfreebsd-any !m68k !riscv64 !sh4 !sparc64],
+	       libopenni2-dev [!hurd-i386 !hppa !kfreebsd-any],
+	       libqt5opengl5-dev,
+	       libusb-1.0-0-dev,
+	       freeglut3-dev,
+	       libxmu-dev,
+	       libxi-dev,
+	       libpcap-dev,
+	       libvtk9-qt-dev,
+	       libglew-dev,
+	       libgtest-dev,
+Build-Depends-Indep: doxygen,
+		     doxygen-latex
+Standards-Version: 4.6.2
+Vcs-Browser: https://salsa.debian.org/science-team/pcl
+Vcs-Git: https://salsa.debian.org/science-team/pcl.git
+Rules-Requires-Root: no
+Homepage: https://www.pointclouds.org/
+Description: Point Cloud Library
+ The Point Cloud Library (PCL) is a standalone, large scale, open
+ project for 2D/3D image and point cloud processing.
+ .
+ The PCL framework contains numerous state-of-the art algorithms
+ including filtering, feature estimation, surface reconstruction,
+ registration, model fitting and segmentation.
+
+Package: libpcl-dev
+Architecture: any
+Section: libdevel
+Depends: libboost-all-dev,
+	 libeigen3-dev (>= 3.4.0),
+	 libvtk9-dev,
+	 libqhull-dev,
+	 libvtk9-qt-dev,
+	 libusb-1.0-0-dev,
+	 libopenni-dev [!s390x !alpha !hppa !hurd-i386 !ia64 !kfreebsd-any !m68k !riscv64 !sh4 !sparc64],
+	 libopenni2-dev [!hurd-i386 !hppa !kfreebsd-any],
+	 libpcl-apps1.15 (= ${binary:Version}),
+	 libpcl-common1.15 (= ${binary:Version}),
+	 libpcl-features1.15 (= ${binary:Version}),
+	 libpcl-filters1.15 (= ${binary:Version}),
+	 libpcl-io1.15 (= ${binary:Version}),
+	 libpcl-kdtree1.15 (= ${binary:Version}),
+	 libpcl-keypoints1.15 (= ${binary:Version}),
+	 libpcl-ml1.15 (= ${binary:Version}),
+	 libpcl-octree1.15 (= ${binary:Version}),
+	 libpcl-outofcore1.15 (= ${binary:Version}),
+	 libpcl-people1.15 (= ${binary:Version}),
+	 libpcl-recognition1.15 (= ${binary:Version}),
+	 libpcl-registration1.15 (= ${binary:Version}),
+	 libpcl-sample-consensus1.15 (= ${binary:Version}),
+	 libpcl-search1.15 (= ${binary:Version}),
+	 libpcl-segmentation1.15 (= ${binary:Version}),
+	 libpcl-stereo1.15 (= ${binary:Version}),
+	 libpcl-surface1.15 (= ${binary:Version}),
+	 libpcl-tracking1.15 (= ${binary:Version}),
+	 libpcl-visualization1.15 (= ${binary:Version}),
+	 ${misc:Depends}
+Suggests: libpcl-doc
+Breaks: libvtk6-dev,
+        libvtk6-java,
+        libvtk6-jni,
+        libvtk6-qt-dev,
+Description: ${source:Synopsis} - development files
+ ${source:Extended-Description}
+ .
+ This package contains development files (headers and shared library
+ symbolic link).
+
+Package: libpcl-oneapi-dev
+Architecture: any
+Section: libdevel
+Depends: libpcl-dev (= ${binary:Version}),
+	 libflann-oneapi-dev (>= 1.9.2-5),
+	 libpcl-oneapi-common1.15 (= ${binary:Version}),
+	 libpcl-oneapi-features1.15 (= ${binary:Version}),
+	 libpcl-oneapi-filters1.15 (= ${binary:Version}),
+	 libpcl-oneapi-kdtree1.15 (= ${binary:Version}),
+	 libpcl-oneapi-octree1.15 (= ${binary:Version}),
+	 libpcl-oneapi-registration1.15 (= ${binary:Version}),
+	 libpcl-oneapi-sample-consensus1.15 (= ${binary:Version}),
+	 libpcl-oneapi-search1.15 (= ${binary:Version}),
+	 libpcl-oneapi-segmentation1.15 (= ${binary:Version}),
+	 libpcl-oneapi-surface1.15 (= ${binary:Version}),
+	 ${misc:Depends}
+Description: ${source:Synopsis} - oneAPI development files
+ ${source:Extended-Description}
+ .
+ This package contains development files (headers and shared library
+ symbolic links) for Intel(R) oneAPI accelerated PCL modules.
+
+Package: libpcl-apps1.15
+Architecture: any
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends}
+Description: ${source:Synopsis} - apps library
+ ${source:Extended-Description}
+ .
+ This package contains the libraries needed to run applications depending
+ on PCL apps.
+
+Package: libpcl-common1.15
+Architecture: any
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends}
+Description: ${source:Synopsis} - common library
+ ${source:Extended-Description}
+ .
+ This package contains the PCL common library.
+
+Package: libpcl-features1.15
+Architecture: any
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends}
+Description: ${source:Synopsis} - features library
+ ${source:Extended-Description}
+ .
+ This package contains the PCL features library.
+
+Package: libpcl-filters1.15
+Architecture: any
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends}
+Description: ${source:Synopsis} - filters library
+ ${source:Extended-Description}
+ .
+ This package contains the PCL filters library.
+
+Package: libpcl-io1.15
+Architecture: any
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends}
+Description: ${source:Synopsis} - I/O library
+ ${source:Extended-Description}
+ .
+ This package contains the libraries needed to run applications
+ depending on PCL io.
+
+Package: libpcl-kdtree1.15
+Architecture: any
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends}
+Description: ${source:Synopsis} - kdtree library
+ ${source:Extended-Description}
+ .
+ This package contains the PCL kdtree library.
+
+Package: libpcl-keypoints1.15
+Architecture: any
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends}
+Description: ${source:Synopsis} - keypoints library
+ ${source:Extended-Description}
+ .
+ This package contains the PCL keypoints library.
+
+Package: libpcl-ml1.15
+Architecture: any
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends}
+Description: ${source:Synopsis} - ml library
+ ${source:Extended-Description}
+ .
+ This package contains the PCL ml library.
+
+Package: libpcl-octree1.15
+Architecture: any
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends}
+Description: ${source:Synopsis} - octree library
+ ${source:Extended-Description}
+ .
+ This package contains the PCL octree library.
+
+Package: libpcl-outofcore1.15
+Architecture: any
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+	 ${misc:Depends}
+Description: ${source:Synopsis} - outofcore library
+ ${source:Extended-Description}
+ .
+ This package contains the libraries needed to run applications
+ depending on PCL outofcore.
+
+Package: libpcl-people1.15
+Architecture: any
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+	 ${misc:Depends}
+Description: ${source:Synopsis} - people library
+ ${source:Extended-Description}
+ .
+ This package contains the libraries needed to run applications
+ depending on PCL people.
+
+Package: libpcl-recognition1.15
+Architecture: any
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+    	 ${misc:Depends}
+Description: ${source:Synopsis} - recognition library
+ ${source:Extended-Description}
+ .
+ This package contains the libraries needed to run applications
+ depending on PCL recognition.
+
+Package: libpcl-registration1.15
+Architecture: any
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends}
+Description: ${source:Synopsis} - registration library
+ ${source:Extended-Description}
+ .
+ This package contains the PCL registration library.
+
+Package: libpcl-sample-consensus1.15
+Architecture: any
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends}
+Description: ${source:Synopsis} - sample consensus library
+ ${source:Extended-Description}
+ .
+ This package contains the PCL sample consensus library.
+
+Package: libpcl-search1.15
+Architecture: any
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends}
+Description: ${source:Synopsis} - search library
+ ${source:Extended-Description}
+ .
+ This package contains the PCL search library.
+
+Package: libpcl-segmentation1.15
+Architecture: any
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends}
+Description: ${source:Synopsis} - segmentation library
+ ${source:Extended-Description}
+ .
+ This package contains the PCL segmentation library.
+
+Package: libpcl-stereo1.15
+Architecture: any
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends}
+Description: ${source:Synopsis} - stereo library
+ ${source:Extended-Description}
+ .
+ This package contains the PCL stereo library.
+
+Package: libpcl-surface1.15
+Architecture: any
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends}
+Description: ${source:Synopsis} - surface library
+ ${source:Extended-Description}
+ .
+ This package contains the PCL surface library.
+
+Package: libpcl-tracking1.15
+Architecture: any
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends}
+Description: ${source:Synopsis} - tracking library
+ ${source:Extended-Description}
+ .
+ This package contains the PCL tracking library.
+
+Package: libpcl-visualization1.15
+Architecture: any
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends}
+Description: ${source:Synopsis} - visualization library
+ ${source:Extended-Description}
+ .
+ This package contains the PCL visualization library.
+
+Package: pcl-tools
+Architecture: any
+Section: science
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Multi-Arch: foreign
+Description: ${source:Synopsis} - point cloud processing tools
+ ${source:Extended-Description}
+ .
+ This package gathers tools bundled with PCL to process point clouds.
+
+Package: libpcl-doc
+Architecture: all
+Section: doc
+Depends: ${misc:Depends}, libjs-jquery
+Multi-Arch: foreign
+Description: ${source:Synopsis} - documentation
+ ${source:Extended-Description}
+ .
+ This package contains the Doxygen generated documentation.
+
+Package: libpcl-oneapi-common1.15
+Architecture: amd64
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends},  libze1 | level-zero, intel-opencl-icd, libze-intel-gpu1,
+Description: Data Parallel C++ enabled Point Cloud Library - common library
+ The Point Cloud Library (PCL) is a standalone, large scale, open
+ project for 2D/3D image and point cloud processing.
+ .
+ The PCL framework contains numerous state-of-the art algorithms
+ including filtering, feature estimation, surface reconstruction,
+ registration, model fitting and segmentation optimized using Intel(R) oneAPI.
+
+Package: libpcl-oneapi-features1.15
+Architecture: any
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends},  libze1 | level-zero, intel-opencl-icd, libze-intel-gpu1,
+Description: Point Cloud Library - features library
+ The Point Cloud Library (PCL) is a standalone, large scale, open
+ project for 2D/3D image and point cloud processing.
+ .
+ The PCL framework contains numerous state-of-the art algorithms
+ including filtering, feature estimation, surface reconstruction,
+ registration, model fitting and segmentation optimized using Intel(R) oneAPI.
+ .
+ This package contains the PCL features library.
+
+Package: libpcl-oneapi-filters1.15
+Architecture: amd64
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends},  libze1 | level-zero, intel-opencl-icd, libze-intel-gpu1,
+Description: Data Parallel C++ enabled Point Cloud Library - filters library
+ The Point Cloud Library (PCL) is a standalone, large scale, open
+ project for 2D/3D image and point cloud processing.
+ .
+ The PCL framework contains numerous state-of-the art algorithms
+ including filtering, feature estimation, surface reconstruction,
+ registration, model fitting and segmentation optimized using Intel(R) oneAPI.
+
+Package: libpcl-oneapi-registration1.15
+Architecture: amd64
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends},  libze1 | level-zero, intel-opencl-icd, libze-intel-gpu1,
+Description: Data Parallel C++ enabled Point Cloud Library - registration library
+ The Point Cloud Library (PCL) is a standalone, large scale, open
+ project for 2D/3D image and point cloud processing.
+ .
+ The PCL framework contains numerous state-of-the art algorithms
+ including filtering, feature estimation, surface reconstruction,
+ registration, model fitting and segmentation optimized using Intel(R) oneAPI.
+
+Package: libpcl-oneapi-sample-consensus1.15
+Architecture: amd64
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends},  libze1 | level-zero, intel-opencl-icd, libze-intel-gpu1,
+Description: Data Parallel C++ enabled Point Cloud Library - sample consensus library
+ The Point Cloud Library (PCL) is a standalone, large scale, open
+ project for 2D/3D image and point cloud processing.
+ .
+ The PCL framework contains numerous state-of-the art algorithms
+ including filtering, feature estimation, surface reconstruction,
+ registration, model fitting and segmentation optimized using Intel(R) oneAPI.
+
+Package: libpcl-oneapi-kdtree1.15
+Architecture: amd64
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends}, libflann-oneapi1.9 (>= 1.9.2-5)
+Description: Data Parallel C++ enabled Point Cloud Library - kdtree library
+ The Point Cloud Library (PCL) is a standalone, large scale, open
+ project for 2D/3D image and point cloud processing.
+ .
+ The PCL framework contains numerous state-of-the art algorithms
+ including filtering, feature estimation, surface reconstruction,
+ registration, model fitting and segmentation optimized using Intel(R) oneAPI.
+
+Package: libpcl-oneapi-octree1.15
+Architecture: amd64
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends},  libze1 | level-zero, intel-opencl-icd, libze-intel-gpu1,
+Description: Data Parallel C++ enabled Point Cloud Library - octree library
+ The Point Cloud Library (PCL) is a standalone, large scale, open
+ project for 2D/3D image and point cloud processing.
+ .
+ The PCL framework contains numerous state-of-the art algorithms
+ including filtering, feature estimation, surface reconstruction,
+ registration, model fitting and segmentation optimized using Intel(R) oneAPI.
+
+Package: libpcl-oneapi-segmentation1.15
+Architecture: amd64
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends},  libze1 | level-zero, intel-opencl-icd, libze-intel-gpu1,
+Description: Data Parallel C++ enabled Point Cloud Library - segmentation library
+ The Point Cloud Library (PCL) is a standalone, large scale, open
+ project for 2D/3D image and point cloud processing.
+ .
+ The PCL framework contains numerous state-of-the art algorithms
+ including filtering, feature estimation, surface reconstruction,
+ registration, model fitting and segmentation optimized using Intel(R) oneAPI.
+
+Package: libpcl-oneapi-surface1.15
+Architecture: amd64
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends},  libze1 | level-zero, intel-opencl-icd, libze-intel-gpu1,
+Description: Data Parallel C++ enabled Point Cloud Library - surface library
+ The Point Cloud Library (PCL) is a standalone, large scale, open
+ project for 2D/3D image and point cloud processing.
+ .
+ The PCL framework contains numerous state-of-the art algorithms
+ including filtering, feature estimation, surface reconstruction,
+ registration, model fitting and segmentation optimized using Intel(R) oneAPI.
+
+Package: libpcl-oneapi-search1.15
+Architecture: amd64
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${shlibs:Depends},
+         ${misc:Depends},  libze1 | level-zero, intel-opencl-icd, libze-intel-gpu1,
+Description: Data Parallel C++ enabled Point Cloud Library - search library
+ The Point Cloud Library (PCL) is a standalone, large scale, open
+ project for 2D/3D image and point cloud processing.
+ .
+ The PCL framework contains numerous state-of-the art algorithms
+ including filtering, feature estimation, surface reconstruction,
+ registration, model fitting and segmentation optimized using Intel(R) oneAPI.
+
+Package: libpcl-oneapi
+Architecture: any
+Depends:
+	 libpcl-apps1.15 (= ${binary:Version}),
+	 libpcl-common1.15 (= ${binary:Version}),
+	 libpcl-features1.15 (= ${binary:Version}),
+	 libpcl-filters1.15 (= ${binary:Version}),
+	 libpcl-io1.15 (= ${binary:Version}),
+	 libpcl-kdtree1.15 (= ${binary:Version}),
+	 libpcl-keypoints1.15 (= ${binary:Version}),
+	 libpcl-ml1.15 (= ${binary:Version}),
+	 libpcl-octree1.15 (= ${binary:Version}),
+	 libpcl-outofcore1.15 (= ${binary:Version}),
+	 libpcl-people1.15 (= ${binary:Version}),
+	 libpcl-recognition1.15 (= ${binary:Version}),
+	 libpcl-registration1.15 (= ${binary:Version}),
+	 libpcl-sample-consensus1.15 (= ${binary:Version}),
+	 libpcl-search1.15 (= ${binary:Version}),
+	 libpcl-segmentation1.15 (= ${binary:Version}),
+	 libpcl-stereo1.15 (= ${binary:Version}),
+	 libpcl-surface1.15 (= ${binary:Version}),
+	 libpcl-tracking1.15 (= ${binary:Version}),
+	 libpcl-visualization1.15 (= ${binary:Version}),
+	 libpcl-oneapi-common1.15 (= ${binary:Version}),
+	 libpcl-oneapi-features1.15 (= ${binary:Version}),
+	 libpcl-oneapi-filters1.15 (= ${binary:Version}),
+	 libpcl-oneapi-kdtree1.15 (= ${binary:Version}),
+	 libpcl-oneapi-octree1.15 (= ${binary:Version}),
+	 libpcl-oneapi-registration1.15 (= ${binary:Version}),
+	 libpcl-oneapi-sample-consensus1.15 (= ${binary:Version}),
+	 libpcl-oneapi-search1.15 (= ${binary:Version}),
+	 libpcl-oneapi-segmentation1.15 (= ${binary:Version}),
+	 libpcl-oneapi-surface1.15 (= ${binary:Version}),
+	 intel-opencl-icd,
+	 libze1 | level-zero,
+	 libze-intel-gpu1,
+	 ${misc:Depends}
+Description: Point Cloud Library - Intel(R) oneapi point cloud processing meta-package
+ .
+ This meta-package gathers Standard and  Intel oneapi PCL runtime libraryto process point clouds.
+
+Package: pcl-oneapi-test
+Architecture: amd64
+Section: science
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Multi-Arch: foreign
+Description: Point Cloud Library - Intel(R) oneapi point cloud processing testsuite
+ The Point Cloud Library (PCL) is a standalone, large scale, open
+ project for 2D/3D image and point cloud processing.
+ .
+ The PCL framework contains numerous state-of-the art algorithms
+ including filtering, feature estimation, surface reconstruction,
+ registration, model fitting and segmentation.
+ .
+ This package gathers googletest bundled with PCL to process point clouds.
+
+Package: pcl-oneapi-tutorials
+Architecture: any
+Depends: ${misc:Depends}, libpcl-oneapi-dev (>= ${binary:Version}), intel-opencl-icd, libze1 | level-zero, libze-intel-gpu1,
+Description: Point Cloud Library - Intel(R) oneapi point cloud processing tutorials
+ The Point Cloud Library (PCL) is a standalone, large scale, open
+ project for 2D/3D image and point cloud processing.
+ .
+ The PCL framework contains numerous state-of-the art algorithms
+ including filtering, feature estimation, surface reconstruction,
+ registration, model fitting and segmentation.
+ .
+ This package gathers Intel(R) oneapi tutorials bundled with PCL to process point clouds.

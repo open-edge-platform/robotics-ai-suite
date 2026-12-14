@@ -32,14 +32,13 @@ robustness and accuracy of feature matching, while also being optimized for real
 
 **More Information:**
 
-- Full paper: <https://arxiv.org/pdf/2306.13643>
-- Github link: <https://github.com/cvg/LightGlue>
+- Full paper: [https://arxiv.org/pdf/2306.13643](https://arxiv.org/pdf/2306.13643)
+- Github link: [https://github.com/cvg/LightGlue](https://github.com/cvg/LightGlue)
 
 ## Model Conversion
 
 The LightGlue model is trained using PyTorch but can achieve optimized inference performance on Intel devices using OpenVINO™.
 To enable this, the PyTorch model must first be converted to the OpenVINO™ IR format. This process is done in two stages: first converting to ONNX, and then converting to IR format.
-
 
 ### Export LightGlue to ONNX
 
@@ -69,9 +68,10 @@ python dynamo.py export --output weights/superpoint_lightglue_pipeline_static.on
 
 #### Ensure OpenVINO™ is Installed
 
-> [!NOTE]
-> Make sure OpenVINO™ is installed by following the guide:
-> [Install OpenVINO™ via pip](../index.md)
+:::note
+Make sure OpenVINO™ is installed by following the guide:
+[Install OpenVINO™ via pip](../index.md)
+:::
 
 Once the model is in ONNX format, it can be converted to OpenVINO™'s Intermediate Representation (IR) format using OpenVINO™’s command-line model conversion tool, `ovc`.
 

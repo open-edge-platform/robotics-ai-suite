@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>dlio</name>
+  <version>1.0.0</version>
+  <description>Pure C++17 Direct LiDAR-Inertial Odometry (DLIO) library with Intel oneAPI SYCL acceleration.</description>
+  <maintainer email="eci-maintainer@intel.com">Intel Robotics Team</maintainer>
+  <license>Apache-2.0</license>
+  <license>MIT</license>
+  <license>BSD-2-Clause</license>
+
+  <buildtool_depend>cmake</buildtool_depend>
+
+  <export>
+    <build_type>cmake</build_type>
+  </export>
+</package>

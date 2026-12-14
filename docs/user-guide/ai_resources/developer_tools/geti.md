@@ -5,13 +5,12 @@ It accelerates building the perception models a robot relies on — object detec
 
 Explore the source, documentation, and installation instructions:
 
-::::{grid} 1
+<Grid columns="1">
 
-:::{grid-item-card} **Geti™ on GitHub**
-:link: https://github.com/open-edge-platform/geti
-:link-type: url
-:link-alt: clickable cards
+<GridCard title="Geti™ on GitHub" href="https://github.com/open-edge-platform/geti">
 
 Explore the Geti™ repository on GitHub for source code, documentation, installation instructions, and release packages.
-:::
-::::
+
+</GridCard>
+
+</Grid>
