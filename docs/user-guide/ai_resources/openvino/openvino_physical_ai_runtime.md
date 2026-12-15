@@ -3,7 +3,7 @@ OpenVINO™ Physical AI is a runtime that unifies cameras, robots, and policy in
 
 It closes the perception-to-action loop at runtime, turning sensor and robot-state observations into actions with low latency for learned manipulation and task execution on real hardware.
 
-Explore the source, documentation, and installation instructions:
+Start with the [Physical AI Runtime documentation](../../physical-ai/runtime/index.md) for installation and deployment guides, or explore the source on GitHub:
 
 <Grid columns="1">
 

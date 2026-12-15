@@ -73,6 +73,10 @@ jobs:
         working-directory: docs/website
         run: npm ci
 
+      - name: Sync Physical AI docs
+        working-directory: docs/website
+        run: node scripts/sync-physical-ai-docs.js --ci --cache-dir "$RUNNER_TEMP/physical-ai-docs"
+
       - name: Build Docusaurus website
         working-directory: docs/website
         env:

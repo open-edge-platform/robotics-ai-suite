@@ -5,6 +5,7 @@ const { themes } = require("prism-react-renderer");
 
 const legacyRedirects = require("./plugins/legacy-redirects");
 const remarkAiActions = require("./plugins/llms-text/remark-ai-actions");
+const remarkRewritePhysicalAiLinks = require("./plugins/rewrite-physical-ai-links");
 const configBaseUrl = (process.env.BASE_URL || "/").replace(/\/?$/, "/");
 
 // Header text for the generated llms.txt (see plugins/llms-text).
@@ -17,6 +18,18 @@ const LLMS_SIDEBARS_CONFIG = {
     title: "Development Stack",
     description:
       "The layered bring-up stack: development kits, OS setup, real-time, middleware, sensors, models, and frameworks.",
+  },
+  physicalAiStudioSidebar: {
+    title: "Physical AI Studio",
+    description: "Studio installation, tutorials, and workflow guides.",
+  },
+  physicalAiTrainingSidebar: {
+    title: "Physical AI Training",
+    description: "Guides to training, evaluating, and exporting robot policies.",
+  },
+  physicalAiRuntimeSidebar: {
+    title: "OpenVINO Physical AI Runtime",
+    description: "Runtime deployment guides and robot, camera, and policy catalogs.",
   },
   blueprintsSidebar: {
     title: "Hardware Blueprints",
@@ -122,8 +135,15 @@ async function createConfig() {
           exclude: [
             "README.md",
             "**/fragment_*.md",
+            "**/feature_plans/**",
           ],
-          remarkPlugins: [remarkMath, remarkAiActions],
+          beforeDefaultRemarkPlugins: [
+            remarkRewritePhysicalAiLinks,
+          ],
+          remarkPlugins: [
+            remarkMath,
+            remarkAiActions,
+          ],
           rehypePlugins: [rehypeKatex],
         },
         blog: false,
@@ -138,6 +158,14 @@ async function createConfig() {
   ],
 
   plugins: [
+    function symlinkSupport() {
+      return {
+        name: "symlink-support",
+        configureWebpack() {
+          return { resolve: { symlinks: false } };
+        },
+      };
+    },
     legacyRedirects,
     require.resolve("./plugins/site-search"),
     require.resolve("./plugins/model-routes.js"),

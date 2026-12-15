@@ -36,7 +36,7 @@ export const AiToolKits = () => {
         <div className={styles.primaryPanel}>
           <InfoCard
             title="Physical AI"
-            link="/development-stack/ai_resources/physical-ai/index.html"
+            link="/development-stack/physical-ai/"
             description="Perception to action for robot tasks"
             imageSrc={PhysicalAI}
             logos={[PhysicalAIFramework, PhysicalAIStudio, OpenVINO]}

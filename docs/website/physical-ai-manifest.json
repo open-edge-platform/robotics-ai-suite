@@ -1,0 +1,46 @@
+{
+  "sources": [
+    {
+      "id": "studio",
+      "repo": "https://github.com/MarkRedeman/physical-ai-studio",
+      "ref": "mark/robotics-ai-suite-docs",
+      "localPath": "../physical-ai-studio",
+      "localEnv": "STUDIO_DIR",
+      "targets": [
+        {
+          "from": "application/docs",
+          "to": "studio",
+          "required": true
+        },
+        {
+          "from": "library/docs",
+          "to": "training",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "runtime",
+      "repo": "https://github.com/MarkRedeman/physicalai",
+      "ref": "mark/robotics-ai-suite-docs",
+      "localPath": "../physicalai",
+      "localEnv": "PHYSICALAI_DIR",
+      "targets": [
+        {
+          "from": "docs",
+          "to": "runtime",
+          "required": true
+        },
+        {
+          "from": "plugins",
+          "to": "runtime",
+          "kind": "plugin-docs",
+          "kinds": ["robots", "cameras"],
+          "files": ["README.md", "TROUBLESHOOTING.md"],
+          "subdir": "docs",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

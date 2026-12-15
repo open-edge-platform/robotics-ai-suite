@@ -8,8 +8,9 @@ const { stripFrontMatter } = require("../../src/utils/markdown");
 const guideRoot = fs.realpathSync(path.resolve(__dirname, "../../../user-guide"));
 
 function readMarkdown(filename, ancestors = []) {
+  const resolved = path.resolve(filename);
   const source = fs.realpathSync(filename);
-  if (!source.startsWith(guideRoot + path.sep) || ancestors.includes(source)) {
+  if (!resolved.startsWith(guideRoot + path.sep) || ancestors.includes(source)) {
     throw new Error(`Invalid Markdown include: ${filename}`);
   }
   const imports = new Map();
@@ -25,7 +26,7 @@ function readMarkdown(filename, ancestors = []) {
     if (fence) return [line];
     const imported = line.match(/^import\s+(\w+)\s+from\s+(["'])(\.\.?\/[^"']+\.mdx?)\2;?\s*$/);
     if (imported) {
-      imports.set(imported[1], path.resolve(path.dirname(source), imported[3]));
+      imports.set(imported[1], path.resolve(path.dirname(resolved), imported[3]));
       return [];
     }
     const tag = line.match(/^\s*<(\w+)\s*\/>\s*$/);

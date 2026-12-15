@@ -3,7 +3,7 @@
 
 It streamlines the path from teleoperated demonstrations to trained manipulation policies, so you can capture data, train, and deploy learned robot skills without stitching together bespoke tooling.
 
-Explore the source, documentation, and installation instructions:
+Start with the [Physical AI Studio documentation](../physical-ai/studio/index.md) for installation, tutorials, and workflow guides, or explore the source on GitHub:
 
 <Grid columns="1">
 

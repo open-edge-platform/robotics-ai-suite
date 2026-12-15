@@ -23,6 +23,7 @@ const ROUTES = [
   { path: "/development-stack/ai-suite-robotics/", hydrated: true },
   { path: "/development-stack/hardware_blueprints/", hydrated: true },
   { path: "/development-stack/platform_foundation/getting_started/step_by_step/", hydrated: true },
+  { path: "/development-stack/physical-ai/runtime/", hydrated: true },
 ];
 
 const BROWSERS = [
@@ -196,6 +197,9 @@ async function checkSite(browser, testUrl, origin) {
       } else {
         console.log("  ✓ IGHF <html> classes and shared footer preserved across doc SPA navigation");
       }
+
+      await checkDocumentationPicker(page, testUrl);
+      console.log("  ✓ Documentation picker switches sidebars on desktop and mobile");
     }
     console.log("");
   }
@@ -214,6 +218,96 @@ async function checkSite(browser, testUrl, origin) {
   } else {
     console.log("✅ Website regression checks passed!");
   }
+}
+
+async function checkDocumentationPicker(page, testUrl) {
+  const docs = new URL("development-stack/", testUrl.replace(/\/?$/, "/"));
+  const sidebar = page.getByRole("navigation", { name: "Docs sidebar" });
+  const productTabs = page.locator('[role="tablist"][aria-label="Product"]:visible');
+  const suiteTab = productTabs.getByRole("tab", { name: "Robotics AI Suite", exact: true });
+  const physicalAiTab = productTabs.getByRole("tab").nth(1);
+
+  const waitForPage = async (path, title) => {
+    const target = new URL(path, docs).href.replace(/\/$/, "");
+    await page.waitForURL((url) => url.href.replace(/\/$/, "") === target, { timeout: 10000 });
+    await page.waitForFunction(
+      (expected) => document.querySelector("main h1")?.textContent?.trim() === expected,
+      title,
+      { timeout: 10000 },
+    );
+  };
+
+  const openProductMenu = async () => {
+    const menu = page.locator('[role="menu"][aria-label="Physical AI products"]:visible');
+    if (!(await menu.isVisible())) {
+      await physicalAiTab.click();
+    }
+    await menu.waitFor({ state: "visible", timeout: 10000 });
+    return menu;
+  };
+
+  const goToProduct = async (label, path, title) => {
+    const menu = await openProductMenu();
+    await menu.getByRole("menuitem", { name: label, exact: true }).click();
+    await waitForPage(path, title);
+  };
+
+  const goToSuite = async () => {
+    await suiteTab.click();
+    await waitForPage("ai-suite-robotics/", "Robotics AI Suite");
+  };
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+
+  const menu = await openProductMenu();
+  if (!(await menu.getByRole("menuitem", { name: "Robotics AI Suite", exact: true }).isVisible())) {
+    throw new Error("Expected the product dropdown menu to include Robotics AI Suite");
+  }
+  await physicalAiTab.click();
+
+  const topLevelCarets = sidebar.locator(
+    ".theme-doc-sidebar-menu > .theme-doc-sidebar-item-category > .menu__list-item-collapsible > .menu__caret",
+  );
+  for (const [label, path, title] of [
+    ["Physical AI Studio", "physical-ai/studio/", "Physical AI Studio"],
+    ["Physical AI Learning", "physical-ai/training/", "Physical AI Learning"],
+    ["Physical AI Runtime", "physical-ai/runtime/", "Physical AI Runtime"],
+  ]) {
+    await goToProduct(label, path, title);
+    await sidebar.getByRole("link", { name: title, exact: true }).waitFor({ timeout: 10000 });
+    const tabLabel = (await physicalAiTab.innerText()).replace(/\s+/g, " ").trim();
+    if (tabLabel !== title) {
+      throw new Error(`Expected the Physical AI tab to show ${title}, got ${tabLabel}`);
+    }
+    const expandedStates = () => topLevelCarets.evaluateAll((buttons) =>
+      buttons.map((button) => button.getAttribute("aria-expanded")));
+    const initial = await expandedStates();
+    if (initial.length < 2 || initial.some((state) => state !== "true")) {
+      throw new Error(`Expected all top-level ${label} categories to start expanded: ${initial}`);
+    }
+    await topLevelCarets.first().click();
+    if (await topLevelCarets.first().getAttribute("aria-expanded") !== "false") {
+      throw new Error(`Expected the first ${label} category to collapse`);
+    }
+    await topLevelCarets.first().click();
+    const reopened = await expandedStates();
+    if (reopened.some((state) => state !== "true")) {
+      throw new Error(`Opening a ${label} category closed another: ${reopened}`);
+    }
+  }
+  await goToSuite();
+  await sidebar.getByRole("link", { name: "System Requirements", exact: true }).waitFor({ timeout: 10000 });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const toggle = page.getByRole("button", { name: "Toggle navigation bar" });
+  await toggle.click();
+  await goToProduct("Physical AI Learning", "physical-ai/training/", "Physical AI Learning");
+  await toggle.click();
+  const mobileTabLabel = (await physicalAiTab.innerText()).trim();
+  if (!mobileTabLabel.includes("Learning")) {
+    throw new Error(`Expected the mobile Physical AI tab to show Learning, got ${mobileTabLabel}`);
+  }
+  await goToSuite();
 }
 
 run().catch((err) => {

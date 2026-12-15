@@ -45,6 +45,7 @@ function sectionForRelPath(relPath) {
   if (relPath.startsWith("platform_foundation/")) return "Getting Started";
   if (relPath.startsWith("components/")) return "Components";
   if (relPath.startsWith("ai_resources/")) return "AI Toolkits";
+  if (relPath.startsWith("physical-ai/")) return "Physical AI";
   if (relPath.startsWith("resources/")) return "Resources";
   return "Robotics AI Suite";
 }
@@ -52,14 +53,24 @@ function sectionForRelPath(relPath) {
 function walkMarkdown(dir, onFile) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.name.startsWith("_")) continue;
+    // Upstream working notes, not published pages.
+    if (entry.name === "feature_plans") continue;
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
+    // statSync (not entry.isDirectory/isFile) so symlinked guides are followed;
+    // a broken symlink must not abort the whole index.
+    let stats;
+    try {
+      stats = fs.statSync(full);
+    } catch {
+      continue;
+    }
+    if (stats.isDirectory()) {
       walkMarkdown(full, onFile);
     } else if (
-      entry.isFile() &&
+      stats.isFile() &&
       entry.name.endsWith(".md") &&
-      entry.name !== "README.md" &&
-      !entry.name.startsWith("fragment_")
+      !entry.name.startsWith("fragment_") &&
+      full !== path.join(USER_GUIDE_DIR, "README.md")
     ) {
       onFile(full);
     }
@@ -117,7 +128,9 @@ function buildIndex(baseUrl) {
         .relative(USER_GUIDE_DIR, filePath)
         .split(path.sep)
         .join("/");
-      const routePath = rel.replace(/(^|\/)index\.md$/, "$1").replace(/\.md$/, "");
+      const routePath = rel
+        .replace(/(^|\/)(index|README)\.md$/, "$1")
+        .replace(/\.md$/, "");
       const cleanRoute = routePath ? `${routePath.replace(/\/+$/, "")}/` : "";
       const url = `${normBase}${ROUTE_SUBPATH}/${cleanRoute}`;
 

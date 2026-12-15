@@ -773,6 +773,13 @@ html.docs-wrapper[data-theme="dark"] .theme-admonition code {
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
+/* Full-width markdown tables (light and dark) */
+html.docs-wrapper .theme-doc-markdown table {
+  display: table;
+  width: 100%;
+  max-width: 100%;
+}
+
 /* Modern spec tables: rounded shell, horizontal-only dividers, subtle hover */
 html.docs-wrapper[data-theme="dark"] .theme-doc-markdown table {
   border-collapse: separate;
@@ -817,6 +824,15 @@ html.docs-wrapper[data-theme="dark"] .theme-doc-markdown table tbody tr:nth-chil
 
 html.docs-wrapper[data-theme="dark"] .theme-doc-markdown table tbody tr:hover {
   background-color: rgba(56, 189, 248, 0.05);
+}
+
+/* Horizontally scrollable tables on narrow/mobile viewports */
+@media (max-width: 767px) {
+  html.docs-wrapper .theme-doc-markdown table {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+  }
 }
 
 /* Badge row breathing room */

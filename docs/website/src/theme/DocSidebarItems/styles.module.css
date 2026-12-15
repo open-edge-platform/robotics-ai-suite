@@ -1,0 +1,393 @@
+/* SPDX-FileCopyrightText: (C) 2026 Intel Corporation */
+/* SPDX-License-Identifier: Apache-2.0 */
+
+.picker {
+  position: relative;
+  margin: 0.25rem 0 1rem;
+  padding: 0 0 1rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200, #e9e9e9);
+  list-style: none;
+}
+
+.tabList {
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  width: 100%;
+  max-width: 100%;
+  padding: 3px;
+  border: 1px solid var(--ifm-color-emphasis-200, #e2e8f0);
+  border-radius: 11px;
+  background-color: var(--ifm-color-emphasis-100, #f1f5f9);
+  box-sizing: border-box;
+}
+
+.tab {
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.45rem 0.62rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ifm-menu-color, #475569);
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.suiteTab {
+  justify-content: flex-start;
+}
+
+.productTab {
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.tab:hover {
+  background-color: rgba(15, 23, 42, 0.05);
+  color: var(--geti-color-text-primary, #1e293b);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--ifm-color-primary, #0054ae);
+  outline-offset: 1px;
+}
+
+.tabActive {
+  background-color: #ffffff;
+  border-color: rgba(15, 23, 42, 0.08);
+  color: var(--ifm-link-color, #0054ae);
+  box-shadow:
+    0 1px 3px rgba(15, 23, 42, 0.12),
+    0 1px 1px rgba(15, 23, 42, 0.06);
+}
+
+.tabActive:hover {
+  background-color: #ffffff;
+  color: var(--ifm-link-color, #0054ae);
+}
+
+.tabOpen {
+  border-color: rgba(0, 84, 174, 0.32);
+}
+
+.tabLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.tabPrimaryLine {
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tabSecondaryLine {
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  opacity: 0.78;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tabOverviewLine {
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.chevron {
+  flex: 0 0 auto;
+  opacity: 0.75;
+  transition: transform 0.15s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.menu {
+  position: fixed;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 324px;
+  max-width: calc(100vw - 2rem);
+  margin: 0;
+  padding: 0.45rem;
+  border: 1px solid var(--ifm-color-emphasis-200, #e2e8f0);
+  border-radius: 12px;
+  background-color: var(--ifm-background-surface-color, #ffffff);
+  box-shadow:
+    0 14px 32px rgba(15, 23, 42, 0.16),
+    0 2px 8px rgba(15, 23, 42, 0.08);
+  list-style: none;
+  box-sizing: border-box;
+}
+
+.menuSeparator {
+  display: flex;
+  align-items: center;
+  margin: 0.35rem 0.25rem 0.25rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200, #e2e8f0);
+}
+
+.menuGroupLabel {
+  padding: 0 0.3rem;
+  color: var(--ifm-color-emphasis-600, #64748b);
+  font-family: var(--font-body);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.62rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ifm-menu-color, #334155);
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.menuItem:hover {
+  background-color: rgba(15, 23, 42, 0.05);
+  color: var(--geti-color-text-primary, #0f172a);
+}
+
+.menuItem:focus-visible {
+  outline: 2px solid var(--ifm-color-primary, #0054ae);
+  outline-offset: -2px;
+}
+
+.menuItemActive,
+.menuItemActive:hover {
+  background-color: rgba(0, 84, 174, 0.09);
+  border-color: rgba(0, 84, 174, 0.18);
+  color: var(--ifm-link-color, #0054ae);
+}
+
+.logo {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  font-family: var(--font-display, var(--font-body));
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  transition:
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.logo_suite {
+  background: linear-gradient(135deg, #0054ae 0%, #0275d8 100%);
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 84, 174, 0.25);
+}
+
+.logo_studio {
+  background-color: rgba(0, 148, 214, 0.12);
+  border-color: rgba(0, 148, 214, 0.24);
+  color: #0277bd;
+}
+
+.logo_learning {
+  background-color: rgba(22, 207, 177, 0.14);
+  border-color: rgba(13, 148, 136, 0.24);
+  color: #0f766e;
+}
+
+.logo_runtime {
+  background-color: rgba(139, 174, 70, 0.15);
+  border-color: rgba(101, 163, 13, 0.26);
+  color: #4d7c0f;
+}
+
+.menuItemText {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.16rem;
+  min-width: 0;
+}
+
+.menuItemTitle {
+  font-size: 0.83rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: inherit;
+}
+
+.menuItemDescription {
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--ifm-color-emphasis-600, #64748b);
+}
+
+.menuItemActive .menuItemDescription {
+  color: var(--ifm-color-emphasis-700, #475569);
+}
+
+.check {
+  flex: 0 0 auto;
+  margin-left: 0.15rem;
+}
+
+/* Dark theme */
+
+:global(html[data-theme="dark"]) .picker {
+  border-bottom-color: #1a2542;
+}
+
+:global(html[data-theme="dark"]) .tabList {
+  border-color: #1a2542;
+  background-color: #0d132b;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+:global(html[data-theme="dark"]) .tab {
+  color: #94a3b8;
+}
+
+:global(html[data-theme="dark"]) .tab:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+}
+
+:global(html[data-theme="dark"]) .tab:focus-visible {
+  outline-color: #38bdf8;
+}
+
+:global(html[data-theme="dark"]) .tabActive {
+  border-color: rgba(56, 189, 248, 0.34);
+  background: linear-gradient(180deg, #1a2a55 0%, #132043 100%);
+  color: #f8fafc;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+:global(html[data-theme="dark"]) .tabActive:hover {
+  background: linear-gradient(180deg, #1a2a55 0%, #132043 100%);
+  color: #f8fafc;
+}
+
+:global(html[data-theme="dark"]) .tabOpen {
+  border-color: #38bdf8;
+}
+
+:global(html[data-theme="dark"]) .tabActive .chevron {
+  color: #38bdf8;
+  opacity: 1;
+}
+
+:global(html[data-theme="dark"]) .menu {
+  border-color: #1e2a4a;
+  background-color: #0d132b;
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.6),
+    0 2px 8px rgba(0, 0, 0, 0.38);
+}
+
+:global(html[data-theme="dark"]) .menuSeparator {
+  border-top-color: #1c2848;
+}
+
+:global(html[data-theme="dark"]) .menuGroupLabel {
+  color: #64748b;
+}
+
+:global(html[data-theme="dark"]) .menuItem {
+  color: #e2e8f0;
+}
+
+:global(html[data-theme="dark"]) .menuItem:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+:global(html[data-theme="dark"]) .menuItem:focus-visible {
+  outline-color: #38bdf8;
+}
+
+:global(html[data-theme="dark"]) .menuItemActive,
+:global(html[data-theme="dark"]) .menuItemActive:hover {
+  background-color: rgba(56, 189, 248, 0.13);
+  border-color: rgba(56, 189, 248, 0.25);
+  color: #38bdf8;
+}
+
+:global(html[data-theme="dark"]) .menuItemDescription {
+  color: #8b9bb4;
+}
+
+:global(html[data-theme="dark"]) .menuItemActive .menuItemDescription {
+  color: #b4c6de;
+}
+
+:global(html[data-theme="dark"]) .logo_suite {
+  background: linear-gradient(135deg, #0263c7 0%, #0095e8 100%);
+  color: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 149, 232, 0.3);
+}
+
+:global(html[data-theme="dark"]) .logo_studio {
+  background-color: rgba(0, 199, 253, 0.14);
+  border-color: rgba(0, 199, 253, 0.3);
+  color: #38bdf8;
+}
+
+:global(html[data-theme="dark"]) .logo_learning {
+  background-color: rgba(22, 207, 177, 0.14);
+  border-color: rgba(22, 207, 177, 0.3);
+  color: #2dd4bf;
+}
+
+:global(html[data-theme="dark"]) .logo_runtime {
+  background-color: rgba(139, 174, 70, 0.16);
+  border-color: rgba(139, 174, 70, 0.32);
+  color: #a3cc57;
+}
