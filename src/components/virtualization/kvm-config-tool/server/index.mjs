@@ -148,7 +148,7 @@ async function serveStatic(req, res, pathname) {
 
   const relative = decoded === '/' ? 'index.html' : decoded.replace(/^\/+/, '');
   const filePath = path.resolve(STATIC_ROOT, relative);
-  if (filePath !== STATIC_ROOT && !filePath.startsWith(STATIC_ROOT + path.sep)) {
+  if (!filePath.startsWith(STATIC_ROOT + path.sep)) {
     sendText(res, 404, 'Not Found');
     return;
   }

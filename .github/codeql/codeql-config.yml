@@ -1,0 +1,70 @@
+# SPDX-FileCopyrightText: (C) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+name: "CodeQL Config"
+
+# Exclude vendored upstream PCL 1.15.1 and FLANN 1.9.2 trees while continuing
+# to scan Intel's oneAPI extensions (libpcl-oneapi/oneapi, libpcl-oneapi/test/oneapi,
+# libpcl-oneapi/benchmarks, and libflann-oneapi/src/cpp/flann/algorithms/dpcpp).
+paths-ignore:
+  # Vendored upstream PCL 1.15.1 directories
+  - src/libraries/libpcl-oneapi/2d
+  - src/libraries/libpcl-oneapi/apps
+  - src/libraries/libpcl-oneapi/common
+  - src/libraries/libpcl-oneapi/cuda
+  - src/libraries/libpcl-oneapi/doc
+  - src/libraries/libpcl-oneapi/examples
+  - src/libraries/libpcl-oneapi/features
+  - src/libraries/libpcl-oneapi/filters
+  - src/libraries/libpcl-oneapi/geometry
+  - src/libraries/libpcl-oneapi/gpu
+  - src/libraries/libpcl-oneapi/io
+  - src/libraries/libpcl-oneapi/kdtree
+  - src/libraries/libpcl-oneapi/keypoints
+  - src/libraries/libpcl-oneapi/ml
+  - src/libraries/libpcl-oneapi/octree
+  - src/libraries/libpcl-oneapi/outofcore
+  - src/libraries/libpcl-oneapi/people
+  - src/libraries/libpcl-oneapi/recognition
+  - src/libraries/libpcl-oneapi/registration
+  - src/libraries/libpcl-oneapi/sample_consensus
+  - src/libraries/libpcl-oneapi/search
+  - src/libraries/libpcl-oneapi/segmentation
+  - src/libraries/libpcl-oneapi/simulation
+  - src/libraries/libpcl-oneapi/stereo
+  - src/libraries/libpcl-oneapi/surface
+  - src/libraries/libpcl-oneapi/tools
+  - src/libraries/libpcl-oneapi/tracking
+  - src/libraries/libpcl-oneapi/visualization
+  # Vendored upstream PCL unit tests (keep test/oneapi scanned)
+  - src/libraries/libpcl-oneapi/test/2d
+  - src/libraries/libpcl-oneapi/test/common
+  - src/libraries/libpcl-oneapi/test/features
+  - src/libraries/libpcl-oneapi/test/filters
+  - src/libraries/libpcl-oneapi/test/fuzz
+  - src/libraries/libpcl-oneapi/test/geometry
+  - src/libraries/libpcl-oneapi/test/gpu
+  - src/libraries/libpcl-oneapi/test/include
+  - src/libraries/libpcl-oneapi/test/io
+  - src/libraries/libpcl-oneapi/test/kdtree
+  - src/libraries/libpcl-oneapi/test/keypoints
+  - src/libraries/libpcl-oneapi/test/ml
+  - src/libraries/libpcl-oneapi/test/octree
+  - src/libraries/libpcl-oneapi/test/outofcore
+  - src/libraries/libpcl-oneapi/test/people
+  - src/libraries/libpcl-oneapi/test/recognition
+  - src/libraries/libpcl-oneapi/test/registration
+  - src/libraries/libpcl-oneapi/test/sample_consensus
+  - src/libraries/libpcl-oneapi/test/search
+  - src/libraries/libpcl-oneapi/test/segmentation
+  - src/libraries/libpcl-oneapi/test/surface
+  - src/libraries/libpcl-oneapi/test/visualization
+  - src/libraries/libpcl-oneapi/test/test_recognition_ransac_based_ORROctree.cpp
+  # Vendored upstream FLANN 1.9.2 directories (keep algorithms/dpcpp scanned)
+  - src/libraries/libflann-oneapi/src/cpp/flann/ext
+  - src/libraries/libflann-oneapi/src/cpp/flann/io
+  - src/libraries/libflann-oneapi/src/cpp/flann/mpi
+  - src/libraries/libflann-oneapi/src/cpp/flann/nn
+  - src/libraries/libflann-oneapi/src/cpp/flann/util
+  - src/libraries/libflann-oneapi/src/cpp/flann/algorithms/*.h
+  - src/libraries/libflann-oneapi/src/cpp/flann/algorithms/*.cu

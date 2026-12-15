@@ -614,14 +614,18 @@ export const FALLBACK_SKILLS: Skill[] = [
   }
 ];
 
+const HTML_ENTITIES: Record<string, string> = {
+  "&quot;": '"',
+  "&#39;": "'",
+  "&amp;": "&",
+  "&lt;": "<",
+  "&gt;": ">",
+};
+
 function cleanText(str: string): string {
   if (!str) return "";
   return str
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
+    .replace(/&(?:quot|#39|amp|lt|gt);/g, (entity) => HTML_ENTITIES[entity] ?? entity)
     .replace(/\s+/g, " ")
     .trim();
 }

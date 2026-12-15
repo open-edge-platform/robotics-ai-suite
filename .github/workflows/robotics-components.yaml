@@ -64,52 +64,52 @@ jobs:
     name: "ADBSCAN"
     needs: check-changes
     if: ${{ needs.check-changes.outputs.adbscan-changed == 'true' }}
-    uses: "./.github/workflows/robotics-components-adbscan.yaml"
+    uses: "$/.github/workflows/robotics-components-adbscan.yaml"
 
   collaborative-slam:
     name: "Collaborative SLAM"
     needs: check-changes
     if: ${{ needs.check-changes.outputs.collaborative-slam-changed == 'true' }}
-    uses: "./.github/workflows/robotics-components-collaborative-slam.yaml"
+    uses: "$/.github/workflows/robotics-components-collaborative-slam.yaml"
 
   fast-mapping:
     name: "Fast Mapping"
     needs: check-changes
     if: ${{ needs.check-changes.outputs.fast-mapping-changed == 'true' }}
-    uses: "./.github/workflows/robotics-components-fast-mapping.yaml"
+    uses: "$/.github/workflows/robotics-components-fast-mapping.yaml"
 
   groundfloor:
     name: "Groundfloor"
     needs: check-changes
     if: ${{ needs.check-changes.outputs.groundfloor-changed == 'true' }}
-    uses: "./.github/workflows/robotics-components-groundfloor.yaml"
+    uses: "$/.github/workflows/robotics-components-groundfloor.yaml"
 
   its-planner:
     name: "ITS Planner"
     needs: check-changes
     if: ${{ needs.check-changes.outputs.its-planner-changed == 'true' }}
-    uses: "./.github/workflows/robotics-components-its-planner.yaml"
+    uses: "$/.github/workflows/robotics-components-its-planner.yaml"
 
   multicam-demo:
     name: "Multi-Camera Demo"
     needs: check-changes
     if: ${{ needs.check-changes.outputs.multicam-demo-changed == 'true' }}
-    uses: "./.github/workflows/robotics-components-multicam-demo.yaml"
+    uses: "$/.github/workflows/robotics-components-multicam-demo.yaml"
 
   object-detection:
     name: "Object Detection"
     needs: check-changes
     if: ${{ needs.check-changes.outputs.object-detection-changed == 'true' }}
-    uses: "./.github/workflows/robotics-components-object-detection.yaml"
+    uses: "$/.github/workflows/robotics-components-object-detection.yaml"
 
   simulations:
     name: "Simulations"
     needs: check-changes
     if: ${{ needs.check-changes.outputs.simulations-changed == 'true' }}
-    uses: "./.github/workflows/robotics-components-simulations.yaml"
+    uses: "$/.github/workflows/robotics-components-simulations.yaml"
 
   wandering:
     name: "Wandering"
     needs: check-changes
     if: ${{ needs.check-changes.outputs.wandering-changed == 'true' }}
-    uses: "./.github/workflows/robotics-components-wandering.yaml"
+    uses: "$/.github/workflows/robotics-components-wandering.yaml"

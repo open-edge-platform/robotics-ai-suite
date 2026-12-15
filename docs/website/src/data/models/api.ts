@@ -319,12 +319,15 @@ export function detectArchitecture(
 }
 
 function cleanMarkdown(text: string): string {
-  return text
+  let cleaned = text
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") // extract link text
-    .replace(/[*_`]/g, "")                   // remove emphasis and code marks
-    .replace(/<[^>]+>/g, "")                 // remove html tags
-    .replace(/\s+/g, " ")
-    .trim();
+    .replace(/[*_`]/g, "");                  // remove emphasis and code marks
+  let prev: string;
+  do {
+    prev = cleaned;
+    cleaned = cleaned.replace(/<[^>]+>/g, ""); // remove html tags iteratively
+  } while (cleaned !== prev);
+  return cleaned.replace(/\s+/g, " ").trim();
 }
 
 function extractSummary(markdown: string, card?: CardData): string {
