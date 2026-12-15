@@ -23,7 +23,6 @@ jobs:
     permissions:
       actions: read
       contents: read
-      security-events: write
 
     strategy:
       fail-fast: false
@@ -51,7 +50,64 @@ jobs:
           build-mode: ${{ matrix.build-mode }}
           config-file: ./.github/codeql/codeql-config.yml
 
+      # SARIF upload is disabled while GitHub CodeQL Default Setup remains active.
+      # Once Default Setup is disabled in repo settings, restore `security-events: write`,
+      # change `upload: never` to `upload: always`, and remove `upload-database: false`.
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
           category: "/language:${{ matrix.language }}"
+          output: sarif-results
+          upload: never
+          upload-database: false
+
+      - name: Summarize CodeQL results
+        env:
+          LANGUAGE: ${{ matrix.language }}
+        run: |
+          python3 - <<'PY'
+          import glob
+          import json
+          import os
+          from collections import Counter
+
+          lang = os.environ["LANGUAGE"]
+          summary_path = os.environ["GITHUB_STEP_SUMMARY"]
+          sarif_files = sorted(glob.glob("sarif-results/*.sarif"))
+
+          results = []
+          for path in sarif_files:
+              with open(path, encoding="utf-8") as fh:
+                  data = json.load(fh)
+              for run in data.get("runs", []):
+                  for res in run.get("results", []):
+                      rule_id = res.get("ruleId", "unknown")
+                      level = res.get("level", "warning")
+                      msg = (res.get("message", {}).get("text") or "").splitlines()[0]
+                      loc = res.get("locations", [{}])[0].get("physicalLocation", {})
+                      uri = loc.get("artifactLocation", {}).get("uri", "")
+                      line = loc.get("region", {}).get("startLine", "")
+                      results.append((rule_id, level, f"{uri}:{line}" if line else uri, msg))
+
+          lines = [f"### CodeQL Summary (`{lang}`)", ""]
+          if not results:
+              lines.append("No alerts found.")
+          else:
+              lines.append(f"**Total alerts:** {len(results)}")
+              lines.append("")
+              lines.append("#### By Rule")
+              lines.append("| Rule | Count |")
+              lines.append("| :--- | ---: |")
+              for rule_id, count in Counter(r[0] for r in results).most_common():
+                  lines.append(f"| `{rule_id}` | {count} |")
+              lines.append("")
+              lines.append("#### Findings" + (" (first 50)" if len(results) > 50 else ""))
+              lines.append("| Rule | Level | Location | Message |")
+              lines.append("| :--- | :--- | :--- | :--- |")
+              for rule_id, level, loc, msg in results[:50]:
+                  safe_msg = msg.replace("|", "\\|").replace("\n", " ")
+                  lines.append(f"| `{rule_id}` | {level} | `{loc}` | {safe_msg} |")
+
+          with open(summary_path, "a", encoding="utf-8") as out:
+              out.write("\n".join(lines) + "\n")
+          PY
