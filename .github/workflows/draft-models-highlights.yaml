@@ -1,0 +1,163 @@
+---
+name: Draft Model Highlights
+
+on:  # yamllint disable-line rule:truthy
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Maximum models to draft (1-25)
+        required: false
+        default: '5'
+      models:
+        description: Optional comma-separated Hugging Face model IDs
+        required: false
+        default: ''
+      include_description:
+        description: Also draft descriptions
+        type: boolean
+        default: false
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+env:
+  SCRIPT_DIR: .github/scripts/hf-index
+  HIGHLIGHTS_FILE: docs/website/static/models/highlights.json
+  OLLAMA_HOST: http://127.0.0.1:11434
+  OLLAMA_MODEL: qwen3:4b-instruct-2507-q4_K_M
+  OLLAMA_MODEL_DIGEST: 0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0
+  DESCRIBE_LIMIT: ${{ inputs.limit || '5' }}
+
+permissions: {}
+
+jobs:
+  highlight:
+    name: Draft highlights and open PR
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      pull-requests: write
+    services:
+      ollama:
+        image: ollama/ollama:0.11.10@sha256:828f1ca255c720ac19b564e47b79a52419dba40557d258667c3d311c1c3e261b
+        env:
+          HOME: /tmp
+          OLLAMA_HOST: 0.0.0.0:11434
+          OLLAMA_MODELS: /tmp/ollama-models
+        ports:
+          - 127.0.0.1:11434:11434
+        options: >-
+          --user 1001:1001
+          --cap-drop ALL
+          --security-opt no-new-privileges
+          --health-cmd "ollama list"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Validate model limit
+        run: |
+          set -euo pipefail
+          if [[ ! "$DESCRIBE_LIMIT" =~ ^0*([1-9]|1[0-9]|2[0-5])$ ]]; then
+            echo '::error::limit must be an integer between 1 and 25'
+            exit 1
+          fi
+
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020  # v7.0.0
+        with:
+          node-version: 22.21.0
+
+      - name: Prepare branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          pr=$(gh pr list --base main --state open --author 'app/github-actions' \
+            --json number,headRefName,headRepositoryOwner --limit 100 | \
+            jq -r --arg owner "$GITHUB_REPOSITORY_OWNER" '[.[] | select(.headRefName | startswith("bot/model-highlights-")) | select(.headRepositoryOwner.login == $owner)] | first | if . then [.number, .headRefName] | @tsv else empty end')
+          if [[ -n "$pr" ]]; then
+            IFS=$'\t' read -r number branch <<< "$pr"
+            gh auth setup-git
+            git fetch --no-tags origin "refs/heads/$branch"
+            git switch -C "$branch" FETCH_HEAD
+          else
+            number=''
+            branch="bot/model-highlights-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+            git switch -c "$branch" origin/main
+          fi
+          printf 'PR_NUMBER=%s\nBRANCH=%s\n' "$number" "$branch" >> "$GITHUB_ENV"
+
+      - name: Test generator
+        run: node --test "$SCRIPT_DIR/generate-descriptions.test.mjs" "$SCRIPT_DIR/verify-ollama-model.test.mjs"
+
+      - name: Download CPU model
+        env:
+          OLLAMA_CONTAINER: ${{ job.services.ollama.id }}
+        run: |
+          set -euo pipefail
+          docker exec "$OLLAMA_CONTAINER" ollama pull "$OLLAMA_MODEL"
+          node "$SCRIPT_DIR/verify-ollama-model.mjs"
+
+      - name: Draft highlights
+        id: draft_highlights
+        run: node "$SCRIPT_DIR/generate-descriptions.mjs"
+        env:
+          HF_ORG: ${{ vars.HF_ORG || 'OpenVINO' }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          LLM_PROVIDER: ollama
+          OLLAMA_NUM_CTX: '4096'
+          OLLAMA_NUM_THREADS: '2'
+          OLLAMA_SOURCE_MAX_CHARS: '1200'
+          DESCRIBE_MODELS: ${{ inputs.models }}
+          DESCRIBE_INCLUDE_DESCRIPTION: ${{ inputs.include_description }}
+          DESCRIPTIONS_FILE: ${{ env.HIGHLIGHTS_FILE }}
+          DESCRIBE_REPORT: ${{ runner.temp }}/model-highlights-report.md
+
+      - name: Validate highlights
+        run: node --test "$SCRIPT_DIR/generate-descriptions.test.mjs"
+
+      - name: Publish report to job summary
+        if: always() && steps.draft_highlights.outcome != 'skipped'
+        env:
+          REPORT: ${{ runner.temp }}/model-highlights-report.md
+        run: |
+          set -euo pipefail
+          if [[ -f "$REPORT" ]]; then
+            cat "$REPORT" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Commit and open or update PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT: ${{ runner.temp }}/model-highlights-report.md
+        run: |
+          set -euo pipefail
+          status=$(git status --porcelain -- "$HIGHLIGHTS_FILE")
+          if [[ -z "$status" ]]; then
+            echo 'No new highlights drafted.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$HIGHLIGHTS_FILE"
+          git commit -m 'docs: draft model highlights'
+          gh auth setup-git
+          git push origin "$BRANCH"
+          if [[ -n "$PR_NUMBER" ]]; then
+            gh pr comment "$PR_NUMBER" --body-file "$REPORT"
+          else
+            gh pr create --base main --head "$BRANCH" \
+              --title 'docs: model highlights for the website' --body-file "$REPORT"
+          fi

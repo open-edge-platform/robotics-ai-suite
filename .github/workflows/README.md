@@ -15,6 +15,7 @@ This directory contains the GitHub Actions workflows for continuous integration,
 | Publish Website | [.github/workflows/deploy-website.yaml](deploy-website.yaml) | `workflow_run` (`Build Website`, legacy `Deploy Website` completed) | Runs from `main` to deploy production sites (`main` at `/dev/`, `release-X.Y[.Z]` at `/X.Y/`), update `switcher.json`, deploy PR preview sites (including approved fork PRs), and trigger preview cleanup when PRs close. |
 | Cleanup PR Previews | [.github/workflows/cleanup-pr-previews.yaml](cleanup-pr-previews.yaml) | `workflow_call`, `schedule` (nightly), `workflow_dispatch` | Deletes PR preview sites from AWS S3/CloudFront for one closed PR, or sweeps all previews of closed PRs. |
 | Backport | [.github/workflows/backport.yaml](backport.yaml) | `pull_request_target` (`closed`, `labeled` on `main`), `issue_comment`, `workflow_dispatch` | Cherry-picks merged `main` pull requests onto the latest `release-X.Y[.Z]` branch (or an explicitly named release branch) and opens a backport PR. |
+| Draft Model Highlights | [.github/workflows/draft-models-highlights.yaml](draft-models-highlights.yaml) | Daily, `workflow_dispatch` | Drafts model highlights on CPU and opens or updates a review PR. Requires the model catalog's `highlights.json`. |
 | [Robotics] CI | [.github/workflows/robotics-workflow.yaml](robotics-workflow.yaml) | `pull_request`, `push` (`main`, `release-*`), `workflow_dispatch` | Top-level dispatcher for component CI. Triggers on changes under [src/components/README.md](../../src/components/README.md) or workflow definitions, delegating to the component orchestrator. |
 | Component CI Dispatcher | [.github/workflows/robotics-components.yaml](robotics-components.yaml) | `workflow_call` | Reusable change-detection orchestrator. Uses path filtering to selectively run checks only for modified components under [src/components/README.md](../../src/components/README.md), or all components when requested. |
 | ADBSCAN | [.github/workflows/robotics-components-adbscan.yaml](robotics-components-adbscan.yaml) | `workflow_call` | Reusable license compliance check for the ADBSCAN component. |
@@ -184,6 +185,14 @@ All component workflows are defined as reusable workflows (`workflow_call`) that
 ---
 
 ### Automated Maintenance
+
+#### [.github/workflows/draft-models-highlights.yaml](draft-models-highlights.yaml)
+
+- **Name**: `Draft Model Highlights`
+- **Purpose**: Uses a pinned Ollama container to draft factual model highlights and optionally descriptions, then opens or updates a review PR. Generated text must be reviewed before merging.
+- **Configuration**: `HF_ORG` defaults to `OpenVINO`; optional `HF_TOKEN` provides access to gated models. Repository Actions settings must allow GitHub Actions to create pull requests.
+- **Dependencies**: Uses the Hugging Face model-card reader from the model indexer and writes to the model catalog's `docs/website/static/models/highlights.json`. Merge this workflow after both the indexer and catalog PRs.
+- **Validation**: Run `node --test .github/scripts/hf-index/generate-descriptions.test.mjs .github/scripts/hf-index/verify-ollama-model.test.mjs` locally.
 
 #### [.github/workflows/backport.yaml](backport.yaml)
 
