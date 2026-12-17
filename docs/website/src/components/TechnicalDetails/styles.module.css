@@ -9,13 +9,13 @@
 .facts {
   margin-top: var(--size-24);
   border-radius: var(--size-7);
-  border: 1px solid #ffffff1f;
+  border: var(--size-1) solid #ffffff1f;
 }
 
 .factRow {
   display: flex;
   align-items: center;
-  border-bottom: 1px solid #ffffff1f;
+  border-bottom: var(--size-1) solid #ffffff1f;
 
   &:last-child {
     border-bottom: none;

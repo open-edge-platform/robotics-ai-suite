@@ -1,5 +1,12 @@
 import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
-import { getBenchmarks, getModel, listModelsPage, type HfConfig } from "./api";
+import {
+  getBenchmarks,
+  getIndexedModel,
+  getIndexedModels,
+  getLatestSnapshot,
+  listModelsPage,
+} from "./api";
+import type { HfConfig } from "./utils";
 
 // Infinite grid query, keyed by org + active domain tag. Pages are chained via
 // the Hugging Face `Link` header cursor.
@@ -16,18 +23,39 @@ export const modelsInfiniteQueryOptions = (
   });
 };
 
-export const modelQueryOptions = (cfg: HfConfig, slug: string) => {
-  return queryOptions({
-    queryKey: ["model", cfg.org, slug] as const,
-    queryFn: () => getModel(cfg, slug),
-    retry: 3,
-  });
-};
-
 export const benchmarksQueryOptions = () => {
   return queryOptions({
     queryKey: ["benchmarks", "json"] as const,
     queryFn: () => getBenchmarks(),
     retry: 3,
+  });
+};
+
+export const latestSnapshotQueryOptions = () => {
+  return queryOptions({
+    queryKey: ["hf-index", "latest"] as const,
+    queryFn: getLatestSnapshot,
+    retry: 3,
+  });
+};
+
+export const indexedModelsQueryOptions = (snapshot?: string) => {
+  return queryOptions({
+    retry: 3,
+    queryKey: ["hf-index", snapshot] as const,
+    queryFn: () => getIndexedModels(String(snapshot)),
+    enabled: Boolean(snapshot),
+  });
+};
+
+export const indexedModelQueryOptions = (
+  modelId?: string,
+  snapshot?: string,
+) => {
+  return queryOptions({
+    queryKey: ["hf-index", modelId, snapshot] as const,
+    queryFn: () => getIndexedModel(String(modelId), String(snapshot)),
+    retry: 3,
+    enabled: Boolean(modelId && snapshot),
   });
 };

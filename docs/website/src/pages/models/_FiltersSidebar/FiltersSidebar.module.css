@@ -1,9 +1,13 @@
 .sidebar {
-  width: 240px;
+  width: var(--size-240);
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: var(--size-24);
+  position: sticky;
+  top: var(--size-10);
+  max-height: calc(100vh - var(--size-20));
+  overflow-y: auto;
 }
 
 .filterHeader {
@@ -13,14 +17,14 @@
 }
 
 .filterLabel {
-  font-size: 13px;
+  font-size: var(--size-13);
   color: rgba(255, 255, 255, 0.87);
-  letter-spacing: 2px;
+  letter-spacing: var(--size-2);
   text-transform: uppercase;
 }
 
 .clearBtn {
-  font-size: 13px;
+  font-size: var(--size-13);
   color: var(--accent);
   background: none;
   border: none;
@@ -35,5 +39,8 @@
 @media (max-width: 768px) {
   .sidebar {
     width: 100%;
+    position: static;
+    max-height: none;
+    overflow-y: visible;
   }
 }

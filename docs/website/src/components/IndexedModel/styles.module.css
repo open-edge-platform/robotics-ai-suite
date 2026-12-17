@@ -1,0 +1,113 @@
+/* SPDX-FileCopyrightText: (C) 2026 Intel Corporation */
+/* SPDX-License-Identifier: Apache-2.0 */
+
+.card {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  min-height: var(--size-360);
+  flex-direction: column;
+  border-radius: var(--size-7);
+  border: var(--size-1) solid rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 var(--size-2) var(--size-4) 0 rgba(0, 0, 0, 0.13);
+  text-decoration: none;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+.cardImageWrap {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 52%;
+  background: rgb(3 17 51 / 80%);
+}
+
+.cardImage {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cardTags {
+  position: absolute;
+  bottom: var(--size-8);
+  left: var(--size-8);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4);
+  max-width: calc(100% - var(--size-16));
+}
+
+.tags {
+  display: flex;
+  gap: var(--size-4);
+  overflow: hidden;
+  margin-top: auto;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tagBadge {
+  display: inline-flex;
+  padding: var(--size-4) var(--size-8);
+  border-radius: var(--size-12);
+  font-size: var(--size-11);
+  font-weight: 500;
+  line-height: var(--size-16);
+  white-space: nowrap;
+  background: rgba(3, 18, 51, 0.87);
+  text-transform: uppercase;
+}
+
+.cardBody {
+  gap: var(--size-8);
+  flex: 1;
+  padding: var(--size-16);
+  display: flex;
+  flex-direction: column;
+}
+
+.cardTitle {
+  font-family: var(--geti-font-heading);
+  color: var(--geti-color-white);
+  font-size: var(--size-18);
+  font-weight: 600;
+  line-height: var(--size-28);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardRepository {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: var(--size-13);
+  line-height: var(--size-20);
+  overflow-wrap: anywhere;
+}
+
+.cardDesc {
+  margin: 0;
+  color: var(--geti-color-white);
+  font-size: var(--size-13);
+  line-height: var(--size-22);
+  overflow: hidden;
+}
+
+.chipsetBadge {
+  margin-top: auto;
+}
+
+.imageFrame {
+  position: absolute;
+  inset: 0;
+  display: block;
+}

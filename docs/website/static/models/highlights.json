@@ -1,0 +1,1187 @@
+{
+  "OpenVINO/DeepSeek-R1-Distill-Qwen-1.5B-fp16-ov": {
+    "highlight": "Generates human-like text with reasoning capabilities, including chain-of-thought and self-verification."
+  },
+  "OpenVINO/DeepSeek-R1-Distill-Qwen-1.5B-int4-gq-ov": {
+    "highlight": "Generates human-like text with reasoning capabilities, including chain-of-thought and self-verification."
+  },
+  "OpenVINO/DeepSeek-R1-Distill-Qwen-1.5B-int4-ov": {
+    "highlight": "Generates human-like text with reasoning capabilities, including chain-of-thought and self-verification."
+  },
+  "OpenVINO/DeepSeek-R1-Distill-Qwen-1.5B-int8-ov": {
+    "highlight": "Generates human-like text with reasoning capabilities, including chain-of-thought and self-verification."
+  },
+  "OpenVINO/DeepSeek-R1-Distill-Qwen-14B-fp16-ov": {
+    "highlight": "Generates human-like text with reasoning capabilities, including chain-of-thought and self-verification."
+  },
+  "OpenVINO/DeepSeek-R1-Distill-Qwen-14B-int4-ov": {
+    "highlight": "Generates human-like text with reasoning capabilities, including chain-of-thought and self-verification."
+  },
+  "OpenVINO/DeepSeek-R1-Distill-Qwen-14B-int8-ov": {
+    "highlight": "Generates human-like text with reasoning capabilities, including chain-of-thought and self-verification."
+  },
+  "OpenVINO/DeepSeek-R1-Distill-Qwen-7B-fp16-ov": {
+    "highlight": "Generates human-like text with reasoning capabilities, including chain-of-thought and self-verification, in conversational tasks."
+  },
+  "OpenVINO/DeepSeek-R1-Distill-Qwen-7B-int4-ov": {
+    "highlight": "Generates human-like text with reasoning capabilities, including chain-of-thought and self-verification."
+  },
+  "OpenVINO/DeepSeek-R1-Distill-Qwen-7B-int8-ov": {
+    "highlight": "Generates human-like text with reasoning capabilities, including chain-of-thought and self-verification."
+  },
+  "OpenVINO/DeepSeek-R1-Distill-Qwen-7B-nf4-ov": {
+    "highlight": "Generates human-like text with reasoning capabilities, including chain-of-thought and self-verification."
+  },
+  "OpenVINO/FLUX.1-schnell-fp16-ov": {
+    "highlight": "Generates images from text descriptions using a 12 billion parameter rectified flow transformer."
+  },
+  "OpenVINO/FLUX.1-schnell-int4-ov": {
+    "highlight": "Generates images from text descriptions using four inference steps as defined in the model specification."
+  },
+  "OpenVINO/FLUX.1-schnell-int8-ov": {
+    "highlight": "Generates images from text descriptions using a 12 billion parameter transformer model in 1 to 4 inference steps."
+  },
+  "OpenVINO/InternVL2-1B-fp16-ov": {
+    "highlight": "Processes image and text inputs to generate conversational responses about visual content."
+  },
+  "OpenVINO/InternVL2-1B-int4-ov": {
+    "highlight": "Processes image and text inputs to generate conversational responses about visual content and associated context."
+  },
+  "OpenVINO/InternVL2-1B-int8-ov": {
+    "highlight": "Processes image and text inputs to generate conversational responses about visual content."
+  },
+  "OpenVINO/InternVL2-2B-fp16-ov": {
+    "highlight": "Processes image and text inputs to generate conversational responses about visual content and associated information."
+  },
+  "OpenVINO/InternVL2-2B-int4-ov": {
+    "highlight": "Processes image and text inputs to generate conversational responses about visual content and context."
+  },
+  "OpenVINO/InternVL2-2B-int8-ov": {
+    "highlight": "Processes image and text inputs to generate conversational responses about visual content and associated context."
+  },
+  "OpenVINO/Juggernaut-XL-v9-fp16-ov": {
+    "highlight": "Generates photorealistic images from text prompts with strong detail in skin, lighting, and natural photography scenarios."
+  },
+  "OpenVINO/Juggernaut-XL-v9-int8-ov": {
+    "highlight": "Generates photorealistic images from text prompts with strong consistency in portrait, architecture, and wildlife photography."
+  },
+  "OpenVINO/LCM_Dreamshaper_v7-fp16-ov": {
+    "highlight": "Generates high-resolution images from text using few inference steps with distilled guidance from pre-trained diffusion models."
+  },
+  "OpenVINO/LCM_Dreamshaper_v7-int8-ov": {
+    "highlight": "Generates high-resolution images from text using few inference steps with distilled guidance from pre-trained diffusion models."
+  },
+  "OpenVINO/LFM2-24B-A2B-int4-ov": {
+    "highlight": "Generates text responses in multiple languages for conversational tasks and local tool use."
+  },
+  "OpenVINO/LFM2.5-1.2B-Instruct-int4-gq-ov": {
+    "highlight": "Generates text responses to user prompts for general-purpose conversational tasks."
+  },
+  "OpenVINO/LFM2.5-350M-fp16-ov": {
+    "highlight": "Generates text responses and executes function calls using a structured tool-use interface for applications like data extraction and automated workflows."
+  },
+  "OpenVINO/LFM2.5-350M-int8-ov": {
+    "highlight": "Generates text responses and executes function calls using a structured tool-use interface for applications like data extraction and automated workflows."
+  },
+  "OpenVINO/LFM2.5-8B-A1B-int4-ov": {
+    "highlight": "Generates responses in multiple languages for conversational tasks and tool use."
+  },
+  "OpenVINO/LFM3-1.7B-fp16-ov": {
+    "highlight": "Generates text responses for conversational interactions with tools and domain-specific inputs."
+  },
+  "OpenVINO/LFM3-1.7B-int4-gq-ov": {
+    "highlight": "Generates text for local agents and specialized applications with support for tool calling and structured outputs."
+  },
+  "OpenVINO/LFM3-1.7B-int4-ov": {
+    "highlight": "Generates text responses for conversational interactions with custom tools and domain-specific inputs."
+  },
+  "OpenVINO/LFM3-1.7B-int8-ov": {
+    "highlight": "Generates text responses for conversational interactions with custom tools and domain-specific inputs."
+  },
+  "OpenVINO/LFM3-Omni-2B-fp16-ov": {
+    "highlight": "Accepts text, images, video, and audio inputs to generate text or speech outputs in multiple languages."
+  },
+  "OpenVINO/LFM3-Omni-2B-int4-ov": {
+    "highlight": "Accepts text, images, video, and audio inputs to generate text or speech responses."
+  },
+  "OpenVINO/LFM3-Omni-2B-int8-ov": {
+    "highlight": "Accepts text, images, video, and audio inputs to generate text or speech responses."
+  },
+  "OpenVINO/LFM3-VL-2B-fp16-ov": {
+    "highlight": "Answers questions about images and videos with step-by-step reasoning and spatial object understanding."
+  },
+  "OpenVINO/LFM3-VL-2B-int4-gq-ov": {
+    "highlight": "Answers questions about images, videos, and app screens with step-by-step reasoning and spatial object understanding."
+  },
+  "OpenVINO/LFM3-VL-2B-int4-ov": {
+    "highlight": "Answers questions about images and videos with step-by-step reasoning and spatial object understanding."
+  },
+  "OpenVINO/LFM3-VL-2B-int8-ov": {
+    "highlight": "Answers questions about images, videos, and app screens with step-by-step reasoning and spatial understanding."
+  },
+  "OpenVINO/Llama-3.1-8B-Instruct-FastDraft-150M-int8-ov": {
+    "highlight": "Generates multilingual responses in conversational contexts with support for tool use and function calling."
+  },
+  "OpenVINO/MiniCPM-V-4.7-1B-fp16-ov": {
+    "highlight": "Processes text and image inputs to generate responses for conversational interactions with visual content."
+  },
+  "OpenVINO/MiniCPM-V-4.7-1B-int4-ov": {
+    "highlight": "Processes text and image inputs to generate contextual responses for conversational interactions."
+  },
+  "OpenVINO/MiniCPM-V-4.7-1B-int8-ov": {
+    "highlight": "Processes text and image inputs to generate contextual responses for multimodal interactions."
+  },
+  "OpenVINO/MiniCPM-V-4.7-35B-A3B-int4-ov": {
+    "highlight": "Processes image and text inputs to generate conversational responses with multimodal understanding."
+  },
+  "OpenVINO/MiniCPM-V-4.7-35B-A3B-int8-ov": {
+    "highlight": "Processes text and image inputs to generate responses in conversational contexts with multimodal understanding."
+  },
+  "OpenVINO/MiniCPM-V-4_5-int4-cw-ov": {
+    "highlight": "Understands images, videos, and documents to generate text responses from visual and textual inputs."
+  },
+  "OpenVINO/MiniCPM-o-2_6-int4-cw-ov": {
+    "highlight": "Processes images and speech to enable real-time conversation and multimodal live streaming with configurable voice output."
+  },
+  "OpenVINO/MiniCPM5-1B-int4-ov": {
+    "highlight": "Enables local reasoning and tool use for code generation and difficult reasoning tasks."
+  },
+  "OpenVINO/Mistral-7B-Instruct-v0.2-fp16-ov": {
+    "highlight": "Generates human-like text responses to user prompts using an instruction-following format for conversational applications."
+  },
+  "OpenVINO/Mistral-7B-Instruct-v0.2-int4-cw-ov": {
+    "highlight": "Generates human-like responses to instruction-based prompts in conversational contexts with clear, structured outputs."
+  },
+  "OpenVINO/Mistral-7B-Instruct-v0.2-int4-ov": {
+    "highlight": "Generates human-like text responses to user prompts using an instruction-following format for conversational applications."
+  },
+  "OpenVINO/Mistral-7B-Instruct-v0.2-int8-ov": {
+    "highlight": "Generates human-like text responses to user prompts using an instruction-following format for conversational applications."
+  },
+  "OpenVINO/Mistral-7B-Instruct-v0.3-int4-cw-ov": {
+    "highlight": "Generates human-like responses to instructions and supports function calling for task execution."
+  },
+  "OpenVINO/Mixtral-8x7B-Instruct-v0.1-int8-ov": {
+    "highlight": "Generates human-like responses to natural language instructions in a conversational format."
+  },
+  "OpenVINO/Muse-Glimmer-30B-int4-ov": {
+    "highlight": "Processes text and image inputs to generate text responses, supporting multimodal understanding and agentic task completion."
+  },
+  "OpenVINO/Phi-3-medium-4k-instruct-fp16-ov": {
+    "highlight": "Generates responses to conversational prompts involving code, math, and logical reasoning."
+  },
+  "OpenVINO/Phi-3-medium-4k-instruct-int4-ov": {
+    "highlight": "Generates responses to natural language questions and code-related queries in conversational format."
+  },
+  "OpenVINO/Phi-3-medium-4k-instruct-int8-ov": {
+    "highlight": "Generates responses to conversational prompts involving reasoning, code, and mathematical problems."
+  },
+  "OpenVINO/Phi-3-mini-128k-instruct-fp16-ov": {
+    "highlight": "Generates responses to conversational prompts with strong reasoning in code, math, and logical tasks using long context support up to 128K tokens."
+  },
+  "OpenVINO/Phi-3-mini-128k-instruct-int4-ov": {
+    "highlight": "Generates responses to conversational prompts with strong reasoning in code, math, and logical tasks."
+  },
+  "OpenVINO/Phi-3-mini-128k-instruct-int8-ov": {
+    "highlight": "Generates responses to conversational prompts with strong reasoning in code, math, and logical tasks."
+  },
+  "OpenVINO/Phi-3-mini-4k-instruct-fp16-ov": {
+    "highlight": "Generates responses to conversational prompts with strong reasoning and structured output."
+  },
+  "OpenVINO/Phi-3-mini-4k-instruct-int4-cw-ov": {
+    "highlight": "Generates responses to natural language questions and conversational prompts with strong reasoning and structured output."
+  },
+  "OpenVINO/Phi-3-mini-4k-instruct-int4-gq-ov": {
+    "highlight": "Generates responses to natural language questions with strong reasoning and code understanding in conversational contexts."
+  },
+  "OpenVINO/Phi-3-mini-4k-instruct-int4-ov": {
+    "highlight": "Generates responses to natural language questions and conversational prompts with strong reasoning and structured output."
+  },
+  "OpenVINO/Phi-3-mini-4k-instruct-int8-ov": {
+    "highlight": "Generates responses to natural language questions and conversational prompts with strong reasoning and structured output."
+  },
+  "OpenVINO/Phi-3-mini-FastDraft-50M-int8-ov": {
+    "highlight": "Generates responses to user prompts in conversational format with structured output and reasoning capabilities."
+  },
+  "OpenVINO/Phi-3-mini-FastDraft-50M-int8-sym-ov": {
+    "highlight": "Generates responses to user queries with strong reasoning and structured output in conversational contexts."
+  },
+  "OpenVINO/Phi-3.5-mini-instruct-fp16-ov": {
+    "highlight": "Generates responses for code, math, and logic tasks in multiple languages with strong reasoning capabilities."
+  },
+  "OpenVINO/Phi-3.5-mini-instruct-int4-cw-ov": {
+    "highlight": "Generates responses for code, math, and logic tasks in multiple languages with strong reasoning capabilities."
+  },
+  "OpenVINO/Phi-3.5-mini-instruct-int4-gq-ov": {
+    "highlight": "Generates responses for code, math, and logic tasks in multiple languages with strong reasoning capabilities."
+  },
+  "OpenVINO/Phi-3.5-mini-instruct-int4-ov": {
+    "highlight": "Generates responses for code, math, and logic tasks in multiple languages with strong reasoning capabilities."
+  },
+  "OpenVINO/Phi-3.5-mini-instruct-int8-ov": {
+    "highlight": "Generates responses for code, math, and logic tasks in multiple languages with strong reasoning capabilities."
+  },
+  "OpenVINO/Phi-3.5-vision-instruct-fp16-ov": {
+    "highlight": "Processes visual and text inputs to understand images, perform object recognition, and generate responses for multi-image comparisons and video summaries."
+  },
+  "OpenVINO/Phi-3.5-vision-instruct-int4-ov": {
+    "highlight": "Processes visual and text inputs to understand images, perform object recognition, and generate responses for multi-image comparisons and video summaries."
+  },
+  "OpenVINO/Phi-3.5-vision-instruct-int8-ov": {
+    "highlight": "Processes visual and text inputs to understand images, tables, and videos for reasoning and summarization tasks."
+  },
+  "OpenVINO/Phi-3.5-vision-instruct-nf4-ov": {
+    "highlight": "Processes visual and text inputs to understand images, perform object recognition, and generate responses for multi-image comparisons and video summaries."
+  },
+  "OpenVINO/Phi-4-mini-FastDraft-120M-int8-ov": {
+    "highlight": "Generates responses to user prompts with strong reasoning and multilingual support for general-purpose AI applications."
+  },
+  "OpenVINO/Phi-4-mini-instruct-fp16-ov": {
+    "highlight": "Generates responses to natural language queries with strong reasoning and multilingual support."
+  },
+  "OpenVINO/Phi-4-mini-instruct-int4-ov": {
+    "highlight": "Generates responses to natural language prompts with strong reasoning and multilingual support."
+  },
+  "OpenVINO/Phi-4-mini-instruct-int8-ov": {
+    "highlight": "Generates responses to natural language prompts with strong reasoning and multilingual support for general-purpose conversational tasks."
+  },
+  "OpenVINO/Phi-4-multimodal-instruct-int4-cw-ov": {
+    "highlight": "Processes text, images, and audio to generate text outputs with support for speech recognition, translation, and visual question answering."
+  },
+  "OpenVINO/Qwen2-0.5B-Instruct-fp16-ov": {
+    "highlight": "Generates human-like responses to conversational prompts with instruction-following and multilingual capabilities."
+  },
+  "OpenVINO/Qwen2-0.5B-Instruct-int4-ov": {
+    "highlight": "Generates human-like responses to conversational prompts with instruction-following and multilingual capabilities."
+  },
+  "OpenVINO/Qwen2-0.5B-Instruct-int8-ov": {
+    "highlight": "Generates human-like responses to conversational prompts with instruction-following and multilingual capabilities."
+  },
+  "OpenVINO/Qwen2-0.5B-fp16-ov": {
+    "highlight": "Generates human-like text in multiple languages, including coding and mathematical reasoning tasks."
+  },
+  "OpenVINO/Qwen2-0.5B-int4-ov": {
+    "highlight": "Generates human-like text for natural language understanding, coding, and mathematical reasoning tasks."
+  },
+  "OpenVINO/Qwen2-0.5B-int8-ov": {
+    "highlight": "Generates human-like text for natural language understanding and coding tasks."
+  },
+  "OpenVINO/Qwen2-1.5B-Instruct-fp16-ov": {
+    "highlight": "Generates human-like responses to conversational prompts with strong performance in reasoning and coding tasks."
+  },
+  "OpenVINO/Qwen2-1.5B-Instruct-int4-ov": {
+    "highlight": "Generates human-like responses to conversational prompts with instruction-following and multilingual capabilities."
+  },
+  "OpenVINO/Qwen2-1.5B-Instruct-int8-ov": {
+    "highlight": "Generates human-like text responses to conversational prompts with instruction-following and multilingual capabilities."
+  },
+  "OpenVINO/Qwen2-1.5B-fp16-ov": {
+    "highlight": "Generates human-like text in multiple languages, including coding and mathematical reasoning tasks."
+  },
+  "OpenVINO/Qwen2-1.5B-int4-ov": {
+    "highlight": "Generates human-like text for natural language understanding and response in multiple languages."
+  },
+  "OpenVINO/Qwen2-1.5B-int8-ov": {
+    "highlight": "Generates human-like text for natural language understanding, coding, and mathematical reasoning tasks."
+  },
+  "OpenVINO/Qwen2-7B-Instruct-fp16-ov": {
+    "highlight": "Generates human-like responses to conversational prompts with support for long input texts up to 131,072 tokens."
+  },
+  "OpenVINO/Qwen2-7B-Instruct-int4-ov": {
+    "highlight": "Generates human-like responses to conversational prompts with support for long text inputs up to 131,072 tokens."
+  },
+  "OpenVINO/Qwen2-7B-Instruct-int8-ov": {
+    "highlight": "Generates human-like responses to conversational prompts with support for long text inputs up to 131,072 tokens."
+  },
+  "OpenVINO/Qwen2.5-1.5B-Instruct-fp16-ov": {
+    "highlight": "Generates human-like responses to conversational prompts with strong capabilities in coding and mathematical reasoning."
+  },
+  "OpenVINO/Qwen2.5-1.5B-Instruct-int4-ov": {
+    "highlight": "Generates human-like text based on prompts, with strong capabilities in coding, math, and structured output generation."
+  },
+  "OpenVINO/Qwen2.5-1.5B-Instruct-int8-ov": {
+    "highlight": "Generates human-like text based on prompts, with strong capabilities in coding, math, and structured output generation."
+  },
+  "OpenVINO/Qwen2.5-14B-Instruct-fp16-ov": {
+    "highlight": "Generates human-like responses to conversational prompts with strong capabilities in coding, math, and structured data output."
+  },
+  "OpenVINO/Qwen2.5-14B-Instruct-int4-ov": {
+    "highlight": "Generates human-like responses to conversational prompts with strong capabilities in coding, math, and structured data output."
+  },
+  "OpenVINO/Qwen2.5-14B-Instruct-int8-ov": {
+    "highlight": "Generates human-like responses to conversational prompts with strong capabilities in coding, math, and structured data output."
+  },
+  "OpenVINO/Qwen2.5-7B-Instruct-fp16-ov": {
+    "highlight": "Generates human-like responses to conversational prompts with strong capabilities in coding, math, and structured data output."
+  },
+  "OpenVINO/Qwen2.5-7B-Instruct-int4-ov": {
+    "highlight": "Generates human-like responses to conversational prompts with strong capabilities in coding, math, and structured data output."
+  },
+  "OpenVINO/Qwen2.5-7B-Instruct-int8-ov": {
+    "highlight": "Generates human-like responses to conversational prompts with strong capabilities in coding, math, and structured data output."
+  },
+  "OpenVINO/Qwen3-0.6B-fp16-ov": {
+    "highlight": "Generates human-like responses with dynamic switching between reasoning and direct dialogue modes for complex or general conversations."
+  },
+  "OpenVINO/Qwen3-0.6B-int4-ov": {
+    "highlight": "Generates human-like responses with dynamic switching between reasoning and general dialogue modes."
+  },
+  "OpenVINO/Qwen3-0.6B-int8-ov": {
+    "highlight": "Generates human-like responses with dynamic switching between reasoning and general dialogue modes."
+  },
+  "OpenVINO/Qwen3-1.7B-fp16-ov": {
+    "highlight": "Generates human-like responses with dynamic switching between reasoning and general dialogue modes."
+  },
+  "OpenVINO/Qwen3-1.7B-int4-ov": {
+    "highlight": "Generates human-like responses with dynamic switching between reasoning and general dialogue modes for complex or general conversations."
+  },
+  "OpenVINO/Qwen3-1.7B-int8-ov": {
+    "highlight": "Generates human-like responses with dynamic switching between reasoning and general dialogue modes."
+  },
+  "OpenVINO/Qwen3-14B-fp16-ov": {
+    "highlight": "Generates human-like responses with dynamic switching between reasoning and general dialogue modes."
+  },
+  "OpenVINO/Qwen3-14B-int4-ov": {
+    "highlight": "Generates human-like responses with dynamic switching between reasoning and general dialogue modes for complex or general conversations."
+  },
+  "OpenVINO/Qwen3-14B-int8-ov": {
+    "highlight": "Generates human-like responses with dynamic switching between reasoning and general dialogue modes for complex or general conversations."
+  },
+  "OpenVINO/Qwen3-30B-A3B-Instruct-2507-int4-ov": {
+    "highlight": "Generates human-like responses to instructions, supports long-context understanding up to 256K tokens, and enables agentic tool usage for complex tasks."
+  },
+  "OpenVINO/Qwen3-30B-A3B-Instruct-2507-int8-ov": {
+    "highlight": "Generates human-like responses to instructions, supports long-context understanding up to 256K tokens, and enables agentic tool usage."
+  },
+  "OpenVINO/Qwen3-30B-A3B-nf4-ov": {
+    "highlight": "Generates human-like responses with dynamic switching between reasoning and general dialogue modes."
+  },
+  "OpenVINO/Qwen3-4B-fp16-ov": {
+    "highlight": "Generates human-like responses with dynamic switching between reasoning and general dialogue modes."
+  },
+  "OpenVINO/Qwen3-4B-int4-ov": {
+    "highlight": "Generates human-like responses with dynamic switching between reasoning and general dialogue modes."
+  },
+  "OpenVINO/Qwen3-4B-int8-ov": {
+    "highlight": "Generates human-like responses with dynamic switching between reasoning and general dialogue modes for complex or general conversations."
+  },
+  "OpenVINO/Qwen3-8B-fp16-ov": {
+    "highlight": "Generates human-like responses with dynamic switching between reasoning and general dialogue modes."
+  },
+  "OpenVINO/Qwen3-8B-int4-cw-ov": {
+    "highlight": "Generates human-like responses with dynamic switching between reasoning and direct dialogue modes."
+  },
+  "OpenVINO/Qwen3-8B-int4-ov": {
+    "highlight": "Generates human-like responses with dynamic switching between reasoning and general dialogue modes."
+  },
+  "OpenVINO/Qwen3-8B-int8-ov": {
+    "highlight": "Generates human-like responses with dynamic switching between reasoning and general dialogue modes for complex or general conversations."
+  },
+  "OpenVINO/Qwen3-Coder-30B-A3B-Instruct-int4-ov": {
+    "highlight": "Generates code with agentic tool calling and supports up to 256K token context for repository-scale code understanding."
+  },
+  "OpenVINO/Qwen3-Coder-30B-A3B-Instruct-int8-ov": {
+    "highlight": "Generates code with agentic tool calling and supports up to 256K context for repository-scale understanding."
+  },
+  "OpenVINO/Qwen3-VL-4B-Instruct-int4-gq-ov": {
+    "highlight": "Generates text responses from images and text inputs, with support for object recognition and spatial reasoning."
+  },
+  "OpenVINO/Qwen3-VL-8B-Instruct-int4-ov": {
+    "highlight": "Generates text responses based on image and text inputs, with support for long context and visual scene understanding."
+  },
+  "OpenVINO/Qwen3-VL-8B-Instruct-int8-ov": {
+    "highlight": "Generates text responses based on image and text inputs, including object recognition and scene description."
+  },
+  "OpenVINO/Qwen3-pruned-6L-from-0.6B-int8-ov": {
+    "highlight": "Generates human-like responses with dynamic switching between reasoning and general dialogue modes."
+  },
+  "OpenVINO/Qwen3.5-0.8B-fp16-ov": {
+    "highlight": "Generates text based on image and text inputs for conversational tasks."
+  },
+  "OpenVINO/Qwen3.5-0.8B-int4-ov": {
+    "highlight": "Generates text responses to image and text inputs in conversational contexts."
+  },
+  "OpenVINO/Qwen3.5-0.8B-int8-ov": {
+    "highlight": "Processes image and text inputs to generate descriptive responses in conversational contexts."
+  },
+  "OpenVINO/Qwen3.5-27B-int4-ov": {
+    "highlight": "Processes image and text inputs to generate descriptive responses about visual content."
+  },
+  "OpenVINO/Qwen3.5-2B-int4-ov": {
+    "highlight": "Processes image and text inputs to generate descriptive responses in conversational contexts."
+  },
+  "OpenVINO/Qwen3.5-2B-int8-ov": {
+    "highlight": "Processes image and text inputs to generate descriptive responses in conversational contexts."
+  },
+  "OpenVINO/Qwen3.5-4B-int4-ov": {
+    "highlight": "Processes image and text inputs to generate descriptive responses about visual content."
+  },
+  "OpenVINO/Qwen3.5-4B-int8-ov": {
+    "highlight": "Processes image and text inputs to generate descriptive responses in conversational contexts."
+  },
+  "OpenVINO/Qwen3.5-9B-fp16-ov": {
+    "highlight": "Generates text based on image and text input, supporting conversational interactions with visual context."
+  },
+  "OpenVINO/Qwen3.5-9B-int4-ov": {
+    "highlight": "Processes image and text inputs to generate natural language responses in conversational contexts."
+  },
+  "OpenVINO/Qwen3.5-9B-int8-ov": {
+    "highlight": "Processes image and text inputs to generate responses in conversational contexts."
+  },
+  "OpenVINO/Qwen3.5-9B-nf4-ov": {
+    "highlight": "Generates text and understands images to answer questions about visual content."
+  },
+  "OpenVINO/Qwen3.6-27B-int4-ov": {
+    "highlight": "Generates responses to image and text inputs, supporting conversational reasoning and agentic coding workflows."
+  },
+  "OpenVINO/Qwen3.6-35B-A3B-int4-ov": {
+    "highlight": "Generates responses to image and text inputs, supporting conversational reasoning and agentic coding workflows."
+  },
+  "OpenVINO/Qwen3.8-27B-int4-ov": {
+    "highlight": "Processes image and text inputs to generate responses for complex, multi-step tasks with flexible reasoning control."
+  },
+  "OpenVINO/Qwen3.8-27B-int8-ov": {
+    "highlight": "Processes image and text inputs to generate responses for complex, multi-step tasks with flexible reasoning control."
+  },
+  "OpenVINO/RedPajama-INCITE-Chat-3B-v1-fp16-ov": {
+    "highlight": "Generates conversational responses to user prompts using a fine-tuned language model trained on chat data for interactive dialogue."
+  },
+  "OpenVINO/RedPajama-INCITE-Chat-3B-v1-int4-ov": {
+    "highlight": "Generates conversational responses to user queries using a fine-tuned language model trained on chat data."
+  },
+  "OpenVINO/RedPajama-INCITE-Chat-3B-v1-int8-ov": {
+    "highlight": "Generates conversational responses to user queries using a fine-tuned language model trained on chat data."
+  },
+  "OpenVINO/RedPajama-INCITE-Instruct-3B-v1-fp16-ov": {
+    "highlight": "Generates human-like responses to natural language questions and prompts with clear, coherent output."
+  },
+  "OpenVINO/RedPajama-INCITE-Instruct-3B-v1-int4-ov": {
+    "highlight": "Generates human-like responses to natural language questions and prompts with clear, coherent output."
+  },
+  "OpenVINO/RedPajama-INCITE-Instruct-3B-v1-int8-ov": {
+    "highlight": "Generates human-like responses to natural language questions and prompts with clear, coherent output."
+  },
+  "OpenVINO/TinyLlama-1.1B-Chat-v1.0-fp16-ov": {
+    "highlight": "Generates conversational responses using a 1.1B parameter model fine-tuned on synthetic dialogues and human-rated feedback."
+  },
+  "OpenVINO/TinyLlama-1.1B-Chat-v1.0-int4-ov": {
+    "highlight": "Generates conversational responses in natural language based on user prompts."
+  },
+  "OpenVINO/TinyLlama-1.1B-Chat-v1.0-int8-ov": {
+    "highlight": "Generates conversational responses in natural language, tailored to user prompts with a specified style."
+  },
+  "OpenVINO/YOLO11l-fp16-ov": {
+    "highlight": "Performs object detection, instance segmentation, and pose estimation on images with support for tracking modes."
+  },
+  "OpenVINO/YOLO11l-int8-ov": {
+    "highlight": "Performs object detection, instance segmentation, and pose estimation on images with support for tracking modes."
+  },
+  "OpenVINO/YOLO11m-fp16-ov": {
+    "highlight": "Performs object detection, instance segmentation, and pose estimation on images with support for tracking modes."
+  },
+  "OpenVINO/YOLO11m-int8-ov": {
+    "highlight": "Performs object detection, instance segmentation, and pose estimation on images with support for tracking and image classification tasks."
+  },
+  "OpenVINO/YOLO11n-fp16-ov": {
+    "highlight": "Performs object detection, instance segmentation, and pose estimation on images with support for tracking modes."
+  },
+  "OpenVINO/YOLO11n-int8-ov": {
+    "highlight": "Performs object detection, instance segmentation, and pose estimation on images with support for tracking and image classification tasks."
+  },
+  "OpenVINO/YOLO11s-fp16-ov": {
+    "highlight": "Performs object detection, instance segmentation, and pose estimation on images with support for tracking modes."
+  },
+  "OpenVINO/YOLO11s-int8-ov": {
+    "highlight": "Performs object detection, instance segmentation, and pose estimation on images with support for tracking and image classification tasks."
+  },
+  "OpenVINO/YOLO11x-fp16-ov": {
+    "highlight": "Performs object detection, instance segmentation, and pose estimation on images with support for tracking modes."
+  },
+  "OpenVINO/YOLO11x-int8-ov": {
+    "highlight": "Performs object detection, instance segmentation, and pose estimation on images with support for tracking modes."
+  },
+  "OpenVINO/act-fp16-ov": {
+    "highlight": "Generates action sequences for robots based on visual inputs and robot state."
+  },
+  "OpenVINO/atss_mobilenet_v2-fp16-ov": {
+    "highlight": "Performs object detection in images using the ATSS MobileNet-V2 architecture."
+  },
+  "OpenVINO/atss_mobilenet_v2-int8-ov": {
+    "highlight": "Performs object detection in images using the ATSS MobileNet-V2 architecture."
+  },
+  "OpenVINO/codegen-6B-multi-fp16-ov": {
+    "highlight": "Generates executable code from natural language prompts, including multi-turn program synthesis for complex problem solving."
+  },
+  "OpenVINO/codegen-6B-multi-int4-ov": {
+    "highlight": "Generates executable code from natural language prompts, including multi-turn program synthesis for complex problem solving."
+  },
+  "OpenVINO/codegen-6B-multi-int8-ov": {
+    "highlight": "Generates executable code from natural language prompts, including multi-turn program synthesis for complex tasks."
+  },
+  "OpenVINO/codegen25-7b-multi-fp16-ov": {
+    "highlight": "Generates executable code from natural language prompts and completes partial code snippets in multiple programming languages."
+  },
+  "OpenVINO/deim_dfine_l-fp16-ov": {
+    "highlight": "Performs object detection using a DETR-based framework with improved matching mechanism."
+  },
+  "OpenVINO/deim_dfine_l-int8-ov": {
+    "highlight": "Performs object detection using a DETR-based framework with improved matching mechanism."
+  },
+  "OpenVINO/deim_dfine_m-fp16-ov": {
+    "highlight": "Performs object detection using a DETR-based framework with improved matching mechanism."
+  },
+  "OpenVINO/deim_dfine_m-int8-ov": {
+    "highlight": "Performs object detection using a DETR-based framework with improved matching mechanism."
+  },
+  "OpenVINO/deim_dfine_x-fp16-ov": {
+    "highlight": "Performs object detection using a DETR-based framework with improved matching mechanism."
+  },
+  "OpenVINO/deim_dfine_x-int8-ov": {
+    "highlight": "Performs object detection using a DETR-based framework with improved matching mechanism."
+  },
+  "OpenVINO/deimv2_l-fp16-ov": {
+    "highlight": "Performs object detection using a vision model with SSD architecture."
+  },
+  "OpenVINO/deimv2_l-int8-ov": {
+    "highlight": "Performs object detection in images using a vision model with SSD architecture."
+  },
+  "OpenVINO/deimv2_m-fp16-ov": {
+    "highlight": "Performs object detection using a vision model with SSD architecture."
+  },
+  "OpenVINO/deimv2_m-int8-ov": {
+    "highlight": "Performs object detection in images using a vision model with SSD architecture."
+  },
+  "OpenVINO/deimv2_s-fp16-ov": {
+    "highlight": "Performs object detection using a vision model with SSD architecture."
+  },
+  "OpenVINO/deimv2_s-int8-ov": {
+    "highlight": "Performs object detection in images using a vision model with SSD architecture."
+  },
+  "OpenVINO/dino_v2-fp16-ov": {
+    "highlight": "Performs image classification using pre-trained visual features from DINOv2 without supervision."
+  },
+  "OpenVINO/dino_v2-int8-ov": {
+    "highlight": "Performs image classification using visual features learned from large-scale self-supervised pretraining."
+  },
+  "OpenVINO/distil-whisper-large-v2-fp16-ov": {
+    "highlight": "Transcribes speech to text with support for both short and long audio inputs using a chunked processing approach."
+  },
+  "OpenVINO/distil-whisper-large-v2-int4-ov": {
+    "highlight": "Transcribes spoken audio into text with support for both short-form and long-form audio files."
+  },
+  "OpenVINO/distil-whisper-large-v2-int8-ov": {
+    "highlight": "Transcribes spoken audio into text with support for long-form audio and speculative decoding to match Whisper outputs."
+  },
+  "OpenVINO/distil-whisper-large-v3-fp16-ov": {
+    "highlight": "Transcribes audio to text with support for sequential long-form audio using the Whisper algorithm."
+  },
+  "OpenVINO/distil-whisper-large-v3-int4-ov": {
+    "highlight": "Transcribes audio to text with support for both short-form and sequential long-form audio files."
+  },
+  "OpenVINO/distil-whisper-large-v3-int8-ov": {
+    "highlight": "Transcribes audio to text with support for both short-form and sequential long-form audio files."
+  },
+  "OpenVINO/dolly-v2-12b-int8-ov": {
+    "highlight": "Generates human-like text responses to user prompts for natural language conversations."
+  },
+  "OpenVINO/dolly-v2-3b-fp16-ov": {
+    "highlight": "Generates human-like text responses to user prompts, suitable for conversational AI applications."
+  },
+  "OpenVINO/dolly-v2-3b-int4-ov": {
+    "highlight": "Generates coherent text responses to prompts, suitable for tasks like question answering and content creation."
+  },
+  "OpenVINO/dolly-v2-3b-int8-ov": {
+    "highlight": "Generates coherent text responses to prompts, suitable for tasks like question answering and content creation."
+  },
+  "OpenVINO/dolly-v2-7b-fp16-ov": {
+    "highlight": "Generates text responses to user prompts, such as explaining concepts or answering questions."
+  },
+  "OpenVINO/dreamshaper-8-inpainting-fp16-ov": {
+    "highlight": "Enables inpainting of images by extending existing scenes with new content based on text prompts."
+  },
+  "OpenVINO/dreamshaper-8-inpainting-int8-ov": {
+    "highlight": "Generates images by inpainting missing regions in existing images with text prompts, supporting both anime and realistic styles."
+  },
+  "OpenVINO/efficientnet_b0-int8-ov": {
+    "highlight": "Classifies images into predefined categories using a pretrained deep learning model."
+  },
+  "OpenVINO/efficientnet_b0_ra4_e3600_r224_in1k-fp16-ov": {
+    "highlight": "Classifies images into one of 1000 ImageNet categories using a pre-trained backbone with support for feature map extraction."
+  },
+  "OpenVINO/efficientnet_b0_ra4_e3600_r224_in1k-int8-ov": {
+    "highlight": "Classifies images into one of 1000 ImageNet categories using a pre-trained backbone model with support for feature map extraction."
+  },
+  "OpenVINO/efficientnet_b0_ra_in1k-fp16-ov": {
+    "highlight": "Classifies images into 1000 categories using a pre-trained model trained on ImageNet-1k with RandAugment data augmentation."
+  },
+  "OpenVINO/efficientnet_b0_ra_in1k-int8-ov": {
+    "highlight": "Classifies images into one of 1000 ImageNet categories using a pre-trained convolutional neural network with RandAugment data augmentation."
+  },
+  "OpenVINO/efficientnet_b1-fp16-ov": {
+    "highlight": "Classifies images into predefined categories using a pretrained deep learning model."
+  },
+  "OpenVINO/efficientnet_b1-int8-ov": {
+    "highlight": "Classifies images into predefined categories using a pretrained deep learning model."
+  },
+  "OpenVINO/efficientnet_b1_ft_in1k-fp16-ov": {
+    "highlight": "Classifies images into one of 1000 ImageNet categories using a pre-trained convolutional neural network with support for feature map extraction."
+  },
+  "OpenVINO/efficientnet_b1_ft_in1k-int8-ov": {
+    "highlight": "Classifies images into one of 1000 ImageNet categories using a pre-trained convolutional neural network with support for feature map extraction."
+  },
+  "OpenVINO/efficientnet_b1_pruned_in1k-fp16-ov": {
+    "highlight": "Classifies images into 1000 ImageNet categories using a pruned neural network with support for feature map extraction and image embeddings."
+  },
+  "OpenVINO/efficientnet_b1_pruned_in1k-int8-ov": {
+    "highlight": "Classifies images into 1000 categories using a pruned neural network backbone with support for feature map extraction and image embeddings."
+  },
+  "OpenVINO/efficientnet_b1_ra4_e3600_r240_in1k-fp16-ov": {
+    "highlight": "Classifies images into one of 1000 ImageNet categories using a pre-trained backbone with support for feature map extraction."
+  },
+  "OpenVINO/efficientnet_b1_ra4_e3600_r240_in1k-int8-ov": {
+    "highlight": "Classifies images into one of 1000 ImageNet categories using a pre-trained backbone with support for feature map extraction."
+  },
+  "OpenVINO/efficientnet_b2-fp16-ov": {
+    "highlight": "Classifies images using a pre-trained model for image categorization tasks."
+  },
+  "OpenVINO/efficientnet_b2-int8-ov": {
+    "highlight": "Classifies images into predefined categories using a pre-trained vision model."
+  },
+  "OpenVINO/efficientnet_b3-fp16-ov": {
+    "highlight": "Classifies images into predefined categories using a pre-trained vision model."
+  },
+  "OpenVINO/efficientnet_b3-int8-ov": {
+    "highlight": "Classifies images into predefined categories using a pre-trained vision model."
+  },
+  "OpenVINO/efficientnet_b4-fp16-ov": {
+    "highlight": "Classifies images using a pre-trained model from torchvision for object recognition tasks."
+  },
+  "OpenVINO/efficientnet_b4-int8-ov": {
+    "highlight": "Classifies images using a pre-trained model for object recognition tasks."
+  },
+  "OpenVINO/efficientnet_b5-fp16-ov": {
+    "highlight": "Classifies images based on pre-trained visual features for object category identification."
+  },
+  "OpenVINO/efficientnet_b5-int8-ov": {
+    "highlight": "Classifies images using a pre-trained model for object recognition tasks."
+  },
+  "OpenVINO/efficientnet_b6-fp16-ov": {
+    "highlight": "Classifies images based on pre-trained visual features for object category identification."
+  },
+  "OpenVINO/efficientnet_b6-int8-ov": {
+    "highlight": "Classifies images using a pre-trained model for object recognition tasks."
+  },
+  "OpenVINO/efficientnet_b7-fp16-ov": {
+    "highlight": "Performs image classification using a pre-trained model for identifying image content categories."
+  },
+  "OpenVINO/efficientnet_b7-int8-ov": {
+    "highlight": "Classifies images using a pre-trained model for object recognition tasks."
+  },
+  "OpenVINO/efficientnet_v2_l-fp16-ov": {
+    "highlight": "Performs image classification using a pre-trained vision model for identifying image content categories."
+  },
+  "OpenVINO/efficientnet_v2_m-fp16-ov": {
+    "highlight": "Performs image classification using a pre-trained model for identifying image content categories."
+  },
+  "OpenVINO/efficientnet_v2_s-fp16-ov": {
+    "highlight": "Classifies images using a pre-trained neural network model from torchvision."
+  },
+  "OpenVINO/efficientnet_v2_s-int8-ov": {
+    "highlight": "Classifies images using a pre-trained vision model designed for image categorization tasks."
+  },
+  "OpenVINO/falcon-7b-instruct-fp16-ov": {
+    "highlight": "Generates human-like responses to conversational prompts with instruction-tuned dialogue capabilities."
+  },
+  "OpenVINO/falcon-7b-instruct-int4-ov": {
+    "highlight": "Generates human-like responses to conversational prompts with instruction-tuned dialogue capabilities."
+  },
+  "OpenVINO/falcon-7b-instruct-int8-ov": {
+    "highlight": "Generates human-like responses to conversational prompts with instruction-tuned dialogue capabilities."
+  },
+  "OpenVINO/gemma-2-9b-it-fp16-ov": {
+    "highlight": "Generates human-like text responses for conversational tasks such as answering questions and writing poems."
+  },
+  "OpenVINO/gemma-2-9b-it-int4-ov": {
+    "highlight": "Generates human-like text responses for conversational tasks such as answering questions and writing poems."
+  },
+  "OpenVINO/gemma-2-9b-it-int8-ov": {
+    "highlight": "Generates human-like text responses for conversational tasks such as answering questions and creating poems."
+  },
+  "OpenVINO/gemma-2b-it-fp16-ov": {
+    "highlight": "Generates text responses for tasks like question answering and program writing using instruction-tuned language modeling."
+  },
+  "OpenVINO/gemma-2b-it-int4-ov": {
+    "highlight": "Generates text responses for conversational tasks such as answering questions and writing programs."
+  },
+  "OpenVINO/gemma-2b-it-int8-ov": {
+    "highlight": "Generates text responses for tasks like question answering and program writing."
+  },
+  "OpenVINO/gemma-3-12b-it-fp16-ov": {
+    "highlight": "Generates text responses to text and image inputs, including image-based question answering and description tasks."
+  },
+  "OpenVINO/gemma-3-12b-it-int4-ov": {
+    "highlight": "Generates text responses to image and text inputs, including image analysis and question answering."
+  },
+  "OpenVINO/gemma-3-12b-it-int8-ov": {
+    "highlight": "Generates text responses to image and text inputs, including image analysis and question answering."
+  },
+  "OpenVINO/gemma-3-4b-it-fp16-ov": {
+    "highlight": "Generates text responses to image and text inputs, including image analysis and question answering."
+  },
+  "OpenVINO/gemma-3-4b-it-int4-cw-ov": {
+    "highlight": "Generates text responses to image and text inputs, including image analysis and question answering."
+  },
+  "OpenVINO/gemma-3-4b-it-int4-ov": {
+    "highlight": "Generates text responses to image and text inputs, including image description and question answering."
+  },
+  "OpenVINO/gemma-3-4b-it-int8-ov": {
+    "highlight": "Generates text responses to image and text inputs, including image analysis and question answering."
+  },
+  "OpenVINO/gemma-4-12B-it-int4-ov": {
+    "highlight": "Generates text from image and text inputs with native multimodal understanding and reasoning capabilities."
+  },
+  "OpenVINO/gemma-4-26b-a4b-it-int4-ov": {
+    "highlight": "Generates text from image and text inputs, supporting reasoning and multimodal understanding."
+  },
+  "OpenVINO/gemma-4-31B-it-int4-ov": {
+    "highlight": "Generates text and understands images to answer questions about visual content."
+  },
+  "OpenVINO/gemma-4-31B-it-int8-ov": {
+    "highlight": "Generates text from image and text inputs, supporting reasoning and multimodal understanding."
+  },
+  "OpenVINO/gemma-4-E2B-it-fp16-ov": {
+    "highlight": "Generates text from image and text inputs with support for reasoning and multimodal understanding."
+  },
+  "OpenVINO/gemma-4-E2B-it-int4-cw-ov": {
+    "highlight": "Generates text from image and text inputs with reasoning and native system prompt support."
+  },
+  "OpenVINO/gemma-4-E2B-it-int4-ov": {
+    "highlight": "Generates text from image and text inputs with reasoning and native system prompt support."
+  },
+  "OpenVINO/gemma-4-E2B-it-int8-ov": {
+    "highlight": "Generates text from image and text inputs with reasoning and native system prompt support."
+  },
+  "OpenVINO/gemma-4-E4B-it-fp16-ov": {
+    "highlight": "Generates text from image and text inputs with support for reasoning and multimodal understanding."
+  },
+  "OpenVINO/gemma-4-E4B-it-int4-ov": {
+    "highlight": "Generates text from image and text inputs with reasoning and multimodal understanding."
+  },
+  "OpenVINO/gemma-4-E4B-it-int8-ov": {
+    "highlight": "Generates text from image and text inputs with support for reasoning and multimodal understanding."
+  },
+  "OpenVINO/gemma-7b-fp16-ov": {
+    "highlight": "Generates text responses to prompts for tasks like question answering and summarization."
+  },
+  "OpenVINO/gemma-7b-int4-ov": {
+    "highlight": "Generates text responses to prompts for tasks like question answering and summarization."
+  },
+  "OpenVINO/gemma-7b-int8-ov": {
+    "highlight": "Generates text responses to prompts for tasks like question answering and summarization."
+  },
+  "OpenVINO/gemma-7b-it-fp16-ov": {
+    "highlight": "Generates text responses for conversational tasks such as answering questions and creating summaries."
+  },
+  "OpenVINO/gemma-7b-it-int4-ov": {
+    "highlight": "Generates text responses for conversational tasks such as answering questions and creating summaries."
+  },
+  "OpenVINO/gemma-7b-it-int8-ov": {
+    "highlight": "Generates text responses for conversational tasks such as answering questions and creating summaries."
+  },
+  "OpenVINO/gpt-j-6b-fp16-ov": {
+    "highlight": "Generates text based on a prompt using autoregressive language modeling."
+  },
+  "OpenVINO/gpt-j-6b-int4-ov": {
+    "highlight": "Generates text based on a prompt using autoregressive language modeling."
+  },
+  "OpenVINO/gpt-j-6b-int8-ov": {
+    "highlight": "Generates text based on a prompt using autoregressive language modeling."
+  },
+  "OpenVINO/gpt-neox-20b-fp16-ov": {
+    "highlight": "Generates text based on a prompt using autoregressive language modeling."
+  },
+  "OpenVINO/gpt-neox-20b-int8-ov": {
+    "highlight": "Generates text based on input prompts using a 20-billion-parameter autoregressive language model trained on diverse textual sources."
+  },
+  "OpenVINO/gpt-oss-20b-int4-ov": {
+    "highlight": "Generates reasoning and tool calls for agentic tasks like web browsing and code execution in harmony format."
+  },
+  "OpenVINO/gpt-oss-20b-int8-ov": {
+    "highlight": "Generates reasoning and tool calls for agentic tasks like web browsing and code execution in harmony format."
+  },
+  "OpenVINO/maskrcnn_r50-fp16-ov": {
+    "highlight": "Performs instance segmentation on images using Mask R-CNN with ResNet-50 backbone."
+  },
+  "OpenVINO/maskrcnn_r50-int8-ov": {
+    "highlight": "Performs instance segmentation on images using Mask R-CNN with ResNet-50 backbone."
+  },
+  "OpenVINO/maskrcnn_swint-fp16-ov": {
+    "highlight": "Performs instance segmentation on images using Mask R-CNN with Swin-Tiny architecture."
+  },
+  "OpenVINO/maskrcnn_swint-int8-ov": {
+    "highlight": "Performs instance segmentation on images using Mask R-CNN with Swin-Tiny architecture."
+  },
+  "OpenVINO/mistral-7b-instruct-v0.1-fp16-ov": {
+    "highlight": "Generates human-like text responses to conversational prompts using a fine-tuned 7B-parameter language model."
+  },
+  "OpenVINO/mixtral-8x7b-instruct-v0.1-int4-ov": {
+    "highlight": "Generates human-like responses to natural language instructions with support for multi-turn conversations."
+  },
+  "OpenVINO/mobilenet_v2-fp16-ov": {
+    "highlight": "Classifies images using a pre-trained MobileNet V2 model for object recognition tasks."
+  },
+  "OpenVINO/mobilenet_v2-int8-ov": {
+    "highlight": "Performs image classification on input images using a pre-trained neural network model."
+  },
+  "OpenVINO/mobilenet_v3_large-fp16-ov": {
+    "highlight": "Classifies images into predefined categories using a pre-trained MobileNet V3 large model."
+  },
+  "OpenVINO/mobilenet_v3_large-int8-ov": {
+    "highlight": "Classifies images into predefined categories using a pre-trained MobileNet V3 large model."
+  },
+  "OpenVINO/mobilenet_v3_small-fp16-ov": {
+    "highlight": "Classifies images using a pre-trained MobileNet V3 small model for object recognition tasks."
+  },
+  "OpenVINO/mobilenetv2_050_lamb_in1k-fp16-ov": {
+    "highlight": "Classifies images into one of 1000 categories using a mobile network architecture with feature extraction and embedding capabilities."
+  },
+  "OpenVINO/mobilenetv2_050_lamb_in1k-int8-ov": {
+    "highlight": "Classifies images into one of 1000 categories using a mobile neural network architecture trained on ImageNet."
+  },
+  "OpenVINO/mobilenetv2_100_ra_in1k-fp16-ov": {
+    "highlight": "Classifies images into one of 1000 categories using pre-trained MobileNetV2 architecture with feature extraction support."
+  },
+  "OpenVINO/mobilenetv2_100_ra_in1k-int8-ov": {
+    "highlight": "Classifies images into one of 1000 categories using pre-trained MobileNetV2 architecture with feature extraction support."
+  },
+  "OpenVINO/mobilenetv2_110d_ra_in1k-fp16-ov": {
+    "highlight": "Classifies images into one of 1000 categories using pre-trained MobileNetV2 architecture with feature extraction support."
+  },
+  "OpenVINO/mobilenetv2_110d_ra_in1k-int8-ov": {
+    "highlight": "Classifies images into one of 1000 categories using pre-trained MobileNetV2 architecture with feature extraction support."
+  },
+  "OpenVINO/mobilenetv2_120d_ra_in1k-fp16-ov": {
+    "highlight": "Classifies images into one of 1000 categories using pre-trained MobileNetV2 architecture with feature extraction support."
+  },
+  "OpenVINO/mobilenetv2_120d_ra_in1k-int8-ov": {
+    "highlight": "Classifies images into one of 1000 categories using pre-trained MobileNetV2 architecture with feature extraction support."
+  },
+  "OpenVINO/mobilenetv2_140_ra_in1k-fp16-ov": {
+    "highlight": "Classifies images into one of 1000 categories using pre-trained MobileNetV2 architecture with feature extraction and embedding capabilities."
+  },
+  "OpenVINO/mobilenetv2_140_ra_in1k-int8-ov": {
+    "highlight": "Classifies images into one of 1000 categories using pre-trained MobileNetV2 architecture with feature extraction support."
+  },
+  "OpenVINO/neural-chat-7b-v3-3-fp16-ov": {
+    "highlight": "Generates step-by-step mathematical solutions and explanations for arithmetic and reasoning problems."
+  },
+  "OpenVINO/neural-chat-7b-v3-3-int4-ov": {
+    "highlight": "Generates step-by-step mathematical solutions and explanations for arithmetic and reasoning problems."
+  },
+  "OpenVINO/neural-chat-7b-v3-3-int8-ov": {
+    "highlight": "Solves mathematical problems with step-by-step reasoning and conversational responses to user queries."
+  },
+  "OpenVINO/persimmon-8b-chat-fp16-ov": {
+    "highlight": "Generates text responses to user queries in conversational contexts with extended context support up to 16K tokens."
+  },
+  "OpenVINO/persimmon-8b-chat-int4-ov": {
+    "highlight": "Generates human-like responses to natural language queries in conversational contexts."
+  },
+  "OpenVINO/persimmon-8b-chat-int8-ov": {
+    "highlight": "Generates human-like text responses to natural language queries in conversational contexts."
+  },
+  "OpenVINO/phi-2-fp16-ov": {
+    "highlight": "Generates text responses for questions, chat conversations, and code snippets."
+  },
+  "OpenVINO/phi-2-int4-ov": {
+    "highlight": "Generates text responses in QA, chat, and code formats based on user prompts."
+  },
+  "OpenVINO/phi-2-int8-ov": {
+    "highlight": "Generates text responses in QA, chat, and code formats for standard prompts."
+  },
+  "OpenVINO/phi-4-fp16-ov": {
+    "highlight": "Generates text responses in chat format with strong reasoning and code generation capabilities."
+  },
+  "OpenVINO/phi-4-int4-ov": {
+    "highlight": "Generates text responses in chat format with strong reasoning and code generation capabilities."
+  },
+  "OpenVINO/phi-4-int8-ov": {
+    "highlight": "Generates text responses in chat format with strong reasoning and code generation capabilities."
+  },
+  "OpenVINO/pi05-libero-fp16-ov": {
+    "highlight": "Generates continuous robot actions from images, state, and language instructions for real-world task execution in unseen environments."
+  },
+  "OpenVINO/pi05-snapflow-libero-int4-ov": {
+    "highlight": "Generates continuous robot actions from images, state, and language instructions for real-world task execution in unseen environments."
+  },
+  "OpenVINO/pythia-12b-fp16-ov": {
+    "highlight": "Generates text based on prompts, with access to 154 training checkpoints for research into learning dynamics."
+  },
+  "OpenVINO/pythia-12b-int8-ov": {
+    "highlight": "Generates text based on prompts, with access to 154 training checkpoints for research into learning dynamics."
+  },
+  "OpenVINO/pythia-1b-int4-ov": {
+    "highlight": "Generates text based on prompts, with access to 154 training checkpoints for research into learning dynamics."
+  },
+  "OpenVINO/pythia-6.9b-fp16-ov": {
+    "highlight": "Generates text based on prompts, enabling research into language model learning dynamics and behavior across training scales."
+  },
+  "OpenVINO/pythia-6.9b-int4-ov": {
+    "highlight": "Generates text based on prompts, with access to 154 training checkpoints for research into learning dynamics."
+  },
+  "OpenVINO/pythia-6.9b-int8-ov": {
+    "highlight": "Generates text based on prompts, with access to 154 training checkpoints for research into learning dynamics."
+  },
+  "OpenVINO/resnet101-fp16-ov": {
+    "highlight": "Classifies images into predefined categories using a pre-trained ResNet101 architecture."
+  },
+  "OpenVINO/resnet101-int8-ov": {
+    "highlight": "Classifies images into predefined categories using a pre-trained ResNet101 architecture."
+  },
+  "OpenVINO/resnet152-fp16-ov": {
+    "highlight": "Classifies images into predefined categories using a pre-trained ResNet152 architecture."
+  },
+  "OpenVINO/resnet152-int8-ov": {
+    "highlight": "Classifies images into predefined categories using a pre-trained ResNet152 architecture."
+  },
+  "OpenVINO/resnet18-fp16-ov": {
+    "highlight": "Classifies images into predefined categories using a pre-trained ResNet18 architecture."
+  },
+  "OpenVINO/resnet18-int8-ov": {
+    "highlight": "Classifies images into predefined categories using a pre-trained ResNet18 architecture."
+  },
+  "OpenVINO/resnet34-fp16-ov": {
+    "highlight": "Classifies images into predefined categories using a pre-trained ResNet34 architecture."
+  },
+  "OpenVINO/resnet34-int8-ov": {
+    "highlight": "Classifies images into predefined categories using a pre-trained ResNet34 architecture."
+  },
+  "OpenVINO/resnet50-fp16-ov": {
+    "highlight": "Performs image classification using a ResNet50-based model for identifying objects in visual data."
+  },
+  "OpenVINO/resnet50-int8-ov": {
+    "highlight": "Classifies images using a ResNet50 architecture for object recognition tasks."
+  },
+  "OpenVINO/rfdetr_large-fp16-ov": {
+    "highlight": "Performs real-time object detection and instance segmentation on images with keypoint detection capabilities."
+  },
+  "OpenVINO/rfdetr_large-int8-ov": {
+    "highlight": "Performs real-time object detection and instance segmentation on images with keypoint detection capabilities."
+  },
+  "OpenVINO/rfdetr_medium-fp16-ov": {
+    "highlight": "Performs real-time object detection and instance segmentation on images with keypoint detection capabilities."
+  },
+  "OpenVINO/rfdetr_medium-int8-ov": {
+    "highlight": "Performs real-time object detection and instance segmentation on images with keypoint detection capabilities."
+  },
+  "OpenVINO/rfdetr_seg_large-fp16-ov": {
+    "highlight": "Performs real-time instance segmentation on images to identify and delineate individual objects."
+  },
+  "OpenVINO/rfdetr_seg_large-int8-ov": {
+    "highlight": "Performs real-time instance segmentation of objects in images with precise bounding boxes and masks."
+  },
+  "OpenVINO/rfdetr_seg_medium-fp16-ov": {
+    "highlight": "Performs real-time instance segmentation on images to identify and delineate individual objects."
+  },
+  "OpenVINO/rfdetr_seg_medium-int8-ov": {
+    "highlight": "Performs real-time instance segmentation of objects in images with precise bounding boxes and masks."
+  },
+  "OpenVINO/rfdetr_seg_small-fp16-ov": {
+    "highlight": "Performs real-time instance segmentation on images to identify and delineate individual objects."
+  },
+  "OpenVINO/rfdetr_seg_small-int8-ov": {
+    "highlight": "Performs real-time instance segmentation on images to identify and delineate individual objects."
+  },
+  "OpenVINO/rfdetr_seg_xlarge-fp16-ov": {
+    "highlight": "Performs real-time instance segmentation and object detection on images with precise bounding boxes and pixel-level masks."
+  },
+  "OpenVINO/rfdetr_seg_xlarge-int8-ov": {
+    "highlight": "Performs real-time instance segmentation on images to identify and delineate individual objects."
+  },
+  "OpenVINO/rfdetr_small-fp16-ov": {
+    "highlight": "Performs real-time object detection on images with instance segmentation and keypoint detection capabilities."
+  },
+  "OpenVINO/rfdetr_small-int8-ov": {
+    "highlight": "Performs real-time object detection and instance segmentation on images with keypoint detection capabilities."
+  },
+  "OpenVINO/rtdetr_50-fp16-ov": {
+    "highlight": "Performs real-time object detection on images with instance segmentation and keypoint detection capabilities."
+  },
+  "OpenVINO/rtdetr_50-int8-ov": {
+    "highlight": "Performs real-time object detection on images with instance segmentation and keypoint detection capabilities."
+  },
+  "OpenVINO/rtmdet_inst_tiny-fp16-ov": {
+    "highlight": "Performs instance segmentation on images, identifying and outlining individual objects within a scene."
+  },
+  "OpenVINO/rtmdet_inst_tiny-int8-ov": {
+    "highlight": "Performs instance segmentation on images to detect and mask individual objects."
+  },
+  "OpenVINO/smolvla-libero-bf16-ov": {
+    "highlight": "Processes visual inputs, robot state, and language instructions to generate actionable sequences for real-world robotic tasks."
+  },
+  "OpenVINO/smolvla-libero-fp16-ov": {
+    "highlight": "Processes visual inputs, robot state, and language instructions to generate actionable sequences for robotic tasks in real-world environments."
+  },
+  "OpenVINO/smolvla-libero-w8a16-ov": {
+    "highlight": "Generates action sequences from images, robot state, and language instructions for real-world robotics tasks."
+  },
+  "OpenVINO/ssd_mobilenet_v2-fp16-ov": {
+    "highlight": "Detects multiple objects in images using a pre-trained SSD MobileNet-V2 model for real-time vision applications."
+  },
+  "OpenVINO/ssd_mobilenet_v2-int8-ov": {
+    "highlight": "Detects multiple objects in a single image using a pre-trained SSD MobileNet-V2 model."
+  },
+  "OpenVINO/stable-diffusion-v1-5-fp16-ov": {
+    "highlight": "Generates photo-realistic images from text prompts using latent diffusion model with classifier-free guidance."
+  },
+  "OpenVINO/stable-diffusion-v1-5-int8-ov": {
+    "highlight": "Generates photo-realistic images from text prompts using a latent diffusion model."
+  },
+  "OpenVINO/stable-diffusion-xl-base-1.0-fp16-ov": {
+    "highlight": "Generates high-resolution images from text prompts using an ensemble of expert denoisers for improved visual fidelity."
+  },
+  "OpenVINO/stable-diffusion-xl-base-1.0-int8-ov": {
+    "highlight": "Generates high-resolution images from text prompts using an ensemble of expert denoisers for improved visual fidelity."
+  },
+  "OpenVINO/starcoder2-15b-fp16-ov": {
+    "highlight": "Generates code in 600+ programming languages based on context provided by prompts."
+  },
+  "OpenVINO/starcoder2-15b-int4-ov": {
+    "highlight": "Generates code in 600+ programming languages based on context provided by the user."
+  },
+  "OpenVINO/starcoder2-15b-int8-ov": {
+    "highlight": "Generates code in 600+ programming languages based on context provided by prompts."
+  },
+  "OpenVINO/starcoder2-7b-fp16-ov": {
+    "highlight": "Generates code in 17 programming languages based on context provided in prompts."
+  },
+  "OpenVINO/starcoder2-7b-int4-ov": {
+    "highlight": "Generates code in 17 programming languages based on context provided by the user."
+  },
+  "OpenVINO/starcoder2-7b-int8-ov": {
+    "highlight": "Generates code in 17 programming languages based on context provided in prompts."
+  },
+  "OpenVINO/vit_tiny_cls-fp16-ov": {
+    "highlight": "Classifies images into predefined categories using a vision transformer model trained on ImageNet-21k."
+  },
+  "OpenVINO/vit_tiny_cls-int8-ov": {
+    "highlight": "Classifies images into predefined categories using a vision transformer model trained on ImageNet-21k."
+  },
+  "OpenVINO/whisper-base-fp16-ov": {
+    "highlight": "Transcribes speech to text in multiple languages, supporting both speech recognition and speech translation tasks."
+  },
+  "OpenVINO/whisper-base-int4-ov": {
+    "highlight": "Transcribes spoken language into text in multiple languages, including speech translation from one language to another."
+  },
+  "OpenVINO/whisper-base-int8-ov": {
+    "highlight": "Transcribes spoken language into text in multiple languages, supporting both speech recognition and speech translation."
+  },
+  "OpenVINO/whisper-base.en-fp16-ov": {
+    "highlight": "Transcribes spoken audio into text with support for long-form audio and timestamped outputs."
+  },
+  "OpenVINO/whisper-base.en-int4-ov": {
+    "highlight": "Transcribes spoken audio into text with support for long-form audio and timestamped outputs."
+  },
+  "OpenVINO/whisper-base.en-int8-ov": {
+    "highlight": "Transcribes spoken audio into text with support for long-form audio and timestamped outputs."
+  },
+  "OpenVINO/whisper-large-v3-fp16-ov": {
+    "highlight": "Transcribes speech to text and supports speech translation across multiple languages."
+  },
+  "OpenVINO/whisper-large-v3-int4-ov": {
+    "highlight": "Transcribes speech to text and supports speech translation with language detection and timestamp prediction."
+  },
+  "OpenVINO/whisper-large-v3-int8-ov": {
+    "highlight": "Transcribes speech to text and supports speech translation across multiple languages."
+  },
+  "OpenVINO/whisper-large-v3-turbo-fp16-ov": {
+    "highlight": "Transcribes speech to text and supports speech translation across multiple languages."
+  },
+  "OpenVINO/whisper-large-v3-turbo-int4-ov": {
+    "highlight": "Transcribes speech to text and supports speech translation across multiple languages."
+  },
+  "OpenVINO/whisper-large-v3-turbo-int8-ov": {
+    "highlight": "Transcribes speech to text and supports speech translation across multiple languages."
+  },
+  "OpenVINO/whisper-medium-fp16-ov": {
+    "highlight": "Transcribes speech to text in multiple languages and performs speech translation without fine-tuning."
+  },
+  "OpenVINO/whisper-medium-int4-ov": {
+    "highlight": "Transcribes speech to text in multiple languages and performs speech translation without fine-tuning."
+  },
+  "OpenVINO/whisper-medium-int8-ov": {
+    "highlight": "Transcribes spoken language into text in multiple languages, including speech translation from one language to another."
+  },
+  "OpenVINO/whisper-medium.en-fp16-ov": {
+    "highlight": "Transcribes spoken audio into text with support for long-form audio and timestamped outputs."
+  },
+  "OpenVINO/whisper-medium.en-int4-ov": {
+    "highlight": "Transcribes spoken audio into text with support for long-form audio and timestamped outputs."
+  },
+  "OpenVINO/whisper-medium.en-int8-ov": {
+    "highlight": "Transcribes spoken audio into text with support for long-form audio and timestamped outputs."
+  },
+  "OpenVINO/whisper-small-fp16-ov": {
+    "highlight": "Transcribes spoken language into text in multiple languages without fine-tuning."
+  },
+  "OpenVINO/whisper-small-int4-ov": {
+    "highlight": "Transcribes spoken language into text in multiple languages without fine-tuning."
+  },
+  "OpenVINO/whisper-small.en-fp16-ov": {
+    "highlight": "Transcribes spoken audio into text with support for long-form audio and timestamped outputs."
+  },
+  "OpenVINO/whisper-small.en-int4-ov": {
+    "highlight": "Transcribes spoken audio into text with support for long-form audio and timestamped outputs."
+  },
+  "OpenVINO/whisper-small.en-int8-ov": {
+    "highlight": "Transcribes spoken audio into text with support for long-form audio and timestamped outputs."
+  },
+  "OpenVINO/whisper-tiny-fp16-ov": {
+    "highlight": "Transcribes spoken language into text in multiple languages, supporting both speech recognition and speech translation."
+  },
+  "OpenVINO/whisper-tiny-int4-ov": {
+    "highlight": "Transcribes spoken language into text in multiple languages, supporting both speech recognition and speech translation."
+  },
+  "OpenVINO/whisper-tiny-int8-ov": {
+    "highlight": "Transcribes spoken language into text in multiple languages, supporting both speech recognition and speech translation."
+  },
+  "OpenVINO/whisper-tiny.en-fp16-ov": {
+    "highlight": "Transcribes spoken audio into text with support for long-form audio and timestamped outputs."
+  },
+  "OpenVINO/whisper-tiny.en-int4-ov": {
+    "highlight": "Transcribes spoken audio into text with support for long-form audio and timestamped outputs."
+  },
+  "OpenVINO/whisper-tiny.en-int8-ov": {
+    "highlight": "Transcribes spoken audio into text with support for long-form audio through chunking and timestamp prediction."
+  },
+  "OpenVINO/yolox_l-fp16-ov": {
+    "highlight": "Performs object detection in images using a YOLOX-L-based model, enabling real-time detection of multiple object classes in visual data."
+  },
+  "OpenVINO/yolox_l-int8-ov": {
+    "highlight": "Detects objects in images using a YOLOX-L model configured for object detection tasks."
+  },
+  "OpenVINO/yolox_s-fp16-ov": {
+    "highlight": "Performs real-time object detection in images, identifying multiple objects using a single-stage detection approach."
+  },
+  "OpenVINO/yolox_s-int8-ov": {
+    "highlight": "Performs real-time object detection in images, identifying multiple objects for computer vision applications."
+  },
+  "OpenVINO/yolox_tiny-int8-ov": {
+    "highlight": "Detects objects in images using a YOLOX-Tiny model configured for inference with a small number of parameters."
+  },
+  "OpenVINO/yolox_x-fp16-ov": {
+    "highlight": "Detects objects in images using a YOLOX-based architecture with real-time inference capabilities."
+  },
+  "OpenVINO/yolox_x-int8-ov": {
+    "highlight": "Detects objects in images, suitable for real-time computer vision applications."
+  },
+  "OpenVINO/zephyr-7b-beta-fp16-ov": {
+    "highlight": "Generates conversational responses in a structured, role-based format with creative style outputs."
+  },
+  "OpenVINO/zephyr-7b-beta-int4-ov": {
+    "highlight": "Generates conversational responses tailored to user prompts with a focus on intent alignment."
+  },
+  "OpenVINO/zephyr-7b-beta-int8-ov": {
+    "highlight": "Generates conversational responses in a structured, role-based format with creative style outputs."
+  }
+}

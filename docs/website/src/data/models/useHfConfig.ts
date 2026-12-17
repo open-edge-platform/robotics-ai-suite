@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
-import type { HfConfig, Domain } from "./api";
 import chipsets from "./chipsets";
+import type { HfConfig, Domain } from "./utils";
 
 // Reads the Hugging Face catalog config from docusaurus `customFields` and
 // returns it as the `HfConfig` the data layer consumes.

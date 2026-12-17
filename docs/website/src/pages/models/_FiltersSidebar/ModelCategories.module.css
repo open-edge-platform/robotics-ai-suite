@@ -8,14 +8,14 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--size-6);
 }
 
 .item {
   border-radius: var(--size-4);
   overflow: hidden;
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: var(--size-1) solid rgba(255, 255, 255, 0.07);
   transition:
     background 0.25s ease,
     border-color 0.25s ease;
@@ -31,16 +31,16 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 16px;
+  padding: var(--size-14) var(--size-16);
   background: transparent;
   border: none;
   cursor: pointer;
   color: var(--geti-color-white, #fff);
-  font-size: 0.95rem;
+  font-size: var(--size-15_2);
   font-family: var(--geti-font-heading);
   font-weight: 500;
   text-align: left;
-  gap: 8px;
+  gap: var(--size-8);
 }
 
 .header:hover {
@@ -54,7 +54,7 @@
 .headerLeft {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--size-10);
   flex: 1;
   min-width: 0;
 }
@@ -65,7 +65,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 18px;
+  width: var(--size-18);
   color: var(--geti-color-white, #fff);
 }
 
@@ -105,31 +105,31 @@
 .subOptions {
   display: flex;
   flex-direction: column;
-  padding: 4px 0 10px 0;
+  padding: var(--size-4) 0 var(--size-10) 0;
 }
 
 .subOption {
   position: relative;
   width: 100%;
-  padding: 9px 16px 9px 40px;
+  padding: var(--size-9) var(--size-16) var(--size-9) var(--size-40);
   background: transparent;
   border: none;
   cursor: pointer;
   color: rgba(255, 255, 255, 0.8);
-  font-size: 0.88rem;
+  font-size: var(--size-14_08);
   text-align: left;
   transition:
     color 0.15s ease,
     background 0.15s ease;
-  border-radius: 6px;
+  border-radius: var(--size-6);
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--size-6);
 }
 
 .subOptionCheck {
   position: absolute;
-  left: 16px;
+  left: var(--size-16);
   display: flex;
   align-items: center;
   color: var(--geti-color-white, #fff);

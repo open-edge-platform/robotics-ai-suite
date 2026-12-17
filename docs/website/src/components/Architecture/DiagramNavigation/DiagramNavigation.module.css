@@ -1,0 +1,141 @@
+/* SPDX-FileCopyrightText: (C) 2026 Intel Corporation */
+/* SPDX-License-Identifier: Apache-2.0 */
+
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--size-4);
+  min-height: calc(var(--size-48) + var(--size-4));
+  padding: 0 var(--size-24);
+  overflow-x: auto;
+  white-space: nowrap;
+  font-size: var(--size-14);
+  color: var(--geti-color-white);
+  border-bottom: var(--size-1) solid rgba(220, 230, 255, 0.16);
+  background: #061735;
+}
+
+.breadcrumbs:focus {
+  outline: var(--size-2) solid var(--ifm-link-color);
+  outline-offset: calc(var(--size-2) * -1);
+}
+
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: var(--size-8);
+}
+
+.crumb > span[aria-hidden="true"] {
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.crumb button,
+.root {
+  border: 0;
+  padding: var(--size-8) 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.68);
+  font: inherit;
+  font-weight: 500;
+  transition: color 150ms ease;
+  cursor: pointer;
+}
+
+.crumb button:hover,
+.root:hover {
+  color: #ffffff;
+}
+
+.crumb button:focus-visible,
+.root:focus-visible {
+  outline: var(--size-2) solid var(--ifm-link-color);
+}
+
+.current {
+  display: flex;
+  align-items: center;
+  padding: var(--size-8) 0;
+  color: var(--geti-color-white);
+  font-weight: 600;
+}
+
+.root,
+.breadcrumbs > .current {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.toolbar {
+  display: flex;
+  margin-left: auto;
+  gap: var(--size-8);
+  padding: var(--size-8) var(--size-16);
+  background: #061735;
+  min-height: calc(var(--size-48) + var(--size-12));
+  align-items: center;
+  border-bottom: var(--size-1) solid rgba(220, 230, 255, 0.16);
+}
+
+.toolbar button {
+  min-height: var(--size-44);
+  padding: var(--size-6) var(--size-12);
+  border: var(--size-1) solid rgba(220, 230, 255, 0.26);
+  border-radius: var(--size-999);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--geti-color-white);
+  font: inherit;
+  font-weight: 600;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+  cursor: pointer;
+}
+
+.toolbar button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.toolbar button:focus-visible {
+  outline: var(--size-3) solid var(--ifm-link-color);
+  outline-offset: var(--size-2);
+}
+
+.toolbar button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .toolbar {
+    gap: var(--size-4);
+    padding: var(--size-8);
+  }
+
+  .breadcrumbs {
+    min-height: var(--size-48);
+    padding-inline: var(--size-12);
+    font-size: var(--size-13);
+  }
+
+  .crumb {
+    gap: var(--size-6);
+  }
+
+  .toolbar button {
+    padding-inline: var(--size-8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crumb button,
+  .root,
+  .toolbar button {
+    animation: none;
+    transition: none;
+  }
+}

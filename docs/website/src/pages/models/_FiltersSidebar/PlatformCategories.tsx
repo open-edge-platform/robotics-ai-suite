@@ -8,26 +8,30 @@ export type PlatformCategoryItem = {
   value: string;
   label: string;
   subtitle?: string;
+  disabled?: boolean;
 };
 
 type PlatformCategoriesProps = {
   items: PlatformCategoryItem[];
   selectedItems: string[];
   onSelectionChange: (selectedItem: string) => void;
+  title?: string;
+  showTier?: boolean;
 };
 
 export const PlatformCategories = ({
   items,
   selectedItems,
   onSelectionChange,
+  title = "Platform",
+  showTier = true,
 }: PlatformCategoriesProps): React.JSX.Element => {
   return (
     <div className={styles.wrapper}>
-      <h3 className={styles.title}>Platform</h3>
+      <h3 className={styles.title}>{title}</h3>
       <div className={styles.list}>
         {items.map((item) => {
           const isSelected = selectedItems.includes(item.value);
-          const label = getTierLabel(item.value) || item.label;
 
           return (
             <button
@@ -36,11 +40,13 @@ export const PlatformCategories = ({
               className={`${styles.card}${isSelected ? ` ${styles.cardSelected}` : ""}`}
               onClick={() => onSelectionChange(item.value)}
               aria-pressed={isSelected}
+              disabled={item.disabled}
             >
               <span className={styles.leadingIcon}>
                 {isSelected ? <CheckMark /> : <ChipsetIcon />}
               </span>
-              <span className={styles.label}>{label}</span>
+              {showTier && getTierLabel(item.value)}{" "}
+              <span className={styles.label}>{item.label}</span>
             </button>
           );
         })}

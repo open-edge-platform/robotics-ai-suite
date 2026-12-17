@@ -15,25 +15,25 @@
   position: relative;
   z-index: 1;
   margin: 0 auto;
-  padding: 3.5rem 1.5rem 2.5rem;
+  padding: var(--size-144) var(--size-24) var(--size-56);
 }
 
 .heroTitle {
   color: var(--geti-color-white);
   font-weight: 700;
-  font-size: 60px;
+  font-size: var(--size-60);
   line-height: 1;
-  margin: 0 0 1.5rem;
-  text-shadow: 2px 2px 2px rgba(23, 20, 98, 0.86);
+  margin: 0 0 var(--size-24);
+  text-shadow: var(--size-2) var(--size-2) var(--size-2) rgba(23, 20, 98, 0.86);
 }
 
 .heroText {
   color: var(--geti-color-white);
-  font-size: 18px;
-  line-height: 28px;
-  max-width: 860px;
+  font-size: var(--size-18);
+  line-height: var(--size-28);
+  max-width: var(--size-860);
   margin: 0;
-  text-shadow: 2px 2px 2px rgba(23, 20, 98, 0.86);
+  text-shadow: var(--size-2) var(--size-2) var(--size-2) rgba(23, 20, 98, 0.86);
 }
 
 /* ── Main ── */
@@ -55,10 +55,10 @@
 
 .container {
   margin: 0 auto;
-  padding: 4rem 1.5rem;
+  padding: var(--size-64) var(--size-24);
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: var(--size-48);
 }
 
 /* ── Tabs ── */
@@ -66,8 +66,8 @@
   width: 100%;
 
   & > ul {
-    gap: 26px;
-    border-bottom: 1px solid #ffffff1f;
+    gap: var(--size-26);
+    border-bottom: var(--size-1) solid #ffffff1f;
     overflow-x: auto;
     white-space: nowrap;
     -webkit-overflow-scrolling: touch;

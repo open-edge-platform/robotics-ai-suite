@@ -1,13 +1,13 @@
 import Link from "@docusaurus/Link";
-import { type Model } from "@site/src/data/models/api";
-import styles from "./styles.module.css";
+import { IndexModelDetails } from "@site/src/data/models/utils";
 import External from "../../../static/img/icon/external.svg";
 import GithubGray from "../../../static/img/icon/github-gray.png";
 import HuggingFace from "../../../static/img/icon/hugging-face.png";
 import Paper from "../../../static/img/icon/paper.png";
+import styles from "./styles.module.css";
 
 type ModelLinksProps = {
-  model: Model;
+  model: IndexModelDetails;
 };
 
 type LinkItem = {
@@ -18,9 +18,9 @@ type LinkItem = {
 
 export const ModelLinks = ({ model }: ModelLinksProps) => {
   const links = [
-    { label: "Hugging Face", icon: HuggingFace, href: model.links.huggingface },
-    { label: "GitHub", icon: GithubGray, href: model.links.github },
-    { label: "Paper", icon: Paper, href: model.links.paper },
+    { label: "Hugging Face", icon: HuggingFace, href: model.huggingfaceUrl },
+    { label: "GitHub", icon: GithubGray, href: "" },
+    { label: "Paper", icon: Paper, href: "" },
   ].filter((link): link is LinkItem => Boolean(link.href));
 
   if (links.length === 0) {

@@ -58,6 +58,7 @@ async function run() {
       }
       try {
         await checkSite(browser, testUrl, origin);
+        await checkIndexUnavailable(browser, testUrl, origin);
       } finally {
         await browser.close();
       }
@@ -79,6 +80,76 @@ async function checkSite(browser, testUrl, origin) {
     } else {
       route.continue();
     }
+  });
+
+  await page.route("**/hf-index/**", async (route) => {
+    const path = new URL(route.request().url()).pathname;
+    if (path.endsWith("/latest.json")) {
+      await route.fulfill({
+        contentType: "application/json",
+        body: JSON.stringify({ snapshot: "test-snapshot" }),
+      });
+      return;
+    }
+    if (path.endsWith("/index.json")) {
+      await route.fulfill({
+        contentType: "application/json",
+        body: JSON.stringify([
+          {
+            id: "OpenVINO/act-fp16-ov",
+            huggingface_url: "https://huggingface.co/OpenVINO/act-fp16-ov",
+            pipeline_tag: "robotics",
+            category: [
+              "Gen AI/Object detection",
+              "Physical AI/Robotics",
+              "Vision AI/Object detection",
+            ],
+            license: "Apache-2.0",
+            base_model: [],
+            library_name: "openvino",
+            likes: 1,
+          },
+          {
+            id: "ExampleOrg/unhighlighted-model",
+            huggingface_url: "https://huggingface.co/ExampleOrg/unhighlighted-model",
+            summary: "Snapshot summary appears for models without curated highlights.",
+            pipeline_tag: "image-classification",
+            category: ["Vision AI/Image classification"],
+            license: "Apache-2.0",
+            base_model: [],
+            library_name: "transformers",
+            likes: 0,
+          },
+        ]),
+      });
+      return;
+    }
+    if (path.endsWith("/model-card.json")) {
+      await route.fulfill({
+        contentType: "application/json",
+        body: JSON.stringify({
+          header: {
+            id: "OpenVINO/act-fp16-ov",
+            huggingface_url: "https://huggingface.co/OpenVINO/act-fp16-ov",
+            pipeline_tag: "robotics",
+            collection: [],
+            category: [
+              "Gen AI/Object detection",
+              "Physical AI/Robotics",
+              "Vision AI/Object detection",
+            ],
+            license: "Apache-2.0",
+            license_link: "",
+            base_model: [],
+            likes: 1,
+            model_gallery_id: "act-fp16-ov",
+          },
+          payload: "# ACT FP16 OV\n\nTest model card.",
+        }),
+      });
+      return;
+    }
+    await route.continue();
   });
 
   let totalTests = 0;
@@ -158,7 +229,20 @@ async function checkSite(browser, testUrl, origin) {
       }
     }
     if (route === "/models/") {
-      const detailUrl = new URL("models/act-fp16-ov/", `${testUrl.replace(/\/?$/, "/")}`);
+      await page.getByText("Snapshot summary appears for models without curated highlights.", { exact: true }).waitFor({ state: "visible" });
+      console.log("  ✓ unhighlighted indexed model is listed with its snapshot summary");
+      await page.getByRole("button", { name: "Vision AI" }).click();
+      const multiDomainCard = page.locator('a[href*="OpenVINO%2Fact-fp16-ov"]');
+      try {
+        await multiDomainCard.waitFor({ state: "visible", timeout: 5000 });
+        console.log("  ✓ model in multiple domains remains visible under Vision AI filter");
+      } catch {
+        failures.push("Multi-domain model missing under its non-primary Vision AI domain");
+      }
+      await page.getByRole("button", { name: "Vision AI" }).click();
+    }
+    if (route === "/models/") {
+      const detailUrl = new URL(`models/${encodeURIComponent("OpenVINO/act-fp16-ov")}/`, `${testUrl.replace(/\/?$/, "/")}`);
       await page.evaluate((path) => {
         history.pushState({}, "", path);
         dispatchEvent(new PopStateEvent("popstate"));
@@ -166,7 +250,10 @@ async function checkSite(browser, testUrl, origin) {
       await page.waitForFunction(() => document.title.includes("act-fp16-ov"), null, { timeout: 15000 });
       // Client navigation remounts the footer; the previous page's global loaded flag stays true.
       await page.waitForSelector("#footer-custom-content #recode50footer", { state: "attached", timeout: 15000 });
-      console.log("  ✓ /models/act-fp16-ov/ resolved through client navigation");
+      if (await page.getByText("Architecture", { exact: true }).count() === 0) {
+        failures.push("Model detail did not expose Architecture tab from model_gallery_id");
+      }
+      console.log("  ✓ /models/OpenVINO%2Fact-fp16-ov/ resolved through client navigation");
     }
     if (route === "/development-stack/ai-suite-robotics/") {
       // Verify raw markdown export for AiActions resolves cleanly
@@ -213,6 +300,33 @@ async function checkSite(browser, testUrl, origin) {
     process.exitCode = 1;
   } else {
     console.log("✅ Website regression checks passed!");
+  }
+}
+
+async function checkIndexUnavailable(browser, testUrl, origin) {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.route("**/*", (route) => {
+    if (new URL(route.request().url()).origin !== origin) {
+      route.abort();
+    } else {
+      route.continue();
+    }
+  });
+  await page.route("**/hf-index/**", (route) =>
+    route.fulfill({ status: 503, contentType: "application/json", body: "{}" }),
+  );
+
+  try {
+    await page.goto(new URL("./", testUrl).href, { waitUntil: "commit" });
+    await page.waitForFunction(() => document.documentElement.getAttribute("data-has-hydrated") === "true");
+    await page.getByRole("alert").getByText("Featured AI models are temporarily unavailable.").waitFor({ state: "visible" });
+    await page.goto(new URL("models/", testUrl).href, { waitUntil: "commit" });
+    await page.waitForFunction(() => document.documentElement.getAttribute("data-has-hydrated") === "true");
+    await page.getByRole("alert").getByText("Failed to load the model index. Please try again later.").waitFor({ state: "visible" });
+    console.log("  ✓ Homepage and catalog show fallback states when the model index is unavailable");
+  } finally {
+    await context.close();
   }
 }
 

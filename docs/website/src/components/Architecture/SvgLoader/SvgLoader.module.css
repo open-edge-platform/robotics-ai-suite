@@ -1,0 +1,24 @@
+/* SPDX-FileCopyrightText: (C) 2026 Intel Corporation */
+/* SPDX-License-Identifier: Apache-2.0 */
+
+.viewer {
+  width: 100%;
+  min-width: 0;
+}
+
+.diagram {
+  overflow: auto;
+
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: var(--ifm-background-surface-color);
+  }
+}
+
+.loading {
+  margin: 0;
+  padding: var(--size-24);
+  color: var(--geti-color-white);
+}

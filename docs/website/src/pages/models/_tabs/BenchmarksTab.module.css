@@ -1,13 +1,13 @@
 .container {
   flex: 1;
-  gap: 1.5rem;
+  gap: var(--size-24);
   display: flex;
   min-width: 0;
   flex-direction: column;
 
-  border-radius: 0.75rem;
+  border-radius: var(--size-12);
   background-color: #ffffff0d;
-  padding: 1rem;
+  padding: var(--size-16);
 }
 
 .legend {
@@ -16,35 +16,35 @@
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1.25rem;
+  gap: var(--size-12) var(--size-20);
 }
 
 .legendItem {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.8rem;
+  gap: var(--size-8);
+  font-size: var(--size-12_8);
   color: var(--geti-color-white, #fff);
 }
 
 .legendSwatch {
-  width: 0.75rem;
-  height: 0.75rem;
-  border-radius: 0.125rem;
+  width: var(--size-12);
+  height: var(--size-12);
+  border-radius: var(--size-2);
   display: inline-block;
 }
 
 .chartSection {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--size-8);
   min-width: 0;
 }
 
 .chartTitle {
   margin: 0;
   font-family: var(--geti-font-heading);
-  font-size: 0.9rem;
+  font-size: var(--size-14_4);
   font-weight: 600;
   color: var(--geti-color-white, #fff);
   letter-spacing: 0.02em;
@@ -53,31 +53,4 @@
 .chartUnit {
   font-weight: 400;
   color: rgba(255, 255, 255, 0.65);
-}
-
-.chartArea {
-  position: relative;
-}
-
-.comingSoonOverlay {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  background-color: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(2px);
-  border-radius: 0.5rem;
-}
-
-.comingSoonText {
-  font-family: var(--geti-font-heading);
-  font-size: clamp(1.75rem, 5vw, 3rem);
-  font-weight: 800;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--geti-color-white, #fff);
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
 }
