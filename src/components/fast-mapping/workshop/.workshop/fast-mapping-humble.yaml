@@ -50,3 +50,99 @@ actions:
     wait %2 2>/dev/null || true
     # fast_mapping_node ignores SIGINT/SIGTERM
     pkill -9 -x fast_mapping_no || true
+  # Build fast_mapping with the optional intel-spatial-oneapi GPU backend (-DWITH_SPATIAL_ONEAPI=ON) in ~/fm_ws.
+  # Stream the component source into ~/fast-mapping-src from the host first:
+  #   git -C "$(git rev-parse --show-toplevel)" archive HEAD:src/components/fast-mapping | workshop exec fast-mapping-humble -- \
+  #     sh -c 'rm -rf ~/fast-mapping-src && mkdir ~/fast-mapping-src && tar -x -C ~/fast-mapping-src'
+  build-spatial-gpu: |
+    export DEBIAN_FRONTEND=noninteractive
+    set -a; . /etc/environment; set +a
+    source /opt/ros/*/setup.bash
+    SRC=${1:-$HOME/fast-mapping-src}
+    [ -f "$SRC/src/fast_mapping/src/fast_mapping_lib/SpatialVoxelMap.cpp" ] || {
+      echo "No fast-mapping source with SpatialVoxelMap in $SRC. Stream it from the host:"
+      echo "  git -C \"\$(git rev-parse --show-toplevel)\" archive HEAD:src/components/fast-mapping | workshop exec $(hostname) -- sh -c 'rm -rf ~/fast-mapping-src && mkdir ~/fast-mapping-src && tar -x -C ~/fast-mapping-src'"
+      false
+    }
+    sudo -E apt-get update -q
+    sudo -E apt-get install -y -q libspatial-dev intel-oneapi-compiler-dpcpp-cpp-runtime \
+      g++ cmake ninja-build python3-colcon-common-extensions libboost-dev libeigen3-dev \
+      libopencv-dev ros-$ROS_DISTRO-ament-cmake-gtest ros-$ROS_DISTRO-ament-lint-auto
+    SYCL_DIR=$(dirname "$(readlink -f /opt/intel/oneapi/compiler/latest/lib/libsycl.so.9)")
+    UMF_DIR=$(dirname "$(find /opt/intel/oneapi/umf -name 'libumf.so.1' 2>/dev/null | sort -V | tail -n 1)")
+    export LD_LIBRARY_PATH="$SYCL_DIR:$UMF_DIR:$LD_LIBRARY_PATH"
+    rm -rf ~/fm_ws && mkdir -p ~/fm_ws && cd ~/fm_ws
+    colcon build --base-paths "$SRC/src" --packages-select fast_mapping \
+      --cmake-args -DCMAKE_BUILD_TYPE=Release -DWITH_SPATIAL_ONEAPI=ON -DBUILD_TESTING=ON \
+      -DCMAKE_EXE_LINKER_FLAGS="-Wl,-rpath,$SYCL_DIR -Wl,-rpath,$UMF_DIR"
+    TEST_BIN=$(find ~/fm_ws/build/fast_mapping -name test_spatial_voxel_map -type f | head -n 1)
+    [ -x "$TEST_BIN" ] && "$TEST_BIN"
+  # Tutorial bag replay on the intel-spatial-oneapi GPU backend with RViz2 (requires build-spatial-gpu and desktop plug).
+  # Optional argument: spatial_backend (auto [default], level_zero, opencl, or shared_gpu_openvino).
+  bag-replay-gpu: |
+    python3 -c 'import ctypes as c, os; x = c.CDLL("libX11.so.6"); x.XOpenDisplay.restype = c.c_void_p; exit(not x.XOpenDisplay(os.environ.get("DISPLAY", "").encode()))' || { echo "Cannot open X display '${DISPLAY:-unset}'. Reconnect the desktop plug: workshop disconnect $(hostname)/robotics-ai-suite:desktop; workshop connect $(hostname)/robotics-ai-suite:desktop"; false; }
+    source /opt/ros/*/setup.bash
+    [ -f ~/fm_ws/install/setup.bash ] || { echo "GPU overlay not built yet; run: workshop run $(hostname) build-spatial-gpu"; false; }
+    source ~/fm_ws/install/setup.bash
+    BACKEND=${1:-auto}
+    DEVICE=auto
+    [ "$BACKEND" = "shared_gpu_openvino" ] && DEVICE=igpu
+    RVIZ_CFG=$(ros2 pkg prefix fast_mapping)/share/fast_mapping/launch/config/fastmapping_tutorial_config.rviz
+    pkill -9 -x fast_mapping_no || true
+    ~/fm_ws/install/fast_mapping/lib/fast_mapping/fast_mapping_node --ros-args \
+      -p backend:=spatial_oneapi -p spatial_device:="$DEVICE" -p spatial_backend:="$BACKEND" > /tmp/fast_mapping_gpu_node.log 2>&1 &
+    sleep 3
+    QT_QPA_PLATFORM=xcb rviz2 -d "$RVIZ_CFG" > /tmp/fast_mapping_rviz.log 2>&1 &
+    sleep 2
+    ros2 bag play /opt/ros/$ROS_DISTRO/share/bagfiles/spinning
+    pkill -9 -x fast_mapping_no || true
+  # Headless bag replay on the intel-spatial-oneapi GPU backend; reports maps and xe GPU compute cycles.
+  # Optional argument: spatial_backend (auto [default], level_zero, opencl, or shared_gpu_openvino).
+  bag-replay-gpu-headless: |
+    source /opt/ros/*/setup.bash
+    [ -f ~/fm_ws/install/setup.bash ] || { echo "GPU overlay not built yet; run: workshop run $(hostname) build-spatial-gpu"; false; }
+    source ~/fm_ws/install/setup.bash
+    BACKEND=${1:-auto}
+    DEVICE=auto
+    [ "$BACKEND" = "shared_gpu_openvino" ] && DEVICE=igpu
+    pkill -9 -x fast_mapping_no || true
+    ~/fm_ws/install/fast_mapping/lib/fast_mapping/fast_mapping_node --ros-args \
+      -p backend:=spatial_oneapi -p spatial_device:="$DEVICE" -p spatial_backend:="$BACKEND" > /tmp/fast_mapping_gpu_node.log 2>&1 &
+    NPID=$!
+    sleep 4
+    ros2 bag play /opt/ros/$ROS_DISTRO/share/bagfiles/spinning > /tmp/fast_mapping_gpu_bag.log 2>&1 &
+    BPID=$!
+    python3 - <<'EOF'
+    import time
+    import rclpy
+    from rclpy.qos import QoSProfile, DurabilityPolicy
+    from nav_msgs.msg import OccupancyGrid
+    from visualization_msgs.msg import MarkerArray
+    rclpy.init()
+    node = rclpy.create_node("fast_mapping_gpu_check")
+    qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+    got = {"fused": 0, "grid": 0}
+    def on_fused(m):
+        got["fused"] += 1
+        got["voxels"] = sum(len(k.points) for k in m.markers)
+    def on_grid(m):
+        got["grid"] += 1
+        known = sum(1 for c in m.data if c >= 0)
+        occ = sum(1 for c in m.data if c > 50)
+        got["cells"] = (m.info.width, m.info.height, m.info.resolution, known, occ)
+    node.create_subscription(MarkerArray, "/world/fused_map", on_fused, qos)
+    node.create_subscription(OccupancyGrid, "/world/map", on_grid, qos)
+    end = time.time() + 16
+    while time.time() < end:
+        rclpy.spin_once(node, timeout_sec=0.1)
+    print(f"/world/fused_map: {got['fused']} updates, {got.get('voxels', 0)} voxels in last")
+    w, h, r, known, occ = got.get("cells", (0, 0, 0.0, 0, 0))
+    print(f"/world/map: {got['grid']} updates, {w}x{h} cells @ {r:.3f} m, {known} known ({occ} occupied)")
+    rclpy.shutdown()
+    EOF
+    wait "$BPID" 2>/dev/null || true
+    CCS=$(grep -h "drm-cycles-ccs:" /proc/$NPID/fdinfo/* 2>/dev/null | awk '{if($2>m)m=$2} END{print m+0}')
+    echo "GPU compute cycles (xe ccs): $CCS"
+    grep "Processed" /tmp/fast_mapping_gpu_node.log | tail -1 || true
+    kill -9 "$NPID" 2>/dev/null || true
+    pkill -9 -x fast_mapping_no || true
