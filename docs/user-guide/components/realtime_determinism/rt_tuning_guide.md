@@ -27,6 +27,7 @@ To achieve real-time determinism and utilize the available Intel silicon feature
    | Intel(R) SpeedStep | Enabled | Intel Advanced Menu ⟶ Power & Performance ⟶ CPU - Power Management Control |
    | Intel(R) Shift Technology | Enabled | Intel Advanced Menu ⟶ Power & Performance ⟶ CPU - Power Management Control |
    | Intel(R) Turbo Mode | Enabled | Intel Advanced Menu ⟶ Power & Performance ⟶ CPU - Power Management Control |
+   | Resource Priority Feature | Disabled | Intel Advanced Menu ⟶ Power & Performance ⟶ CPU - Power Management Control |
    | C States | Enabled | Intel Advanced Menu ⟶ Power & Performance ⟶ CPU - Power Management Control |
    | HWP Autonomous EPP Grouping | Disabled | Intel Advanced Menu ⟶ Power & Performance ⟶ CPU - Power Management Control |
    | RC6 (Render Standby) | Disabled | Intel Advanced Menu ⟶ Power & Performance ⟶ GT - Power Management Control |
@@ -40,7 +41,10 @@ To achieve real-time determinism and utilize the available Intel silicon feature
    | ACPI S3 Support | Disabled | Intel Advanced Menu ⟶ ACPI Settings |
    | Low Power S0 Idle Capability | Disabled | Intel Advanced Menu ⟶ ACPI Settings |
    | Native ASPM | Disabled | Intel Advanced Menu ⟶ ACPI Settings |
-   | Legacy IO Low Latency | Enabled | Intel Advanced Menu ⟶ PCH-IO Configuration |
+   | Legacy IO Low Latency | Disabled | Intel Advanced Menu ⟶ PCH-IO Configuration |
+   | ASPM | Disabled | Intel Advanced Menu ⟶ PCI Express Configuration |
+   | L1Substates | Disabled | Intel Advanced Menu ⟶ PCI Express Configuration |
+   | PTM | Enabled | Intel Advanced Menu ⟶ PCI Express Configuration |
 
    </TabItem>
    <TabItem value="generic-non-real-time" label="Generic (non-real-time)">
@@ -54,6 +58,7 @@ To achieve real-time determinism and utilize the available Intel silicon feature
    | Intel(R) SpeedStep | Enabled | Intel Advanced Menu ⟶ Power & Performance ⟶ CPU - Power Management Control |
    | Intel(R) Shift Technology | Enabled | Intel Advanced Menu ⟶ Power & Performance ⟶ CPU - Power Management Control |
    | Intel(R) Turbo Mode | Enabled | Intel Advanced Menu ⟶ Power & Performance ⟶ CPU - Power Management Control |
+   | Resource Priority Feature | Enabled | Intel Advanced Menu ⟶ Power & Performance ⟶ CPU - Power Management Control |
    | C States | Enabled | Intel Advanced Menu ⟶ Power & Performance ⟶ CPU - Power Management Control |
    | HWP Autonomous EPP Grouping | Disabled | Intel Advanced Menu ⟶ Power & Performance ⟶ CPU - Power Management Control |
    | RC6 (Render Standby) | Enabled | Intel Advanced Menu ⟶ Power & Performance ⟶ GT - Power Management Control |
@@ -68,11 +73,16 @@ To achieve real-time determinism and utilize the available Intel silicon feature
    | Low Power S0 Idle Capability | Disabled | Intel Advanced Menu ⟶ ACPI Settings |
    | Native ASPM | Auto | Intel Advanced Menu ⟶ ACPI Settings |
    | Legacy IO Low Latency | Disabled | Intel Advanced Menu ⟶ PCH-IO Configuration |
+   | ASPM | Auto | Intel Advanced Menu ⟶ PCI Express Configuration |
+   | L1Substates | L1.1&L1.2 | Intel Advanced Menu ⟶ PCI Express Configuration |
+   | PTM | Enabled | Intel Advanced Menu ⟶ PCI Express Configuration |
 
    </TabItem>
    </Tabs>
 
    **Note<sup>*</sup>**: Active SOC-North Efficient-cores can be enabled **all** on Intel® Core™ Ultra Series 3 Processors, while still **0** on Intel® Core™ Ultra Series 2 Processors under Real-time Optimization.
+
+   **Note**: For best real-time performance, disable ASPM and L1 Substates, enabled PTM on all populated root ports. If a root port is populated, you will see a DevID and VenID in the Device Vendor ID field.
 
 ## Modify Boot Parameters
 
@@ -91,7 +101,7 @@ sudo sed -i 's/intel_pstate=disable intel.max_cstate=0 intel_idle.max_cstate=0 p
 # Modify default cmdline parameter to affinity irq to core 0-7
 sudo sed -i 's/irqaffinity=0 /irqaffinity=0-7 /g' /etc/grub.d/10_eci_experimental
 # Modify default cmdline parameter to isolate cpus to core 8-11
-sudo sed -i 's/isolcpus=[^ ]* rcu_nocbs=[^ ]* nohz_full=[^ ]*/isolcpus=8-11 rcu_nocbs=8-11 nohz_full=8-11/g' /etc/grub.d/10_eci_experimental
+sudo sed -i 's/isolcpus=[^ ]* rcu_nocbs=[^ ]* nohz_full=[^ ]*/isolcpus=domain,managed_irq,8-11 rcu_nocbs=8-11 nohz_full=8-11/g' /etc/grub.d/10_eci_experimental
 # Modify default cmdline parameter to set efi=noruntime
 sudo sed -i 's/efi=[^ ]*/efi=noruntime/g' /etc/grub.d/10_eci_experimental
 # Kernel parameters need to load the correct Xe firmware
@@ -113,7 +123,7 @@ sudo sed -i 's/intel_pstate=disable intel.max_cstate=0 intel_idle.max_cstate=0 p
 # Modify default cmdline parameter to affinity irq to core 0-9
 sudo sed -i 's/irqaffinity=0 /irqaffinity=0-9 /g' /etc/grub.d/10_eci_experimental
 # Modify default cmdline parameter to isolate cpus to core 10-13
-sudo sed -i 's/isolcpus=[^ ]* rcu_nocbs=[^ ]* nohz_full=[^ ]*/isolcpus=10-13 rcu_nocbs=10-13 nohz_full=10-13/g' /etc/grub.d/10_eci_experimental
+sudo sed -i 's/isolcpus=[^ ]* rcu_nocbs=[^ ]* nohz_full=[^ ]*/isolcpus=domain,managed_irq,10-13 rcu_nocbs=10-13 nohz_full=10-13/g' /etc/grub.d/10_eci_experimental
 # Modify default cmdline parameter to set efi=noruntime
 sudo sed -i 's/efi=[^ ]*/efi=noruntime/g' /etc/grub.d/10_eci_experimental
 # Modify default cmdline parameter to set iommu to passthrough mode
@@ -392,7 +402,16 @@ you understand the implications before stopping a service.
 
 ```bash
 #systemctl stop <service>
-systemctl stop fwupd-refresh.timer fwupd.service snapd.socket snapd.service
+systemctl stop fwupd-refresh.timer fwupd.service apt-daily.timer apt-daily.service apt-daily-upgrade.timer apt-daily-upgrade.service
+```
+
+## Disable Wayland
+
+The display server protocol Wayland's mandatory graphics compositing architecture introduces additional scheduling overhead, GPU driver lock contention and interrupt interference.
+
+```bash
+sudo sed -i 's/#WaylandEnable=/WaylandEnable=/g' /etc/gdm3/custom.conf
+sudo systemctl restart gdm3
 ```
 
 ## Prevent integrated graphics from changing power states
