@@ -466,7 +466,7 @@ Please use `rt-tests v2.6` to collect performance, which support pinning threads
 Follow with below steps, you can find `cyclictest v2.6` in `rt-tests-2.6`:
 
 ```bash
-wget https://web.git.kernel.org/pub/scm/utils/rt-tests/rt-tests.git/snapshot/rt-tests-2.6.tar.gz
+wget https://git.kernel.org/pub/scm/utils/rt-tests/rt-tests.git/snapshot/rt-tests-2.6.tar.gz
 tar zxvf rt-tests-2.6.tar.gz
 cd rt-tests-2.6
 make
