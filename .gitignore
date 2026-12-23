@@ -164,6 +164,7 @@ lightning_logs
 # Autosummary generated rst files
 library/**/_autosummary/
 /models/
+/hf-index-build/
 
 # Benchmark & example outputs
 benchmark_results/

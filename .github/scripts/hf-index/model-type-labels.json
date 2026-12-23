@@ -1,0 +1,11 @@
+{
+  "any-to-any": "Any to any",
+  "automatic-speech-recognition": "Automatic speech recognition",
+  "image-classification": "Image classification",
+  "image-segmentation": "Image segmentation",
+  "image-text-to-text": "Image text to text",
+  "object-detection": "Object detection",
+  "robotics": "Robotics",
+  "text-generation": "Text generation",
+  "text-to-image": "Text to image"
+}
