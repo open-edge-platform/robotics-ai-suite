@@ -1,11 +1,20 @@
 .container {
-  padding: calc(var(--size-70) / 2) 0;
+  padding: var(--size-68) 0;
 }
 
 .cards {
   gap: var(--size-16);
   display: flex;
   margin-top: var(--size-48);
+}
+
+.exploreMore {
+  margin-top: var(--size-48);
+  font-size: var(--font-size-16);
+}
+
+.card {
+  max-width: var(--size-270);
 }
 
 @media (max-width: 996px) {
@@ -24,13 +33,4 @@
   .cards {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-
-.exploreMore {
-  margin-top: 48px;
-  font-size: var(--font-size-16);
-}
-
-.card {
-  max-width: var(--size-270);
 }

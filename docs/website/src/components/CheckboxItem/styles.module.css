@@ -10,7 +10,7 @@
   width: var(--size-12);
   height: var(--size-12);
   border-radius: var(--size-2);
-  border: 1px solid rgba(227, 227, 229, 0.8);
+  border: var(--size-1) solid rgba(227, 227, 229, 0.8);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -27,12 +27,4 @@
   color: var(--geti-color-white);
   line-height: var(--size-16);
   user-select: none;
-}
-
-.checkboxCount {
-  margin-left: auto;
-  font-size: var(--size-12);
-  color: #ffffff80;
-  padding-left: var(--size-8);
-  font-weight: 500;
 }

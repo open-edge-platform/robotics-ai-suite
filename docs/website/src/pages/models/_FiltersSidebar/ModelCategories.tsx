@@ -1,11 +1,11 @@
+import { Domain } from "@site/src/data/models/utils";
 import React from "react";
 import AiBrain from "../../../../static/img/icon/ai-brain.svg";
+import CheckMark from "../../../../static/img/icon/check-mark.svg";
 import ChevronDown from "../../../../static/img/icon/chevron-down.svg";
 import Eye from "../../../../static/img/icon/eye.svg";
 import Robot from "../../../../static/img/icon/robot.svg";
-import CheckMark from "../../../../static/img/icon/check-mark.svg";
 import styles from "./ModelCategories.module.css";
-import { Domain } from "@site/src/data/models/api";
 
 export type SubOption = {
   label: string;
@@ -24,7 +24,7 @@ export type ModelCategoriesProps = {
   selectedDomain: string;
   selectedCategory: string | undefined;
   onToggle: (value: string | undefined) => void;
-  onCategoryToggle: (category: string | undefined, domain?: string) => void;
+  onCategoryToggle: (value: string | undefined) => void;
 };
 
 export const DEFAULT_CATEGORIES: Category[] = [
@@ -33,10 +33,10 @@ export const DEFAULT_CATEGORIES: Category[] = [
     label: "Gen AI",
     icon: <AiBrain />,
     subOptions: [
-      { label: "Text Generation", value: "text-generation" },
-      { label: "Vision-Language", value: "image-text-to-text" },
-      { label: "Speech Recognition", value: "automatic-speech-recognition" },
-      { label: "Image Generation", value: "text-to-image" },
+      { label: "Text & Reasoning", value: "text-reasoning" },
+      { label: "Vision-Language", value: "vision-language" },
+      { label: "Speech & Audio", value: "speech-audio" },
+      { label: "Image & Video Generation", value: "image-video-generation" },
     ],
   },
   {
@@ -44,7 +44,8 @@ export const DEFAULT_CATEGORIES: Category[] = [
     label: "Physical AI",
     icon: <Robot />,
     subOptions: [
-      { label: "Robotics & VLA", value: "robotics" },
+      { label: "World Action Models", value: "world-action-models" },
+      { label: "Action Policies & VLA", value: "action-policies-vla" },
     ],
   },
   {
@@ -52,9 +53,10 @@ export const DEFAULT_CATEGORIES: Category[] = [
     label: "Vision AI",
     icon: <Eye />,
     subOptions: [
-      { label: "Object Detection", value: "object-detection" },
-      { label: "Image Segmentation", value: "image-segmentation" },
-      { label: "Image Classification", value: "image-classification" },
+      { label: "Detection", value: "detection" },
+      { label: "Segmentation", value: "segmentation" },
+      { label: "Classification", value: "classification" },
+      { label: "Spatial Perception", value: "spatial-perception" },
     ],
   },
 ];
@@ -71,14 +73,12 @@ export const ModelCategories = ({
   );
 
   const handleCategory = (category: Category) => {
+    onCategoryToggle(undefined);
     onToggle(selectedDomain === category.value ? undefined : category.value);
   };
 
-  const handleSubOption = (category: Category, value: string) => {
-    onCategoryToggle(
-      value === selectedCategory ? undefined : value,
-      category.value,
-    );
+  const handleSubOption = (value: string) => {
+    onCategoryToggle(value === selectedCategory ? undefined : value);
   };
 
   return (
@@ -125,7 +125,7 @@ export const ModelCategories = ({
                         <button
                           key={option.value}
                           className={`${styles.subOption}${isSelected ? ` ${styles.subOptionSelected}` : ""}`}
-                          onClick={() => handleSubOption(category, option.value)}
+                          onClick={() => handleSubOption(option.value)}
                         >
                           {isSelected && (
                             <span className={styles.subOptionCheck}>

@@ -1,5 +1,5 @@
-import { type HfConfig, type Model } from "@site/src/data/models/api";
 import { modelsInfiniteQueryOptions } from "@site/src/data/models/queryOptions";
+import { HfConfig, Model } from "@site/src/data/models/utils";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { RefObject, useEffect, useMemo, useRef } from "react";
 

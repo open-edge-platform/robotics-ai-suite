@@ -1,9 +1,10 @@
-import { type HfConfig } from "@site/src/data/models/api";
 import React from "react";
 import { useModelFilters } from "../_hooks/useModelFilters";
 import styles from "./FiltersSidebar.module.css";
 import { ModelCategories } from "./ModelCategories";
 import { PlatformCategories } from "./PlatformCategories";
+import { HfConfig } from "@site/src/data/models/utils";
+import { DEVICES, type Device } from "@site/src/data/models/hardware";
 
 type FiltersSidebarProps = {
   cfg: HfConfig;
@@ -13,13 +14,16 @@ export const FiltersSidebar = ({
   cfg,
 }: FiltersSidebarProps): React.JSX.Element => {
   const {
-    allSelected,
+    hasActiveFilters,
     selectedDomain,
     selectedChipsets,
     selectedCategory,
+    selectedDevices,
+    availableDevices,
+    toggleDevice,
     toggleChipset,
     setSelectedDomain,
-    handleToggleSelected,
+    clearFilters,
     setSelectedCategory,
   } = useModelFilters(cfg);
 
@@ -27,8 +31,13 @@ export const FiltersSidebar = ({
     <aside className={styles.sidebar}>
       <div className={styles.filterHeader}>
         <span className={styles.filterLabel}>Filter by</span>
-        <button onClick={handleToggleSelected} className={styles.clearBtn}>
-          {allSelected ? "Clear All" : "Select All"}
+        <button
+          type="button"
+          onClick={clearFilters}
+          disabled={!hasActiveFilters}
+          className={styles.clearBtn}
+        >
+          Clear filters
         </button>
       </div>
 
@@ -39,6 +48,18 @@ export const FiltersSidebar = ({
         }))}
         selectedItems={selectedChipsets}
         onSelectionChange={toggleChipset}
+      />
+
+      <PlatformCategories
+        title="Device"
+        showTier={false}
+        items={DEVICES.map((device) => ({
+          value: device,
+          label: device,
+          disabled: !availableDevices.includes(device),
+        }))}
+        selectedItems={selectedDevices}
+        onSelectionChange={(device) => toggleDevice(device as Device)}
       />
 
       <ModelCategories

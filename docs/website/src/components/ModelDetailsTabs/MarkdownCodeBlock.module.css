@@ -1,0 +1,92 @@
+/* SPDX-FileCopyrightText: (C) 2026 Intel Corporation */
+/* SPDX-License-Identifier: Apache-2.0 */
+
+.codeBlock {
+  margin: 0 0 var(--size-16);
+  overflow: hidden;
+  border: var(--size-1) solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--size-8);
+  background: #121316;
+  box-shadow: 0 var(--size-8) var(--size-24) rgba(0, 0, 0, 0.4);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--size-6) var(--size-12);
+  background: #1b1c20;
+  border-bottom: var(--size-1) solid rgba(255, 255, 255, 0.08);
+}
+
+.language {
+  font-size: var(--size-12);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6ddcff;
+}
+
+.copyButton {
+  padding: var(--size-2) var(--size-10);
+  font: inherit;
+  font-size: var(--size-12);
+  color: var(--geti-color-white);
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.06);
+  border: var(--size-1) solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--size-4);
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  &:focus-visible {
+    outline: var(--size-2) solid #6ddcff;
+    outline-offset: var(--size-2);
+  }
+}
+
+.pre {
+  margin: 0;
+  padding: var(--size-12) 0;
+  overflow-x: auto;
+  border-radius: 0;
+  font-size: var(--size-14);
+  line-height: 1.6;
+  tab-size: 4;
+}
+
+.code {
+  display: block;
+  min-width: max-content;
+  padding: 0;
+  font-family: var(--ifm-font-family-monospace);
+  white-space: pre;
+  background: none;
+  border: none;
+}
+
+.line {
+  display: flex;
+  min-height: 1.6em;
+  padding: 0 var(--size-16);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.04);
+  }
+}
+
+.lineNumber {
+  flex: 0 0 auto;
+  min-width: 2ch;
+  margin-right: var(--size-16);
+  color: rgba(159, 179, 217, 0.45);
+  text-align: right;
+  user-select: none;
+}
+
+.lineContent {
+  flex: 1 0 auto;
+}

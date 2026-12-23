@@ -1,47 +1,60 @@
-import type { Model } from "@site/src/data/models/api";
+import { IndexModel } from "@site/src/data/models/utils";
+import compatibility from "@site/static/models/compatibility.json";
+import { ALL_DOMAINS } from "../_hooks/utils";
 
-export const filterModels = (
-  models: Model[],
-  searchQuery: string,
+const modelPlatforms: Record<string, Record<string, string[]>> = compatibility;
+
+export const filterByPlatform = <T extends { id: string }>(
+  models: T[],
   selectedChipsets: string[],
-  selectedDomain?: string,
-  selectedCategory?: string,
-): Model[] => {
+  selectedDevices: string[] = [],
+): T[] => {
+  if (selectedChipsets.length === 0 && selectedDevices.length === 0)
+    return models;
+
+  return models.filter(({ id }) =>
+    Object.entries(modelPlatforms[id] ?? {}).some(
+      ([platform, devices]) =>
+        (selectedChipsets.length === 0 ||
+          selectedChipsets.some(
+            (chipset) => chipset.toUpperCase() === platform,
+          )) &&
+        (selectedDevices.length === 0 ||
+          selectedDevices.some((device) =>
+            devices.includes(device.toUpperCase()),
+          )),
+    ),
+  );
+};
+
+export const filterByName = (
+  models: IndexModel[],
+  searchQuery: string,
+): IndexModel[] => {
   const query = searchQuery.trim().toLowerCase();
+  if (!query) return models;
 
-  return models.filter((model) => {
-    const chipsetMismatch =
-      selectedChipsets.length > 0 &&
-      model.chipsets.length > 0 &&
-      !model.chipsets.some((chip) => selectedChipsets.includes(chip));
+  return models.filter(({ id }) => id.toLowerCase().includes(query));
+};
 
-    if (chipsetMismatch) return false;
+export const filterByDomain = (
+  models: IndexModel[],
+  selectedDomain: string,
+): IndexModel[] => {
+  if (selectedDomain === "" || selectedDomain === ALL_DOMAINS) return models;
 
-    // Filter by selected domain (gen-ai, physical-ai, vision-ai)
-    if (selectedDomain && selectedDomain !== "__all__") {
-      const modelDomain =
-        model.category === "Physical AI"
-          ? "physical-ai"
-          : model.category === "Vision AI"
-            ? "vision-ai"
-            : "gen-ai";
-      if (modelDomain !== selectedDomain) return false;
-    }
+  return models.filter(({ queryDomain, queryDomains }) =>
+    (queryDomains ?? [queryDomain]).includes(selectedDomain),
+  );
+};
 
-    // Filter by selected subcategory / task pipeline tag
-    if (selectedCategory) {
-      const target = selectedCategory.toLowerCase();
-      const matchPipeline = model.pipelineTag?.toLowerCase() === target;
-      const matchTags = model.tags?.some((t) => t.toLowerCase() === target);
-      const matchPrimary = model.primaryType?.toLowerCase() === target;
-      if (!matchPipeline && !matchTags && !matchPrimary) return false;
-    }
+export const filterBySelectedCategory = (
+  models: IndexModel[],
+  selectedCategory?: string,
+): IndexModel[] => {
+  if (!selectedCategory) return models;
 
-    if (!query) return true;
-
-    const haystack =
-      `${model.name} ${model.subtitle ?? ""} ${model.primaryType ?? ""} ${model.secondaryTypes.join(" ")} ${model.category} ${model.keyNovelty ?? ""} ${model.description ?? ""}`.toLowerCase();
-
-    return haystack.includes(query);
-  });
+  return models.filter(({ modelType = "", modelTypes }) =>
+    (modelTypes ?? [modelType]).some((value) => value.includes(selectedCategory)),
+  );
 };

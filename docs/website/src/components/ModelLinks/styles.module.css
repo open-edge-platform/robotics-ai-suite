@@ -1,7 +1,7 @@
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: var(--size-12);
 }
 
 .linkButton {
@@ -13,7 +13,7 @@
   padding: var(--size-16) var(--size-36);
   border-radius: var(--size-8);
   color: var(--geti-color-white);
-  border: 1px solid var(--ifm-color-primary);
+  border: var(--size-1) solid var(--ifm-color-primary);
 
   &:hover {
     color: var(--geti-color-white);
@@ -24,17 +24,17 @@
 
 .externalIcon {
   width: var(--size-16);
-  margin-left: 0.4rem;
-  vertical-align: -1px;
+  margin-left: var(--size-6_4);
+  vertical-align: calc(var(--size-1) * -1);
   opacity: 0.8;
 }
 
 .srOnly {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  width: var(--size-1);
+  height: var(--size-1);
   padding: 0;
-  margin: -1px;
+  margin: calc(var(--size-1) * -1);
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;

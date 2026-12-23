@@ -1,9 +1,8 @@
-import { useHistory, useLocation } from "@docusaurus/router";
-import { type HfConfig } from "@site/src/data/models/api";
-import { useCallback, useMemo } from "react";
-
-const ALL_DOMAINS = "__all__";
-const CHIPSETS_NONE = "__none__";
+import { HfConfig } from "@site/src/data/models/utils";
+import { getAvailableDevices, type Device } from "@site/src/data/models/hardware";
+import { useUrlQueryParam } from "@site/src/hooks/useUrlQueryParam.hook";
+import { useEffect, useMemo } from "react";
+import { ALL_DOMAINS, CHIPSETS_NONE, PAGE_PARAM } from "./utils";
 
 export type UseModelFiltersResult = {
   searchQuery: string;
@@ -11,36 +10,38 @@ export type UseModelFiltersResult = {
   selectedDomainTag: string | undefined;
   selectedCategory: string | undefined;
   selectedChipsets: string[];
-  allSelected: boolean;
+  selectedDevices: Device[];
+  availableDevices: Device[];
+  hasActiveFilters: boolean;
   setSearchQuery: (query: string) => void;
   setSelectedDomain: (domain: string | undefined) => void;
-  setSelectedCategory: (category: string | undefined, domain?: string) => void;
+  setSelectedCategory: (category: string | undefined) => void;
   toggleChipset: (chipset: string) => void;
-  handleToggleSelected: () => void;
+  toggleDevice: (device: Device) => void;
+  clearFilters: () => void;
 };
 
 export const useModelFilters = (cfg: HfConfig): UseModelFiltersResult => {
-  const location = useLocation();
-  const history = useHistory();
+  const { value: searchQueryParam, setValue: setSearchQueryParam } =
+    useUrlQueryParam("search");
 
-  const queryParams = useMemo(
-    () => new URLSearchParams(location.search),
-    [location.search],
-  );
+  const { value: selectedDomainParam, setValue: setSelectedDomainParam } =
+    useUrlQueryParam("domain");
 
-  const searchQuery = queryParams.get("search") ?? "";
-  const selectedDomainParam = queryParams.get("domain");
-  const selectedChipsetsParam = queryParams.get("chipsets");
-  const selectedCategoryParam = queryParams.get("category");
+  const { value: selectedChipsetsParam, setValue: setSelectedChipsetsParam } =
+    useUrlQueryParam("chipsets");
 
-  const allChipsetAliases = useMemo(
-    () => cfg.chipsets.map(({ alias }) => alias),
-    [cfg.chipsets],
-  );
-  const allChipsetAliasSet = useMemo(
-    () => new Set(allChipsetAliases),
-    [allChipsetAliases],
-  );
+  const { value: selectedCategoryParam, setValue: setSelectedCategoryParam } =
+    useUrlQueryParam("category");
+
+  const { value: selectedDevicesParam, setValue: setSelectedDevicesParam } =
+    useUrlQueryParam("devices");
+
+  const { setValue: setPageParam } = useUrlQueryParam(PAGE_PARAM);
+
+  const searchQuery = searchQueryParam ?? "";
+  const allChipsetAliases = cfg.chipsets.map(({ alias }) => alias);
+  const allChipsetAliasSet = new Set(allChipsetAliases);
 
   const selectedDomain =
     selectedDomainParam && selectedDomainParam !== ALL_DOMAINS
@@ -49,7 +50,7 @@ export const useModelFilters = (cfg: HfConfig): UseModelFiltersResult => {
 
   const selectedChipsets = useMemo(() => {
     if (!selectedChipsetsParam) {
-      return allChipsetAliases;
+      return [];
     }
     if (selectedChipsetsParam === CHIPSETS_NONE) {
       return [];
@@ -60,119 +61,84 @@ export const useModelFilters = (cfg: HfConfig): UseModelFiltersResult => {
     return Array.from(new Set(fromParam));
   }, [selectedChipsetsParam, allChipsetAliases, allChipsetAliasSet]);
 
-  const allChipsetsSelected =
-    selectedChipsets.length === allChipsetAliases.length &&
-    allChipsetAliases.every((chipset) => selectedChipsets.includes(chipset));
-
-  const allSelected =
-    selectedDomain === ALL_DOMAINS &&
-    allChipsetsSelected &&
-    !searchQuery.trim() &&
-    !selectedCategoryParam;
-
-  const encodeChipsets = useCallback(
-    (chipsets: string[]): string | undefined => {
-      if (chipsets.length === 0) {
-        return CHIPSETS_NONE;
-      }
-      const isAll =
-        chipsets.length === allChipsetAliases.length &&
-        allChipsetAliases.every((alias) => chipsets.includes(alias));
-      if (isAll) {
-        return undefined;
-      }
-      return allChipsetAliases
-        .filter((alias) => chipsets.includes(alias))
-        .join(",");
-    },
-    [allChipsetAliases],
+  const availableDevices = getAvailableDevices(
+    selectedChipsets.length > 0 ? selectedChipsets : allChipsetAliases,
   );
-
-  const updateParams = useCallback(
-    (updates: Record<string, string | undefined>) => {
-      const params = new URLSearchParams(location.search);
-      for (const [key, val] of Object.entries(updates)) {
-        if (!val) {
-          params.delete(key);
-        } else {
-          params.set(key, val);
-        }
-      }
-      history.replace({
-        pathname: location.pathname,
-        search: params.toString(),
-      });
-    },
-    [history, location.pathname, location.search],
+  const selectedDevices = availableDevices.filter((device) =>
+    selectedDevicesParam?.split(",").includes(device.toLowerCase()),
   );
+  const encodedDevices = selectedDevices.map((device) => device.toLowerCase()).join(",") || undefined;
+
+  useEffect(() => {
+    if (selectedDevicesParam !== encodedDevices) {
+      setSelectedDevicesParam(encodedDevices);
+      setPageParam(undefined);
+    }
+  }, [selectedDevicesParam, encodedDevices]);
+
+  const hasActiveFilters =
+    selectedDomain !== ALL_DOMAINS ||
+    selectedChipsets.length > 0 ||
+    selectedDevices.length > 0 ||
+    Boolean(selectedCategoryParam) ||
+    Boolean(searchQuery.trim());
+
+  const encodeChipsets = (chipsets: string[]): string | undefined => {
+    if (chipsets.length === 0) {
+      return undefined;
+    }
+    return allChipsetAliases
+      .filter((alias) => chipsets.includes(alias))
+      .join(",");
+  };
 
   const selectedCategory = selectedCategoryParam ?? undefined;
 
-  const setSelectedCategory = useCallback(
-    (category: string | undefined, domain?: string) => {
-      const updates: Record<string, string | undefined> = {
-        category: category || undefined,
-      };
-      if (domain !== undefined) {
-        updates.domain = domain === ALL_DOMAINS ? undefined : domain;
-      }
-      updateParams(updates);
-    },
-    [updateParams],
-  );
+  const setSelectedCategory = (category: string | undefined) => {
+    setSelectedCategoryParam(category ?? undefined);
+    setPageParam(undefined);
+  };
 
-  const setSearchQuery = useCallback(
-    (query: string) => {
-      updateParams({ search: query.trim() || undefined });
-    },
-    [updateParams],
-  );
+  const setSearchQuery = (query: string) => {
+    setSearchQueryParam(query.trim() ? query : undefined);
+    setPageParam(undefined);
+  };
 
-  const setSelectedDomain = useCallback(
-    (domain: string | undefined) => {
-      updateParams({
-        domain: domain === ALL_DOMAINS ? undefined : domain,
-        category: undefined,
-      });
-    },
-    [updateParams],
-  );
+  const setSelectedDomain = (domain: string | undefined) => {
+    setSelectedDomainParam(domain === ALL_DOMAINS ? undefined : domain);
+    setPageParam(undefined);
+  };
 
-  const toggleChipset = useCallback(
-    (chipset: string) => {
-      const next = selectedChipsets.includes(chipset)
-        ? selectedChipsets.filter((v) => v !== chipset)
-        : [...selectedChipsets, chipset];
-      updateParams({ chipsets: encodeChipsets(next) });
-    },
-    [encodeChipsets, selectedChipsets, updateParams],
-  );
+  const toggleChipset = (chipset: string) => {
+    const next = selectedChipsets.includes(chipset)
+      ? selectedChipsets.filter((v) => v !== chipset)
+      : [...selectedChipsets, chipset];
+    setSelectedChipsetsParam(encodeChipsets(next));
+    const nextDevices = getAvailableDevices(next.length > 0 ? next : allChipsetAliases);
+    setSelectedDevicesParam(
+      selectedDevices.filter((device) => nextDevices.includes(device))
+        .map((device) => device.toLowerCase()).join(",") || undefined,
+    );
+    setPageParam(undefined);
+  };
 
-  const clearAll = useCallback(() => {
-    updateParams({
-      domain: undefined,
-      chipsets: CHIPSETS_NONE,
-      category: undefined,
-      search: undefined,
-    });
-  }, [updateParams]);
+  const toggleDevice = (device: Device) => {
+    if (!availableDevices.includes(device)) return;
+    const next = selectedDevices.includes(device)
+      ? selectedDevices.filter((value) => value !== device)
+      : [...selectedDevices, device];
+    setSelectedDevicesParam(next.map((value) => value.toLowerCase()).join(",") || undefined);
+    setPageParam(undefined);
+  };
 
-  const selectAll = useCallback(() => {
-    updateParams({
-      domain: undefined,
-      chipsets: undefined,
-      category: undefined,
-      search: undefined,
-    });
-  }, [updateParams]);
-
-  const handleToggleSelected = useCallback(() => {
-    if (allSelected) {
-      clearAll();
-      return;
-    }
-    selectAll();
-  }, [allSelected, clearAll, selectAll]);
+  const clearFilters = () => {
+    setSelectedDomainParam(undefined);
+    setSelectedChipsetsParam(undefined);
+    setSelectedDevicesParam(undefined);
+    setSelectedCategoryParam(undefined);
+    setSearchQueryParam(undefined);
+    setPageParam(undefined);
+  };
 
   return {
     searchQuery,
@@ -181,11 +147,14 @@ export const useModelFilters = (cfg: HfConfig): UseModelFiltersResult => {
       selectedDomain === ALL_DOMAINS ? undefined : selectedDomain,
     selectedCategory,
     selectedChipsets,
-    allSelected,
+    selectedDevices,
+    availableDevices,
+    hasActiveFilters,
     setSearchQuery,
     setSelectedDomain,
     setSelectedCategory,
     toggleChipset,
-    handleToggleSelected,
+    toggleDevice,
+    clearFilters,
   };
 };

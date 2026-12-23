@@ -4,114 +4,35 @@
 // internals here know about Hugging Face.
 
 import { stripFrontMatter } from "@site/src/utils/markdown";
+import {
+  type BenchmarkEntry,
+  type CardData,
+  type HfConfig,
+  type HfModel,
+  type IndexModel,
+  type IndexModelDetails,
+  type IndexModelDetailsDTO,
+  type IndexModelDTO,
+  type Model,
+  type ModelLinks,
+  type RelatedModel,
+  getDomainAndModelType,
+} from "./utils";
 
-export type Domain = { label: string; tag: string };
-export type Chipset = { label: string; alias: string };
-
-// Runtime configuration sourced from docusaurus `customFields`. `token` is only
-// set to reach a private staging org during testing; production is public and
-// tokenless.
-export type HfConfig = {
-  org: string;
-  token: string | null;
-  catalogTag: string;
-  domains: Domain[];
-  chipsets: Chipset[];
-};
+export type {
+  BenchmarkEntry,
+  BenchmarkMetric,
+  Chipset,
+  Domain,
+  HfConfig,
+  Model,
+  ModelLinks,
+  RelatedModel,
+} from "./utils";
 
 const HF = "https://huggingface.co";
 const PAGE_SIZE = 24;
 const CHIPSET_PREFIX = "chipset:";
-
-export type RelatedModel = {
-  slug: string;
-  label?: string;
-  reason?: string;
-};
-
-export type ModelLinks = {
-  huggingface?: string;
-  github?: string;
-  paper?: string;
-};
-
-export type BenchmarkMetric = {
-  name: string;
-  value: number;
-  unit: string;
-};
-
-export type BenchmarkEntry = {
-  domain: string;
-  category: string[];
-  task: string;
-  model: string;
-  slug: string;
-  hardware: string;
-  metrics: BenchmarkMetric[];
-};
-
-export type Model = {
-  slug: string;
-  name: string;
-  subtitle?: string;
-  category: string;
-  order?: number;
-  chipsets: string[];
-  primaryType?: string;
-  secondaryTypes: string[];
-  license?: string;
-  size?: string;
-  releaseDate?: string;
-  datasets?: string;
-  keyNovelty: string;
-  description: string;
-  quickStart: string;
-  relatedModels: string[];
-  overviewSvg?: string;
-  detailedSvg?: string;
-  taskImage?: string;
-  thumbnail: string;
-  hasDiagrams: boolean;
-  links: ModelLinks;
-  pipelineTag?: string;
-  precision?: string;
-  tags?: string[];
-  hasCustomImage: boolean;
-  architecture?: string;
-};
-
-// Card metadata carried inline on the models list/detail responses. Keys mirror
-// the model-card YAML front matter pushed to each Hugging Face repo.
-type CardData = {
-  title?: string;
-  subtitle?: string;
-  category?: string;
-  description?: string;
-  base_model?: string | string[];
-  order?: number;
-  primary_type?: string;
-  secondary_types?: string[];
-  license?: string;
-  size?: string;
-  release_date?: string;
-  datasets?: string;
-  key_novelty?: string;
-  image_overview?: string;
-  image_detailed?: string;
-  task_image?: string;
-  thumbnail?: string;
-  related_models?: RelatedModel[];
-  paper?: string;
-  code?: string;
-};
-
-type HfModel = {
-  id: string;
-  tags?: string[];
-  pipeline_tag?: string;
-  cardData?: CardData;
-};
 
 const DEFAULT_CATEGORY = "Physical AI";
 const DEFAULT_THUMBNAIL = "/img/icon/inference-chip.svg";
@@ -278,21 +199,21 @@ export function getModelCategory(
   return "Gen AI";
 }
 
-export function detectArchitecture(
-  slug: string,
-  tags: string[] = [],
-): string {
+export function detectArchitecture(slug: string, tags: string[] = []): string {
   const s = slug.toLowerCase();
   const t = tags.map((x) => x.toLowerCase());
 
-  if (s.includes("yolo") || t.includes("yolo11") || t.includes("yolov8")) return "YOLO";
+  if (s.includes("yolo") || t.includes("yolo11") || t.includes("yolov8"))
+    return "YOLO";
   if (s.includes("qwen") || t.some((x) => x.startsWith("qwen"))) return "QWEN";
   if (s.includes("phi") || t.some((x) => x.startsWith("phi"))) return "PHI";
   if (s.includes("mistral") || t.includes("mistral")) return "MISTRAL";
   if (s.includes("mixtral") || t.includes("mixtral")) return "MIXTRAL";
-  if (s.includes("gemma") || t.some((x) => x.startsWith("gemma"))) return "GEMMA";
+  if (s.includes("gemma") || t.some((x) => x.startsWith("gemma")))
+    return "GEMMA";
   if (s.includes("whisper") || t.includes("whisper")) return "WHISPER";
-  if (s.includes("llama") || t.some((x) => x.startsWith("llama"))) return "LLAMA";
+  if (s.includes("llama") || t.some((x) => x.startsWith("llama")))
+    return "LLAMA";
   if (s.includes("bert") || t.includes("bert")) return "BERT";
   if (s.includes("resnet") || t.includes("resnet")) return "RESNET";
   if (s.includes("mobilenet") || t.includes("mobilenet")) return "MOBILENET";
@@ -351,9 +272,10 @@ function extractSummary(markdown: string, card?: CardData): string {
       descHeaderMatch.index + descHeaderMatch[0].length,
     );
     const nextHeaderMatch = afterHeader.match(/\n#{1,3}\s+/);
-    const descSection = nextHeaderMatch && nextHeaderMatch.index !== undefined
-      ? afterHeader.slice(0, nextHeaderMatch.index)
-      : afterHeader;
+    const descSection =
+      nextHeaderMatch && nextHeaderMatch.index !== undefined
+        ? afterHeader.slice(0, nextHeaderMatch.index)
+        : afterHeader;
     const paragraphs = descSection
       .split(/\n\s*\n/)
       .map((p) => p.trim())
@@ -439,8 +361,7 @@ async function mapModel(
   const primaryType =
     card.primary_type ??
     (raw.pipeline_tag ? formatPipelineTag(raw.pipeline_tag) : undefined);
-  const secondaryTypes =
-    card.secondary_types ?? (precision ? [precision] : []);
+  const secondaryTypes = card.secondary_types ?? (precision ? [precision] : []);
   const category = card.category ?? getModelCategory(raw.pipeline_tag, tags);
 
   return {
@@ -472,69 +393,6 @@ async function mapModel(
     hasCustomImage,
     architecture,
   };
-}
-
-type Section = {
-  heading: string;
-  key: string;
-  body: string;
-};
-
-// Parses the README body into an intro and top-level sections.
-function parseSections(body: string): { intro: string; sections: Section[] } {
-  const withoutTitle = body.replace(/^#\s+.*\r?\n+/, "").trim();
-  // Match either ## Level 2 headings or # Level 1 headings as section boundaries
-  const re = /^#{1,2}\s+(.+?)\s*$/gm;
-  const matches = [...withoutTitle.matchAll(re)];
-
-  if (matches.length === 0) {
-    return { intro: withoutTitle, sections: [] };
-  }
-
-  const intro = withoutTitle.slice(0, matches[0].index).trim();
-  const sections: Section[] = matches.map((m, i) => {
-    const start = m.index ?? 0;
-    const end = matches[i + 1]?.index ?? withoutTitle.length;
-    return {
-      heading: m[1].trim(),
-      key: m[1].trim().toLowerCase(),
-      body: withoutTitle.slice(start, end).trim(),
-    };
-  });
-
-  return { intro, sections };
-}
-
-// Assembles the main-page description and the Quick Start guide from known
-// sections.
-function splitReadme(body: string): {
-  description: string;
-  quickStart: string;
-} {
-  const { intro, sections } = parseSections(body);
-
-  const quickStartSections = sections.filter((s) => {
-    const k = s.key;
-    return (
-      k.includes("how to use") ||
-      k.includes("running model") ||
-      k.includes("running inference") ||
-      k.includes("model inference") ||
-      k.includes("inference") ||
-      k.includes("usage") ||
-      k.includes("getting started") ||
-      k.includes("quick start")
-    );
-  });
-
-  const descSection = sections.find(
-    (s) => s.key === "description" || s.key === "overview",
-  );
-
-  const description = descSection ? descSection.body : intro;
-  const quickStart = quickStartSections.map((s) => s.body).join("\n\n");
-
-  return { description, quickStart };
 }
 
 // Extracts the `cursor=...` value from the RFC 5988 Link header's rel="next".
@@ -601,34 +459,6 @@ export async function listModelsPage(
   };
 }
 
-// Fetches a single model with full detail (diagrams + README body) for the
-// model page.
-export async function getModel(cfg: HfConfig, slug: string): Promise<Model> {
-  const params = new URLSearchParams({ full: "true", cardData: "true" });
-  const [metaRes, readmeRes] = await Promise.all([
-    fetch(`${HF}/api/models/${cfg.org}/${slug}?${params.toString()}`, {
-      headers: authHeaders(cfg),
-    }),
-    fetch(resolveUrl(cfg, slug, "README.md"), { headers: authHeaders(cfg) }),
-  ]);
-
-  if (!metaRes.ok) {
-    throw new Error(`Failed to fetch model ${slug}: ${metaRes.status}`);
-  }
-
-  const raw = (await metaRes.json()) as HfModel;
-  const readmeText = readmeRes.ok ? await readmeRes.text() : "";
-  const body = stripFrontMatter(readmeText).trim();
-  const { description, quickStart } = splitReadme(body);
-
-  return mapModel(cfg, raw, {
-    withDiagrams: true,
-    description: description || extractSummary(readmeText, raw.cardData),
-    quickStart,
-    readme: readmeText,
-  });
-}
-
 export async function getBenchmarks(): Promise<BenchmarkEntry[]> {
   const res = await fetch("/benchmarks/benchmarks.json");
   if (!res.ok) {
@@ -637,4 +467,80 @@ export async function getBenchmarks(): Promise<BenchmarkEntry[]> {
     );
   }
   return res.json() as Promise<BenchmarkEntry[]>;
+}
+
+const HF_INDEX = "/hf-index/v1";
+
+export const getLatestSnapshot = async () => {
+  const res = await fetch(`${HF_INDEX}/latest.json`);
+  if (!res.ok) {
+    throw new Error(
+      `Failed to fetch latest snapshot: ${res.status} ${res.statusText}`,
+    );
+  }
+  return res.json() as Promise<{ snapshot: string }>;
+};
+
+export const getIndexedModels = async (snapshot: string) => {
+  const res = await fetch(
+    `${HF_INDEX}/${encodeURIComponent(snapshot)}/index.json`,
+  );
+  if (!res.ok) {
+    throw new Error(
+      `Failed to fetch index models for snapshot ${snapshot}: ${res.status} ${res.statusText}`,
+    );
+  }
+  const rawData: IndexModelDTO[] = await res.json();
+  return rawData.map((dto): IndexModel => {
+    const { domain, domains, modelType, modelTypes, queryDomain, queryDomains } = getDomainAndModelType(dto);
+
+    return {
+      id: dto.id,
+      summary: dto.summary,
+      domain,
+      domains,
+      modelType,
+      modelTypes,
+      queryDomain,
+      queryDomains,
+      likes: dto.likes,
+      license: dto.license,
+      category: dto.category,
+      baseModel: dto.base_model,
+      pipelineTag: dto.pipeline_tag,
+      libraryName: dto.library_name,
+      huggingfaceUrl: dto.huggingface_url,
+    };
+  });
+};
+
+export async function getIndexedModel(
+  id: string,
+  snapshot: string,
+): Promise<IndexModelDetails> {
+  const modelPath = id.split("/").map(encodeURIComponent).join("/");
+  const readmeResponse = await fetch(
+    `${HF_INDEX}/${encodeURIComponent(snapshot)}/models/${modelPath}/model-card.json`,
+  );
+
+  if (!readmeResponse.ok) {
+    throw new Error(
+      `Failed to fetch model ${id}: ${readmeResponse.status} ${readmeResponse.statusText}`,
+    );
+  }
+
+  const body = (await readmeResponse.json()) as IndexModelDetailsDTO;
+
+  return {
+    id: body?.header.id ?? "",
+    likes: body?.header.likes ?? 0,
+    payload: body?.payload ?? "",
+    license: body?.header.license ?? "",
+    category: body?.header.category ?? [],
+    baseModel: body?.header.base_model ?? [],
+    collection: body?.header.collection ?? [],
+    pipelineTag: body?.header.pipeline_tag ?? "",
+    licenseLink: body?.header.license_link ?? "",
+    huggingfaceUrl: body?.header.huggingface_url ?? "",
+  };
 }

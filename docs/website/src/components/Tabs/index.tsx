@@ -1,31 +1,40 @@
 import clsx from "clsx";
-import React, { useState, Children, isValidElement, ReactElement } from "react";
+import React, {
+  useState,
+  Children,
+  isValidElement,
+  ReactElement,
+  ReactNode,
+} from "react";
 import styles from "./styles.module.css";
 
 type TabProps = {
   title: string;
   id?: string;
-  children: React.ReactNode;
+  children: ReactNode;
 };
 
 export const Tab = ({ children }: TabProps) => {
   return <>{children}</>;
 };
 
+type TabChild = ReactElement<TabProps> | null | false | undefined;
+
 type TabsProps = {
   className?: string;
   initialActiveIndex?: number;
   initialActiveTabId?: string;
   onTabChange?: (tabId: string, index: number) => void;
-  children: ReactElement<TabProps> | ReactElement<TabProps>[];
+  children: TabChild | TabChild[];
 };
 
-const slugify = (value: string) =>
-  value
+const slugify = (value: string | undefined) => {
+  return (value ?? "")
     .trim()
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
+};
 
 export const Tabs = ({
   className,
